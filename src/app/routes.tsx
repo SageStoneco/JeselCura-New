@@ -7,6 +7,8 @@ import { ExperiencePage } from "./pages/experience";
 import { Blog } from "./pages/blog";
 import { BlogPostPage } from "./pages/blog-post";
 import { CaseStudyPage } from "./pages/case-study";
+import { CaseStudies } from "./pages/case-studies";
+import { FaqPage } from "./pages/faq";
 import { Contact } from "./pages/contact";
 import { Inbox } from "./pages/inbox";
 import { NotFound } from "./pages/not-found";
@@ -18,8 +20,11 @@ export const router = createBrowserRouter([
     children: [
       { index: true, Component: Home },
       { path: "about", Component: About },
+      { path: "services", Component: Expertise },
       { path: "expertise", Component: Expertise },
       { path: "experience", Component: ExperiencePage },
+      { path: "case-studies", Component: CaseStudies },
+      { path: "faq", Component: FaqPage },
       { path: "blog", Component: Blog },
       { path: "blog/:slug", Component: BlogPostPage },
       { path: "work/:slug", Component: CaseStudyPage },

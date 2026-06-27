@@ -18,7 +18,7 @@ export function CtaBanner({
           <img
             src={brand.monogram}
             alt=""
-            aria-hidden
+            aria-hidden="true"
             className="pointer-events-none absolute -right-10 -top-10 h-56 w-56 object-contain opacity-[0.06] md:h-72 md:w-72"
           />
           <div className="relative mx-auto max-w-2xl">

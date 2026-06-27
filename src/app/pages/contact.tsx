@@ -75,7 +75,7 @@ export function Contact() {
                 A few common questions — you might find your answer here.
               </p>
               <Link
-                to="/expertise"
+                to="/services"
                 className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-foreground transition-colors hover:text-[var(--accent)]"
               >
                 See all services

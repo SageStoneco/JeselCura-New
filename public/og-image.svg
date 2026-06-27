@@ -1,11 +1,47 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
-  <title id="title">Jesel Cura — Shopify Developer and Customer Success Specialist</title>
-  <desc id="desc">Open Graph image for Jesel Cura's eCommerce portfolio.</desc>
-  <rect width="1200" height="630" fill="#efeadf"/>
-  <circle cx="1020" cy="110" r="180" fill="#c7b58a" opacity="0.35"/>
-  <circle cx="160" cy="530" r="220" fill="#9ba58d" opacity="0.28"/>
-  <text x="90" y="210" fill="#2d2d2d" font-family="Georgia, serif" font-size="76" font-weight="700">Jesel Cura</text>
-  <text x="94" y="292" fill="#5a5144" font-family="Arial, sans-serif" font-size="38">Shopify Developer &amp; Customer Success Specialist</text>
-  <text x="94" y="370" fill="#2d2d2d" font-family="Arial, sans-serif" font-size="30">Frontend development, eCommerce operations, React, Next.js &amp; Liquid</text>
-  <text x="94" y="455" fill="#816b31" font-family="Arial, sans-serif" font-size="28">www.jeselcura.me</text>
+  <title id="title">Jesel Cura — Virtual Assistant and Customer Support</title>
+  <desc id="desc">Jesel Cura virtual assistant and customer support brand image with luxury black, cream, and gold styling.</desc>
+  <defs>
+    <linearGradient id="cream" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#fffaf0"/>
+      <stop offset="0.58" stop-color="#f1eadf"/>
+      <stop offset="1" stop-color="#dfd3c1"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" x2="1">
+      <stop offset="0" stop-color="#b08d57"/>
+      <stop offset="0.5" stop-color="#f1d39a"/>
+      <stop offset="1" stop-color="#9f7a3f"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="24" stdDeviation="20" flood-color="#111" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="630" fill="url(#cream)"/>
+  <path d="M0 500c180 40 286-60 452-24 178 38 254 112 430 48 118-43 210-57 318-20v126H0Z" fill="#101112"/>
+  <path d="M0 468c192 58 300-48 468-14 180 36 258 96 424 34 112-42 206-52 308-22v30c-108-34-198-20-318 24-176 64-252-10-430-48-166-36-272 64-452 24Z" fill="url(#gold)" opacity="0.45"/>
+  <circle cx="995" cy="118" r="62" fill="#111" opacity="0.95"/>
+  <circle cx="995" cy="118" r="50" fill="#050505"/>
+  <ellipse cx="995" cy="118" rx="74" ry="16" fill="none" stroke="#c7b299" stroke-width="5"/>
+  <rect x="928" y="178" width="198" height="170" rx="20" fill="#dfd6c8" opacity="0.78" transform="rotate(-8 1027 263)"/>
+  <rect x="960" y="212" width="154" height="48" rx="8" fill="#111" opacity="0.95" transform="rotate(-8 1037 236)"/>
+  <g transform="translate(86 126)" filter="url(#shadow)">
+    <rect x="0" y="0" width="226" height="300" rx="34" fill="#fbf7ef" opacity="0.92"/>
+    <circle cx="113" cy="150" r="94" fill="none" stroke="url(#gold)" stroke-width="14" stroke-dasharray="300 86" transform="rotate(-20 113 150)"/>
+    <path fill="#111" d="M101 58c0-17-14-25-38-26h105c-24 1-38 9-38 26v137c0 47-28 74-69 74-31 0-57-16-71-41 15 18 35 27 59 27 32 0 52-22 52-62V58Z"/>
+  </g>
+  <line x1="370" y1="132" x2="370" y2="410" stroke="#b08d57" stroke-width="2"/>
+  <text x="420" y="196" fill="#a7824a" font-family="Georgia, serif" font-size="42" font-style="italic">Reliable support.</text>
+  <text x="420" y="276" fill="#111" font-family="Georgia, 'Times New Roman', serif" font-size="72" letter-spacing="14">JESEL CURA</text>
+  <line x1="424" y1="322" x2="565" y2="322" stroke="#b08d57" stroke-width="3"/>
+  <circle cx="600" cy="322" r="7" fill="#b08d57"/>
+  <line x1="635" y1="322" x2="780" y2="322" stroke="#b08d57" stroke-width="3"/>
+  <text x="420" y="374" fill="#111" font-family="Arial, Helvetica, sans-serif" font-size="27" letter-spacing="8">VIRTUAL ASSISTANT • CUSTOMER SUPPORT</text>
+  <text x="420" y="440" fill="#2d2d2d" font-family="Arial, Helvetica, sans-serif" font-size="30">Helping businesses stay organized, supported, and ahead.</text>
+  <g fill="#f1d39a" font-family="Arial, Helvetica, sans-serif" font-size="23" letter-spacing="5">
+    <text x="76" y="586">RELIABLE</text>
+    <text x="250" y="586">ORGANIZED</text>
+    <text x="465" y="586">SUPPORTIVE</text>
+    <text x="690" y="586">EFFICIENT</text>
+  </g>
+  <text x="940" y="586" fill="#f6f1e8" font-family="Georgia, serif" font-size="28" font-style="italic">what truly matters</text>
 </svg>

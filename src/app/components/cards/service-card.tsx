@@ -6,7 +6,7 @@ import type { Service } from "../../data/site";
 export function ServiceCard({ service, icon: Icon }: { service: Service; icon: LucideIcon }) {
   return (
     <Link
-      to="/expertise"
+      to="/services"
       className="group relative flex h-full flex-col rounded-2xl border border-border bg-card p-7 transition-all duration-300 hover:-translate-y-1 hover:border-[var(--accent)]/40 hover:shadow-[0_24px_60px_-30px_rgba(45,45,45,0.4)]"
     >
       <div className="mb-5 flex size-12 items-center justify-center rounded-xl bg-[var(--secondary)] text-[var(--accent)] transition-colors duration-300 group-hover:bg-[var(--accent)] group-hover:text-[var(--accent-foreground)]">
