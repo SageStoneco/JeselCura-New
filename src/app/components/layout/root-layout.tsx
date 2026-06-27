@@ -15,6 +15,7 @@ function ScrollToTop() {
 export function RootLayout() {
   return (
     <div className="flex min-h-screen flex-col bg-background">
+      <PersonJsonLd />
       <ScrollToTop />
       <PersonJsonLd />
       <Header />
