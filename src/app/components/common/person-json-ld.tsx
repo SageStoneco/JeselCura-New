@@ -1,23 +1,20 @@
 import { contactInfo } from "../../data/assets";
+import { SITE_URL } from "../../lib/seo";
 
-const personJsonLd = {
+const personSchema = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: "Jesel Cura",
-  url: "https://www.jeselcura.me",
+  url: SITE_URL,
   jobTitle: "Shopify Developer, Frontend Developer, Customer Success Specialist",
-  sameAs: [contactInfo.linkedin],
+  sameAs: [SITE_URL, contactInfo.linkedin],
 };
-
-function serializeJsonLd(data: unknown) {
-  return JSON.stringify(data).replace(/</g, "\\u003c");
-}
 
 export function PersonJsonLd() {
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: serializeJsonLd(personJsonLd) }}
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
     />
   );
 }
