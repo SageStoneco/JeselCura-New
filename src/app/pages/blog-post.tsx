@@ -20,6 +20,10 @@ export function BlogPostPage() {
   useSeo({
     title: post ? `${post.title} | Jesel Cura` : "Article not found | Jesel Cura",
     description: post?.excerpt ?? "Read insights on operations, customer success, and scalable systems from Jesel Cura.",
+    path: post ? `/blog/${post.slug}` : undefined,
+    image: post?.image,
+    type: "article",
+    noindex: !post,
   });
 
   if (!post) return <NotFound />;
