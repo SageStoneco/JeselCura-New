@@ -19,10 +19,9 @@ export const navLinks: NavLink[] = [
 // --- SEO metadata pack ------------------------------------------------------
 export const seo = {
   home: {
-    title:
-      "Jesel Cura | Operations Consultant, Customer Success & Business Operations Support",
+    title: "Jesel Cura | Shopify Developer & Customer Success Specialist",
     description:
-      "Jesel Cura helps founders and growing businesses streamline operations, improve customer experience, optimize workflows, and build scalable systems across customer success, SOPs, e-commerce, and real estate operations.",
+      "Shopify Developer and Customer Success Specialist helping eCommerce businesses build, optimize, and scale Shopify stores with exceptional customer experiences.",
   },
   about: {
     title: "About Jesel Cura | Operations, Customer Success & Process Improvement",
@@ -56,8 +55,8 @@ export const seo = {
 // --- Hero trust / expertise strip ------------------------------------------
 export const trustStrip: string[] = [
   "8+ Years in Operations, Customer Success & Support",
-  "SaaS, E-commerce & Real Estate Operations Experience",
-  "SOPs, Workflow Optimization & Operational Systems",
+  "Shopify, E-commerce & Customer Success Experience",
+  "React, Next.js, Liquid & Frontend Workflow Support",
   "Remote Team Coordination & Process Improvement",
   "Available for Consulting, Fractional Support & Strategic Partnerships",
 ];
@@ -179,9 +178,9 @@ export const services: Service[] = [
   },
   {
     slug: "ecommerce-operations",
-    title: "E-commerce / Back Office Operations",
+    title: "Shopify & E-commerce Operations",
     summary:
-      "I support e-commerce teams with the back-office processes that impact customer experience, payment operations, reporting, and day-to-day execution.",
+      "I support Shopify and eCommerce teams with store operations, customer experience workflows, Liquid-aware improvements, payment processes, reporting, and day-to-day execution.",
     bullets: [
       "Payment operations support",
       "Transaction monitoring and reporting",
@@ -189,6 +188,7 @@ export const services: Service[] = [
       "Fulfillment and order issue coordination",
       "Operational health checks",
       "Customer support workflow support",
+      "Shopify storefront and conversion-support coordination",
     ],
     forWho:
       "E-commerce brands that have outgrown ad-hoc operations and need dependable structure.",
@@ -375,7 +375,7 @@ export type Industry = { title: string; body: string };
 
 export const industries: Industry[] = [
   { title: "SaaS & Service Businesses", body: "Operational support and customer success for growing teams." },
-  { title: "E-commerce Brands", body: "Back-office, payment, and post-purchase operations." },
+  { title: "Shopify & E-commerce Brands", body: "Store operations, frontend support, payment, and post-purchase customer experience." },
   { title: "Real Estate & Property", body: "Tenant, vendor, and owner coordination workflows." },
   { title: "Agencies & Remote Teams", body: "Delivery rhythms, documentation, and accountability." },
   { title: "Founders & Growing SMBs", body: "Fractional and project-based operations support." },
@@ -384,7 +384,7 @@ export const industries: Industry[] = [
 export const tools: string[] = [
   "HubSpot", "Salesforce", "Asana", "ClickUp", "Notion", "Monday.com",
   "Zendesk", "Intercom", "Slack", "Google Workspace", "Airtable", "Zapier",
-  "Shopify", "QuickBooks", "Trello", "Loom",
+  "Shopify", "Liquid", "React", "Next.js", "QuickBooks", "Trello", "Loom",
 ];
 
 export type CaseStudy = {
@@ -443,11 +443,11 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "ecommerce-back-office-operations",
-    title: "E-commerce back-office operations",
+    title: "Shopify and eCommerce operations",
     category: "E-commerce Operations",
     image: img("1556742049-0cfed4f6a45d"),
     excerpt:
-      "Managed payment operations, reporting, fulfillment issue handling, and customer experience workflows for a high-volume e-commerce business.",
+      "Managed Shopify-adjacent eCommerce operations, reporting, fulfillment issue handling, and customer experience workflows for a high-volume online business.",
     challenge:
       "Payment edge cases, fulfillment issues, and post-purchase problems were handled reactively, creating support backlogs and friction in the most sensitive part of the customer journey.",
     scope: [
