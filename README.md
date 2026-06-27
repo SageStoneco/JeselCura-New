@@ -1,11 +1,29 @@
+# Jesel Cura Portfolio
 
-  # Upload logos and headshots
+A polished React/Vite portfolio for Jesel Cura, focused on operations, customer success, scalable systems, and virtual assistant support.
 
-  This is a code bundle for Upload logos and headshots. The original project is available at https://www.figma.com/design/5MNFt1H0J51MzeGmEuVonQ/Upload-logos-and-headshots.
+## Local development
 
-  ## Running the code
+```bash
+pnpm install
+pnpm dev
+```
 
-  Run `npm i` to install the dependencies.
+## Production build
 
-  Run `npm run dev` to start the development server.
-  
+```bash
+pnpm build
+pnpm preview
+```
+
+## GitHub Pages deployment
+
+This repository is deploy-ready for GitHub Pages via `.github/workflows/deploy.yml`.
+
+1. Push the `main` branch to GitHub.
+2. In repository settings, set **Pages → Source** to **GitHub Actions**.
+3. The workflow installs dependencies with pnpm using `--no-frozen-lockfile`, builds the Vite app, and publishes `dist`.
+4. `public/CNAME` configures the custom domain `www.jeselcura.me`.
+5. `public/404.html` and the redirect snippet in `index.html` preserve client-side routes when visitors load deep links directly.
+
+For a project page instead of a custom/root domain, set `VITE_BASE_PATH=/repository-name/` in the Pages workflow build step.
