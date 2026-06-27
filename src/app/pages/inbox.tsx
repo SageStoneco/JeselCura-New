@@ -6,11 +6,17 @@ import { Input } from "../components/ui/input";
 import { Label } from "../components/ui/label";
 import { Container, Section } from "../components/common/container";
 import { PageHero } from "../components/common/page-hero";
+import { useSeo } from "../lib/seo";
 
 // Simple gate so the inbox isn't wide open. Replace before going live.
 const ACCESS_CODE = "jesel2026";
 
 export function Inbox() {
+  useSeo({
+    title: "Inquiry inbox | Jesel Cura",
+    description: "Private inquiry inbox for Jesel Cura contact form submissions.",
+  });
+
   const [unlocked, setUnlocked] = useState(false);
   const [code, setCode] = useState("");
   const [error, setError] = useState(false);

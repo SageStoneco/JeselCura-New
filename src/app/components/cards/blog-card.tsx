@@ -11,7 +11,7 @@ export function BlogCard({ post }: { post: BlogPost }) {
       <div className="aspect-[16/10] overflow-hidden bg-secondary">
         <ImageWithFallback
           src={post.image}
-          alt={post.title}
+          alt={`Blog image for ${post.title}`}
           className="size-full object-cover transition-transform duration-700 group-hover:scale-105"
         />
       </div>

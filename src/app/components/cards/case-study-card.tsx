@@ -12,7 +12,7 @@ export function CaseStudyCard({ study }: { study: CaseStudy }) {
       <div className="relative aspect-[16/9] overflow-hidden bg-secondary">
         <ImageWithFallback
           src={study.image}
-          alt={study.title}
+          alt={`Project preview for ${study.title}`}
           className="size-full object-cover transition-transform duration-700 group-hover:scale-105"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[rgba(45,45,45,0.55)] to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
