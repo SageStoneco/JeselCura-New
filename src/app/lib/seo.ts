@@ -1,17 +1,22 @@
 import { useEffect } from "react";
 
-export const SITE_NAME = "Jesel Cura";
-export const SITE_URL = "https://www.jeselcura.me";
-export const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.svg`;
+const SITE_NAME = "Jesel Cura";
+const SITE_URL = "https://www.jeselcura.me";
+const DEFAULT_IMAGE = "https://images.unsplash.com/photo-1552664730-d307ca884978?w=1200&h=630&fit=crop&auto=format&q=80";
 
-function absoluteUrl(pathOrUrl: string) {
-  if (/^https?:\/\//.test(pathOrUrl)) return pathOrUrl;
-  return `${SITE_URL}${pathOrUrl.startsWith("/") ? pathOrUrl : `/${pathOrUrl}`}`;
-}
+type SeoInput = {
+  title: string;
+  description: string;
+  path?: string;
+  image?: string;
+  type?: "website" | "article";
+  noindex?: boolean;
+};
 
-function currentCanonicalUrl(pathname = window.location.pathname) {
-  const cleanPath = pathname === "/" ? "/" : pathname.replace(/\/$/, "");
-  return `${SITE_URL}${cleanPath}`;
+function absoluteUrl(path = "/") {
+  if (/^https?:\/\//i.test(path)) return path;
+  const normalizedPath = path.startsWith("/") ? path : `/${path}`;
+  return `${SITE_URL}${normalizedPath}`;
 }
 
 function setMeta(attr: "name" | "property", key: string, content: string) {
@@ -24,47 +29,48 @@ function setMeta(attr: "name" | "property", key: string, content: string) {
   el.setAttribute("content", content);
 }
 
-function setCanonical(href: string) {
-  let el = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+function setLink(rel: string, href: string) {
+  let el = document.head.querySelector<HTMLLinkElement>(`link[rel="${rel}"]`);
   if (!el) {
     el = document.createElement("link");
-    el.setAttribute("rel", "canonical");
+    el.setAttribute("rel", rel);
     document.head.appendChild(el);
   }
   el.setAttribute("href", href);
 }
 
 /**
- * Sets document title + crawlable metadata for the current route. Canonical and
- * social URLs always resolve to the production domain so Vercel preview URLs do
- * not compete with the public site in search results.
+ * Sets document title, canonical URL, robots directives, Open Graph, and Twitter
+ * card metadata for each React Router route in the Vite SPA.
  */
 export function useSeo({
   title,
   description,
-  image = DEFAULT_OG_IMAGE,
-}: {
-  title: string;
-  description: string;
-  image?: string;
-}) {
+  path,
+  image = DEFAULT_IMAGE,
+  type = "website",
+  noindex = false,
+}: SeoInput) {
   useEffect(() => {
-    const canonical = currentCanonicalUrl();
-    const socialImage = absoluteUrl(image);
+    const canonical = absoluteUrl(path ?? window.location.pathname);
+    const imageUrl = absoluteUrl(image);
 
     document.title = title;
-    setCanonical(canonical);
+    setLink("canonical", canonical);
+
     setMeta("name", "description", description);
-    setMeta("name", "robots", "index, follow");
+    setMeta("name", "robots", noindex ? "noindex, nofollow" : "index, follow");
+
     setMeta("property", "og:title", title);
     setMeta("property", "og:description", description);
-    setMeta("property", "og:url", canonical);
-    setMeta("property", "og:image", socialImage);
-    setMeta("property", "og:type", "website");
+    setMeta("property", "og:type", type);
     setMeta("property", "og:site_name", SITE_NAME);
+    setMeta("property", "og:url", canonical);
+    setMeta("property", "og:image", imageUrl);
+
     setMeta("name", "twitter:card", "summary_large_image");
     setMeta("name", "twitter:title", title);
     setMeta("name", "twitter:description", description);
-    setMeta("name", "twitter:image", socialImage);
-  }, [title, description, image]);
+    setMeta("name", "twitter:image", imageUrl);
+  }, [description, image, noindex, path, title, type]);
 }
