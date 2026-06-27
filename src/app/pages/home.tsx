@@ -99,23 +99,22 @@ function Hero() {
             <motion.div {...fade(0)} className="mb-6 flex items-center gap-3">
               <span className="h-px w-8 bg-[var(--gold)]" />
               <span className="eyebrow text-[var(--gold)]">
-                Operations · Customer Success · Systems
+                Shopify · Frontend Development · Customer Success
               </span>
             </motion.div>
 
             <motion.h1 {...fade(0.08)} className="text-balance">
-              Operations, Customer Success, and Scalable Systems for Growing Businesses
+              Shopify Developer, Frontend Developer, and Customer Success Specialist
             </motion.h1>
 
             <motion.p
               {...fade(0.18)}
               className="mt-6 max-w-xl text-pretty text-lg leading-relaxed text-muted-foreground"
             >
-              I help founders and growing teams streamline operations, improve
-              customer experience, and build the systems that support sustainable
-              growth. With experience across business operations, customer success,
-              e-commerce, and real estate operations, I bring structure, clarity,
-              and follow-through to the work that keeps businesses moving.
+              I help eCommerce businesses build, optimize, and scale Shopify stores
+              with conversion-minded frontend development and exceptional customer
+              experiences. My work blends React, Next.js, Liquid, Shopify operations,
+              and customer success systems so online stores can grow with clarity.
             </motion.p>
 
             <motion.div {...fade(0.28)} className="mt-9 flex flex-col gap-3 sm:flex-row">
@@ -157,7 +156,7 @@ function Hero() {
             <div className="relative overflow-hidden rounded-[2rem] border border-border bg-secondary shadow-[0_40px_90px_-40px_rgba(45,45,45,0.5)]">
               <ImageWithFallback
                 src={brand.portraitProfessional}
-                alt="Jesel Cura, Operations and Customer Success strategist"
+                alt="Jesel Cura, Shopify Developer and Customer Success Specialist"
                 className="aspect-[4/5] w-full object-cover"
               />
             </div>
@@ -165,8 +164,8 @@ function Hero() {
             <FloatingCard
               className="-left-4 top-10 md:-left-10"
               icon={TrendingUp}
-              label="Operational efficiency"
-              sub="Less friction, more flow"
+              label="Shopify optimization"
+              sub="Better stores, clearer flows"
               delay={0.6}
               reduce={reduce}
             />
@@ -181,8 +180,8 @@ function Hero() {
             <FloatingCard
               className="bottom-4 left-8 md:left-4"
               icon={Sparkles}
-              label="Scalable systems"
-              sub="Documented & durable"
+              label="Frontend systems"
+              sub="React, Next.js & Liquid"
               delay={1}
               reduce={reduce}
             />
@@ -233,9 +232,9 @@ function ValueSection() {
         <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
           <Reveal>
             <SectionHeader
-              eyebrow="What I help businesses do"
-              title="Helping Businesses Build Better Operations Behind the Scenes"
-              description="Strong businesses need more than hard work — they need systems, visibility, and consistent execution. I help founders and growing teams improve the workflows, communication, customer experience, documentation, and support systems that determine whether growth feels sustainable or chaotic."
+              eyebrow="About"
+              title="Helping eCommerce Businesses Improve Shopify Stores and Customer Experience"
+              description="I bring together Shopify development, frontend implementation, eCommerce operations, and customer success experience to help growing stores improve usability, conversion paths, support workflows, and scalable systems without losing the personal customer experience that builds loyalty."
             />
             <Button asChild variant="outline" className="mt-8 rounded-full border-foreground/20 bg-transparent hover:bg-foreground/5">
               <Link to="/expertise">
@@ -252,7 +251,7 @@ function ValueSection() {
                   <div className="mb-3 font-serif text-3xl text-[var(--accent)]">
                     0{i + 1}
                   </div>
-                  <h4 className="text-foreground">{v.title}</h4>
+                  <h3 className="text-foreground">{v.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{v.body}</p>
                 </div>
               </Reveal>
@@ -271,9 +270,9 @@ function ExpertiseSection() {
         <Reveal>
           <SectionHeader
             align="center"
-            eyebrow="Expertise"
-            title="Where I Can Support Your Business"
-            description="Strategic thinking paired with hands-on execution across the areas that keep a growing business running well."
+            eyebrow="Skills"
+            title="Shopify, Frontend Development, and Customer Success Skills"
+            description="Strategic thinking paired with hands-on execution across Shopify, Liquid, React, Next.js, eCommerce operations, and customer success workflows."
           />
         </Reveal>
         <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -296,10 +295,10 @@ function ImpactSection() {
           <SectionHeader
             align="center"
             eyebrow="Operational impact"
-            title={<span className="text-[var(--primary-foreground)]">What Better Operations Can Make Possible</span>}
+            title={<span className="text-[var(--primary-foreground)]">What Better Shopify and eCommerce Operations Can Make Possible</span>}
             description={
               <span className="text-[var(--primary-foreground)]/70">
-                My work is centered on creating more clarity, consistency, and operational confidence. Every business is different, but the outcomes I focus on are often the same: better workflows, stronger communication, smoother customer experiences, and systems that make growth easier to manage.
+                My work is centered on creating more clarity, consistency, and operational confidence. Every eCommerce business is different, but the outcomes I focus on are often the same: stronger Shopify workflows, clearer frontend experiences, smoother customer journeys, and systems that make growth easier to manage.
               </span>
             }
           />
@@ -309,7 +308,7 @@ function ImpactSection() {
             <Reveal key={o.title} delay={(i % 3) * 0.06}>
               <div className="h-full bg-[var(--primary)] p-8">
                 <Users className="mb-4 size-5 text-[var(--accent)]" />
-                <h4 className="text-[var(--primary-foreground)]">{o.title}</h4>
+                <h3 className="text-[var(--primary-foreground)]">{o.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-[var(--primary-foreground)]/65">{o.body}</p>
               </div>
             </Reveal>
@@ -329,8 +328,8 @@ function ExperienceSection() {
             <Reveal>
               <SectionHeader
                 eyebrow="Experience"
-                title="Experience Across Operations, Customer Success, E-commerce, and Real Estate"
-                description="Over the past 8+ years, I've worked across service businesses, SaaS environments, e-commerce operations, customer support teams, and real estate operations — combining leadership, systems thinking, and hands-on execution."
+                title="Experience Across Shopify, Frontend, eCommerce, and Customer Success"
+                description="Over the past 8+ years, I've worked across eCommerce operations, customer support, service businesses, SaaS environments, and remote teams — combining Shopify-aware execution, frontend collaboration, systems thinking, and customer success leadership."
               />
               <Button asChild variant="outline" className="mt-8 rounded-full border-foreground/20 bg-transparent hover:bg-foreground/5">
                 <Link to="/experience">
@@ -355,8 +354,8 @@ function ProcessSection() {
           <SectionHeader
             align="center"
             eyebrow="How I work"
-            title="A Practical Approach to Better Operations"
-            description="Enough structure to create momentum, enough flexibility to fit how your business actually runs."
+            title="A Practical Approach to Better Shopify and Customer Experiences"
+            description="Enough structure to improve Shopify storefronts, support workflows, and customer journeys while staying flexible around how your eCommerce business actually runs."
           />
         </Reveal>
         <div className="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
@@ -366,7 +365,7 @@ function ProcessSection() {
                 <div className="font-serif text-5xl text-[var(--stone)] transition-colors duration-300 group-hover:text-[var(--accent)]">
                   {step.number}
                 </div>
-                <h4 className="mt-4 text-foreground">{step.title}</h4>
+                <h3 className="mt-4 text-foreground">{step.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{step.body}</p>
               </div>
             </Reveal>
@@ -384,15 +383,15 @@ function IndustriesSection() {
         <Reveal>
           <SectionHeader
             eyebrow="Industries"
-            title="Built Across Different Business Environments"
-            description="My experience spans multiple operational environments, which lets me adapt quickly while still bringing a structured approach to execution and improvement."
+            title="Built Across eCommerce, Frontend, and Service Environments"
+            description="My experience spans Shopify and eCommerce operations, customer success, service teams, and frontend delivery environments, which lets me adapt quickly while bringing a structured approach to execution and improvement."
           />
         </Reveal>
         <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
           {industries.map((ind, i) => (
             <Reveal key={ind.title} delay={i * 0.06}>
               <div className="flex h-full flex-col rounded-2xl border border-border bg-card p-6 transition-colors hover:border-[var(--accent)]/40">
-                <h4 className="text-pretty text-foreground">{ind.title}</h4>
+                <h3 className="text-pretty text-foreground">{ind.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{ind.body}</p>
               </div>
             </Reveal>
@@ -410,9 +409,9 @@ function CaseStudiesSection() {
         <Reveal>
           <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
             <SectionHeader
-              eyebrow="Case studies"
-              title="A Few Ways I've Supported Operational Growth"
-              description="A look at the kinds of operational challenges I help businesses work through."
+              eyebrow="Projects"
+              title="eCommerce Projects and Operational Improvements"
+              description="A look at the kinds of Shopify, customer experience, and operational challenges I help businesses work through."
             />
             <Button asChild variant="outline" className="rounded-full border-foreground/20 bg-transparent hover:bg-foreground/5">
               <Link to="/experience">
@@ -457,8 +456,8 @@ function BlogSection() {
           <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
             <SectionHeader
               eyebrow="Insights"
-              title="Insights on Operations, Customer Success & Scalable Systems"
-              description="I share practical insights on business operations, customer experience, workflow optimization, SOPs, and the systems that help growing teams operate more effectively."
+              title="Insights on Shopify, eCommerce, Customer Success & Scalable Systems"
+              description="I share practical insights on Shopify operations, eCommerce customer experience, frontend workflows, React and Next.js collaboration, SOPs, and the systems that help growing teams operate more effectively."
             />
             <Button asChild variant="outline" className="rounded-full border-foreground/20 bg-transparent hover:bg-foreground/5">
               <Link to="/blog">
@@ -487,8 +486,8 @@ function FaqSection() {
         <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
           <Reveal>
             <SectionHeader
-              eyebrow="FAQ"
-              title="Frequently Asked Questions"
+              eyebrow="Contact"
+              title="Frequently Asked Questions Before We Connect"
               description="A few of the things founders and teams ask before we start working together."
             />
           </Reveal>

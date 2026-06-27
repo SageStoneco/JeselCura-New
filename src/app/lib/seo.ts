@@ -2,6 +2,22 @@ import { useEffect } from "react";
 
 const SITE_NAME = "Jesel Cura";
 const SITE_URL = "https://www.jeselcura.me";
+const DEFAULT_IMAGE = "https://images.unsplash.com/photo-1552664730-d307ca884978?w=1200&h=630&fit=crop&auto=format&q=80";
+
+type SeoInput = {
+  title: string;
+  description: string;
+  path?: string;
+  image?: string;
+  type?: "website" | "article";
+  noindex?: boolean;
+};
+
+function absoluteUrl(path = "/") {
+  if (/^https?:\/\//i.test(path)) return path;
+  const normalizedPath = path.startsWith("/") ? path : `/${path}`;
+  return `${SITE_URL}${normalizedPath}`;
+}
 
 function setMeta(attr: "name" | "property", key: string, content: string) {
   let el = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`);
@@ -13,44 +29,48 @@ function setMeta(attr: "name" | "property", key: string, content: string) {
   el.setAttribute("content", content);
 }
 
-function setCanonical(href: string) {
-  let el = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+function setLink(rel: string, href: string) {
+  let el = document.head.querySelector<HTMLLinkElement>(`link[rel="${rel}"]`);
   if (!el) {
     el = document.createElement("link");
-    el.setAttribute("rel", "canonical");
+    el.setAttribute("rel", rel);
     document.head.appendChild(el);
   }
   el.setAttribute("href", href);
 }
 
-function getCanonicalUrl() {
-  return new URL(window.location.pathname, SITE_URL).toString();
-}
-
 /**
- * Sets document title + meta description (and basic Open Graph tags) for the
- * current route. SPA-friendly — runs on mount / when values change.
+ * Sets document title, canonical URL, robots directives, Open Graph, and Twitter
+ * card metadata for each React Router route in the Vite SPA.
  */
 export function useSeo({
   title,
   description,
-}: {
-  title: string;
-  description: string;
-}) {
+  path,
+  image = DEFAULT_IMAGE,
+  type = "website",
+  noindex = false,
+}: SeoInput) {
   useEffect(() => {
-    const canonicalUrl = getCanonicalUrl();
+    const canonical = absoluteUrl(path ?? window.location.pathname);
+    const imageUrl = absoluteUrl(image);
 
     document.title = title;
-    setCanonical(canonicalUrl);
+    setLink("canonical", canonical);
+
     setMeta("name", "description", description);
+    setMeta("name", "robots", noindex ? "noindex, nofollow" : "index, follow");
+
     setMeta("property", "og:title", title);
     setMeta("property", "og:description", description);
-    setMeta("property", "og:type", "website");
-    setMeta("property", "og:url", canonicalUrl);
+    setMeta("property", "og:type", type);
     setMeta("property", "og:site_name", SITE_NAME);
+    setMeta("property", "og:url", canonical);
+    setMeta("property", "og:image", imageUrl);
+
     setMeta("name", "twitter:card", "summary_large_image");
     setMeta("name", "twitter:title", title);
     setMeta("name", "twitter:description", description);
-  }, [title, description]);
+    setMeta("name", "twitter:image", imageUrl);
+  }, [description, image, noindex, path, title, type]);
 }
