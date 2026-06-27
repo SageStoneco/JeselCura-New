@@ -67,7 +67,7 @@ export function Home() {
       <BlogSection />
       <FaqSection />
       <CtaBanner
-        title="Need an operations partner who can bring clarity, structure, and follow-through to your business?"
+        title="Contact Jesel to Bring Clarity, Structure, and Follow-Through to Your Business"
         description="If you're looking for support across operations, customer experience, workflows, or process improvement, I'd love to learn more about your business and where I can help."
       />
     </>
@@ -234,8 +234,8 @@ function ValueSection() {
           <Reveal>
             <SectionHeader
               eyebrow="What I help businesses do"
-              title="Helping Businesses Build Better Operations Behind the Scenes"
-              description="Strong businesses need more than hard work — they need systems, visibility, and consistent execution. I help founders and growing teams improve the workflows, communication, customer experience, documentation, and support systems that determine whether growth feels sustainable or chaotic."
+              title="About Jesel: Shopify, Frontend, eCommerce, and Customer Success Support"
+              description="I bring a practical mix of Shopify, frontend, eCommerce, customer success, and operations experience to help founders and growing teams improve workflows, communication, customer experience, documentation, and the support systems that determine whether growth feels sustainable or chaotic."
             />
             <Button asChild variant="outline" className="mt-8 rounded-full border-foreground/20 bg-transparent hover:bg-foreground/5">
               <Link to="/expertise">
@@ -271,8 +271,8 @@ function ExpertiseSection() {
         <Reveal>
           <SectionHeader
             align="center"
-            eyebrow="Expertise"
-            title="Where I Can Support Your Business"
+            eyebrow="Skills"
+            title="Skills That Support Better Operations"
             description="Strategic thinking paired with hands-on execution across the areas that keep a growing business running well."
           />
         </Reveal>
@@ -410,8 +410,8 @@ function CaseStudiesSection() {
         <Reveal>
           <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
             <SectionHeader
-              eyebrow="Case studies"
-              title="A Few Ways I've Supported Operational Growth"
+              eyebrow="Projects"
+              title="Projects and Case Studies in Operational Growth"
               description="A look at the kinds of operational challenges I help businesses work through."
             />
             <Button asChild variant="outline" className="rounded-full border-foreground/20 bg-transparent hover:bg-foreground/5">
