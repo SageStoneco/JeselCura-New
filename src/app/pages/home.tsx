@@ -104,7 +104,7 @@ function Hero() {
             </motion.div>
 
             <motion.h1 {...fade(0.08)} className="text-balance">
-              Operations, Customer Success, and Scalable Systems for Growing Businesses
+              Shopify and Frontend Development for eCommerce Growth and Customer Success
             </motion.h1>
 
             <motion.p
