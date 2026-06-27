@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { useLocation } from "react-router";
 
 const SITE_NAME = "Jesel Cura";
 const SITE_URL = "https://www.jeselcura.me";
