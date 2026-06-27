@@ -252,7 +252,7 @@ function ValueSection() {
                   <div className="mb-3 font-serif text-3xl text-[var(--accent)]">
                     0{i + 1}
                   </div>
-                  <h4 className="text-foreground">{v.title}</h4>
+                  <h3 className="text-foreground">{v.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{v.body}</p>
                 </div>
               </Reveal>
@@ -309,7 +309,7 @@ function ImpactSection() {
             <Reveal key={o.title} delay={(i % 3) * 0.06}>
               <div className="h-full bg-[var(--primary)] p-8">
                 <Users className="mb-4 size-5 text-[var(--accent)]" />
-                <h4 className="text-[var(--primary-foreground)]">{o.title}</h4>
+                <h3 className="text-[var(--primary-foreground)]">{o.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-[var(--primary-foreground)]/65">{o.body}</p>
               </div>
             </Reveal>
@@ -366,7 +366,7 @@ function ProcessSection() {
                 <div className="font-serif text-5xl text-[var(--stone)] transition-colors duration-300 group-hover:text-[var(--accent)]">
                   {step.number}
                 </div>
-                <h4 className="mt-4 text-foreground">{step.title}</h4>
+                <h3 className="mt-4 text-foreground">{step.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{step.body}</p>
               </div>
             </Reveal>
@@ -392,7 +392,7 @@ function IndustriesSection() {
           {industries.map((ind, i) => (
             <Reveal key={ind.title} delay={i * 0.06}>
               <div className="flex h-full flex-col rounded-2xl border border-border bg-card p-6 transition-colors hover:border-[var(--accent)]/40">
-                <h4 className="text-pretty text-foreground">{ind.title}</h4>
+                <h3 className="text-pretty text-foreground">{ind.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{ind.body}</p>
               </div>
             </Reveal>
