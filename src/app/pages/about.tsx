@@ -56,7 +56,7 @@ export function About() {
               <div className="overflow-hidden rounded-[2rem] border border-border bg-secondary shadow-[0_40px_90px_-45px_rgba(45,45,45,0.5)]">
                 <ImageWithFallback
                   src={brand.portraitProfessional}
-                  alt="Jesel Cura"
+                  alt="Jesel Cura professional portrait"
                   className="aspect-[4/5] w-full object-cover"
                 />
               </div>
@@ -146,7 +146,7 @@ export function About() {
               <div className="overflow-hidden rounded-[2rem] border border-border bg-secondary shadow-[0_40px_90px_-45px_rgba(45,45,45,0.5)]">
                 <ImageWithFallback
                   src={brand.portraitCasual}
-                  alt="Jesel Cura outdoors"
+                  alt="Jesel Cura outdoor portrait"
                   className="aspect-[4/5] w-full object-cover"
                 />
               </div>

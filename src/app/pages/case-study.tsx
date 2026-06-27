@@ -17,6 +17,9 @@ export function CaseStudyPage() {
   useSeo({
     title: study ? `${study.title} — Case Study | Jesel Cura` : "Case study not found | Jesel Cura",
     description: study?.excerpt ?? "Operations and customer success case studies from Jesel Cura.",
+    path: study ? `/work/${study.slug}` : undefined,
+    image: study?.image,
+    noindex: !study,
   });
 
   if (!study) return <NotFound />;
@@ -46,7 +49,7 @@ export function CaseStudyPage() {
         <div className="overflow-hidden rounded-2xl border border-border bg-secondary">
           <ImageWithFallback
             src={study.image}
-            alt={study.title}
+            alt={`Project preview for ${study.title}`}
             className="aspect-[16/8] w-full object-cover"
           />
         </div>

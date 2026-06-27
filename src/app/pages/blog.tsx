@@ -41,7 +41,7 @@ export function Blog() {
               <div className="aspect-[16/11] overflow-hidden bg-secondary lg:aspect-auto">
                 <ImageWithFallback
                   src={featured.image}
-                  alt={featured.title}
+                  alt={`Featured blog image for ${featured.title}`}
                   className="size-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
               </div>
