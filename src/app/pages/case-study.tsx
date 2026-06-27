@@ -49,7 +49,7 @@ export function CaseStudyPage() {
         <div className="overflow-hidden rounded-2xl border border-border bg-secondary">
           <ImageWithFallback
             src={study.image}
-            alt={study.title}
+            alt={`Project preview for ${study.title}`}
             className="aspect-[16/8] w-full object-cover"
           />
         </div>

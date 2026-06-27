@@ -11,6 +11,7 @@ export function ImageWithFallback(props: React.ImgHTMLAttributes<HTMLImageElemen
   }
 
   const { src, alt, style, className, ...rest } = props
+  const fallbackAlt = alt ?? 'Image unavailable'
 
   return didError ? (
     <div
