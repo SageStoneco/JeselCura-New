@@ -1,0 +1,31 @@
+import { createBrowserRouter } from "react-router";
+import { RootLayout } from "./components/layout/root-layout";
+import { Home } from "./pages/home";
+import { About } from "./pages/about";
+import { Expertise } from "./pages/expertise";
+import { ExperiencePage } from "./pages/experience";
+import { Blog } from "./pages/blog";
+import { BlogPostPage } from "./pages/blog-post";
+import { CaseStudyPage } from "./pages/case-study";
+import { Contact } from "./pages/contact";
+import { Inbox } from "./pages/inbox";
+import { NotFound } from "./pages/not-found";
+
+export const router = createBrowserRouter([
+  {
+    path: "/",
+    Component: RootLayout,
+    children: [
+      { index: true, Component: Home },
+      { path: "about", Component: About },
+      { path: "expertise", Component: Expertise },
+      { path: "experience", Component: ExperiencePage },
+      { path: "blog", Component: Blog },
+      { path: "blog/:slug", Component: BlogPostPage },
+      { path: "work/:slug", Component: CaseStudyPage },
+      { path: "contact", Component: Contact },
+      { path: "inbox", Component: Inbox },
+      { path: "*", Component: NotFound },
+    ],
+  },
+]);

@@ -1,0 +1,610 @@
+Design a **premium personal portfolio + consulting website in Figma** for **Jesel Cura** at **JeselCura.me**. Use **MultiplyMii** as inspiration for **layout sophistication, content rhythm, trust-building structure, long-form homepage architecture, blog integration, FAQ depth, and polished conversion-focused service-brand design**, but do **not** copy its branding, layouts, or business model. Instead, reinterpret that overall quality into a **personal brand website for an Operations Leader, Customer Success Strategist, and Business Operations Consultant**.
+
+This website must be designed around **Jesel Cura’s real experience and expertise**, not generic freelancer or VA positioning. The final site should position Jesel as a **Director of Operations / Business Operations Partner / Customer Success Strategist** who helps founders and growing businesses streamline operations, improve customer experience, optimize workflows, and build scalable systems.
+
+---
+
+## 1) WEBSITE GOAL
+
+Create a **high-end personal portfolio + consulting website** that serves as:
+
+1. a personal brand / executive portfolio
+2. a consulting / fractional operations lead-generation site
+3. a credibility site for founders, hiring teams, and business owners
+4. a thought leadership / SEO-ready content platform
+5. a professional conversion site with a working contact form
+
+The site should feel like a blend of:
+
+* premium personal portfolio
+* fractional COO / operations consultant site
+* business operations and customer success consultancy
+* editorial thought leadership brand
+
+---
+
+## 2) POSITIONING TO REFLECT
+
+Position Jesel Cura as:
+
+* **Director of Operations**
+* **Customer Success Strategist**
+* **Business Operations Consultant**
+* **Process Improvement & SOP Development Specialist**
+* **Remote Operations / Workflow Optimization Partner**
+
+The site must clearly reflect Jesel’s actual strengths in:
+
+* business operations
+* customer success and client retention
+* process improvement
+* SOP development and documentation
+* CRM and workflow optimization
+* e-commerce operations
+* real estate / property operations
+* vendor and stakeholder coordination
+* onboarding systems
+* reporting, metrics, and accountability
+* remote team leadership and operational execution
+
+Do **not** position Jesel as:
+
+* a generic VA
+* a staffing agency
+* a recruiter
+* a catch-all freelancer
+
+---
+
+## 3) DESIGN STYLE
+
+The site should feel:
+
+* premium
+* calm
+* polished
+* strategic
+* editorial
+* trustworthy
+* modern
+* high-conviction without being loud
+* spacious and sophisticated
+
+Avoid:
+
+* generic VA website design
+* cheap freelancer aesthetics
+* cluttered corporate resume style
+* loud SaaS visuals
+* overly trendy design that sacrifices trust
+
+---
+
+## 4) VISUAL SYSTEM
+
+### Color palette
+
+Use a premium neutral palette:
+
+* Warm Ivory: `#F6F2EA`
+* Soft Sage Mist: `#DDE2D6`
+* Olive Sage: `#8E987B`
+* Charcoal: `#2D2D2D`
+* Stone Neutral: `#CFC5B8`
+
+Optional support tones:
+
+* `#F2EEE6`
+* `#E7E1D7`
+* `#B7BFAE`
+
+### Typography
+
+Use a premium contrast pairing:
+
+* **Headings:** elegant editorial serif (Playfair / Cormorant / Canela-like feel)
+* **Body / UI:** clean modern sans (Inter / Manrope / Lato)
+
+### UI style
+
+Use:
+
+* generous whitespace
+* soft rounded corners
+* layered cards
+* subtle shadows
+* tasteful dividers
+* elevated buttons
+* muted textures / soft gradients if helpful
+* premium editorial section compositions
+* responsive modern layouts
+
+---
+
+## 5) PAGES / FRAMES TO DESIGN
+
+Design a full website system with these pages/templates:
+
+1. Homepage
+2. About page
+3. Expertise / Services page
+4. Experience / Portfolio page
+5. Blog / Insights index page
+6. Single Blog Post template
+7. Case Study / Impact Story template
+8. Contact page
+9. 404 / simple utility page
+10. Header + Footer system
+11. Contact form success + error states
+
+---
+
+# 6) HOMEPAGE STRUCTURE TO DESIGN
+
+## SECTION 1 — Sticky Header
+
+Include:
+
+* Jesel Cura wordmark/logo
+* nav links: Home, About, Expertise, Experience, Blog, Contact
+* primary CTA button: **Book a Call** or **Let’s Work Together**
+
+### Interaction:
+
+* sticky header
+* subtle shrink on scroll
+* translucent blur state on scroll
+* hover states for nav and CTA
+
+---
+
+## SECTION 2 — Hero
+
+Design a premium editorial hero section with strong positioning.
+
+### Hero content direction:
+
+Jesel Cura helps founders and growing businesses streamline operations, improve customer experience, and build scalable systems.
+
+### Hero should include:
+
+* H1
+* subheadline
+* primary CTA: **Book a Call**
+* secondary CTA: **Explore My Experience**
+* trust strip / expertise strip
+* optional floating expertise cards or impact cards
+* personal brand visual / abstract portrait placeholder / layered shapes
+
+### Hero visual feel:
+
+* premium, spacious, editorial
+* MultiplyMii-inspired confidence and content hierarchy
+* modern consulting brand feel
+
+### Motion ideas:
+
+* staggered fade-up on load
+* subtle floating cards
+* parallax shapes
+* CTA hover lift
+* trust strip reveal
+
+---
+
+## SECTION 3 — “What I Help Businesses Do”
+
+Create a section that clearly explains Jesel’s value proposition.
+
+### Content themes:
+
+* reduce operational friction
+* improve customer experience
+* build structure and accountability
+* create scalable workflows and SOPs
+* support day-to-day execution while improving systems
+* act as a strategic operational partner for founders and teams
+
+### Layout:
+
+* left: positioning copy
+* right: 3–4 outcome cards or focus-area cards
+
+---
+
+## SECTION 4 — Expertise / Services Grid
+
+Create a premium 6-card grid based on Jesel’s real service pillars.
+
+### Required expertise pillars:
+
+1. Operations Management
+2. Customer Success & Client Experience
+3. Process Improvement & SOP Development
+4. CRM, Reporting & Workflow Systems
+5. Real Estate / Property Operations Support
+6. E-commerce / Back Office Operations
+
+Each card should include:
+
+* title
+* short strategic summary
+* 4–6 bullets of support areas
+
+Use a premium hover state for cards.
+
+---
+
+## SECTION 5 — Operational Impact / Outcomes
+
+Design a section that focuses on outcomes rather than job tasks.
+
+### Themes:
+
+* improved operational efficiency
+* clearer workflows and accountability
+* stronger onboarding and client retention
+* smoother team / vendor / customer communication
+* better visibility through reporting and systems
+* reduced process bottlenecks
+* stronger operational consistency
+
+Use cards, editorial blocks, or stat-style layouts.
+Do not fabricate fake numbers.
+
+---
+
+## SECTION 6 — Experience Highlights
+
+Design a curated experience section featuring:
+
+* Sage Stone Inc. — Director of Operations
+* Seeto Realty — Business Development & Operations Lead
+* MintAds — E-commerce Operations Specialist
+* Ethos Support — Operations Generalist / Interim Team Lead
+* Seerstone — Customer Support Specialist
+* E & G Real Estate Services — Maintenance Coordinator Assistant
+
+Use a premium timeline, editorial case-study blocks, or tabbed layout.
+Each role should include:
+
+* role + company
+* short scope summary
+* 3–4 outcome-oriented bullets
+
+---
+
+## SECTION 7 — How I Work
+
+Design a 4-step methodology section:
+
+1. Assess
+2. Structure
+3. Support
+4. Optimize
+
+Use modern step cards or a process rail.
+Add subtle motion ideas like staggered step reveal or progress line animation.
+
+---
+
+## SECTION 8 — Industries / Business Types
+
+Create a section showing business types Jesel supports:
+
+* SaaS / service businesses
+* e-commerce brands
+* real estate / property management businesses
+* agencies / remote teams
+* founders / SMBs in growth mode
+
+Can be displayed as:
+
+* category cards
+* badge grid
+* industry tiles
+
+---
+
+## SECTION 9 — Case Studies / Impact Stories
+
+Create 3–4 case-study style cards based on Jesel’s real experience:
+
+* building onboarding and workflow systems for a service business
+* supporting real estate operations, vendor/tenant coordination, and owner communications
+* improving payment and post-purchase operations for an e-commerce business
+* leading remote team operations and accountability across support functions
+
+Each card should include:
+
+* challenge / context
+* scope of support
+* operational improvements or outcomes
+* CTA: **Read Case Study**
+
+---
+
+## SECTION 10 — Testimonials / Social Proof
+
+Design a section for testimonials, recommendations, or selected feedback.
+
+If no final testimonials exist yet, still create the layout and components:
+
+* quote cards
+* testimonial slider / carousel
+* recommendation cards
+* proof bar
+
+---
+
+## SECTION 11 — Blog / Insights Preview
+
+Create a homepage blog preview section titled something like:
+**Insights on Operations, Customer Success & Scalable Systems**
+
+Include:
+
+* 3 featured article cards
+* category tags
+* article image placeholders
+* date / read time / excerpt
+* CTA to **View All Articles**
+
+### Blog categories to support:
+
+* Operations Management
+* Customer Success
+* SOPs & Process Improvement
+* CRM & Workflow Systems
+* Real Estate Operations
+* E-commerce Operations
+* Remote Team Leadership
+* Founder Operations / Fractional Ops
+
+---
+
+## SECTION 12 — FAQ
+
+Create a premium FAQ accordion section near the bottom.
+
+Include FAQs such as:
+
+* What kinds of businesses do you support?
+* Do you offer consulting, hands-on support, or both?
+* Can you support customer success and operations at the same time?
+* Do you work with real estate and e-commerce businesses?
+* What tools and systems do you typically work with?
+* Are you available for project-based work or fractional partnerships?
+* How do we get started?
+
+Use smooth expand/collapse interaction states.
+
+---
+
+## SECTION 13 — Final CTA + Contact Preview
+
+Create a polished CTA block with:
+
+* strong headline
+* short support copy
+* button to **Book a Call**
+* button to **Send an Inquiry**
+* optional contact preview card
+
+---
+
+# 7) CONTACT PAGE / FORM REQUIREMENTS
+
+Design a dedicated Contact page and a homepage contact block.
+
+## Required form fields:
+
+* Full Name
+* Email Address
+* Company / Business
+* Website
+* What do you need help with?
+* Engagement type / budget (optional)
+* Message
+* Submit button
+
+## Design these form states:
+
+1. default
+2. hover/focus
+3. validation errors
+4. loading state
+5. success state
+6. mobile stacked state
+
+## Add Figma annotations for implementation:
+
+* compatible with Framer forms / Webflow / Formspree / custom endpoint
+* inline validation
+* no page reload on submit
+* accessible labels and errors
+* note for spam protection / honeypot if needed
+
+---
+
+# 8) INNER PAGES TO DESIGN
+
+## About Page
+
+Include:
+
+* personal brand hero
+* executive bio
+* operations philosophy
+* career highlights
+* industries served
+* CTA
+
+## Expertise / Services Page
+
+Include:
+
+* services hero
+* 6 expertise sections
+* deliverables and outcomes
+* who it’s for
+* FAQ
+* CTA
+
+## Experience / Portfolio Page
+
+Include:
+
+* curated experience timeline
+* case-study style role summaries
+* industries supported
+* tools / systems section if useful
+* CTA
+
+## Blog / Insights Index Page
+
+Include:
+
+* featured article hero
+* category filters
+* article card grid
+* author intro block
+* search / pagination concept
+
+## Single Blog Post Template
+
+Include:
+
+* hero image
+* category, date, read time
+* article title
+* sticky table of contents
+* rich content layout
+* callout boxes
+* author bio
+* related posts
+* CTA banner
+
+## Contact Page
+
+Include:
+
+* contact hero
+* form
+* contact details
+* FAQ or next steps
+* calendar CTA block
+
+---
+
+# 9) MOTION / EFFECTS / INTERACTION NOTES
+
+Incorporate tasteful motion concepts throughout the design:
+
+## Global motion ideas:
+
+* fade-up reveals on scroll
+* staggered section animations
+* hover lift on cards
+* subtle parallax shapes in hero
+* sticky header shrink/blur
+* accordion transitions
+* blog card image zoom on hover
+* case study hover reveal
+* CTA hover transitions
+* testimonial slider movement
+* blog reading progress bar for post template
+
+## Contact form motion:
+
+* animated focus states
+* loading state
+* success state transition
+
+Motion should feel premium and restrained.
+
+---
+
+# 10) DESIGN SYSTEM / COMPONENT REQUIREMENTS
+
+Create reusable components for:
+
+* header / footer
+* buttons
+* service cards
+* experience cards
+* case study cards
+* blog cards
+* FAQ accordions
+* testimonial cards
+* impact / stat cards
+* form fields
+* CTA banners
+* tags / pills
+* section headers
+* success / error states
+
+Include text styles for:
+
+* H1–H6
+* eyebrow labels
+* body large / body / small
+* metadata / captions
+* quotes
+
+Include responsive layouts for:
+
+* desktop
+* tablet
+* mobile
+
+---
+
+# 11) IMPORTANT CONTENT / SEO DIRECTION
+
+This site must be designed to support a **real SEO-ready personal brand and consulting site**, not just a visual portfolio.
+
+Structure the design to support:
+
+* strong H1 / H2 / H3 hierarchy
+* service-specific content blocks
+* FAQ-rich sections
+* blog content growth
+* case studies
+* internal linking areas
+* metadata-ready page structure
+* conversion blocks throughout the site
+
+Do not keyword-stuff.
+Design the site so the content can naturally target searches related to:
+
+* operations consultant
+* business operations consultant
+* customer success consultant
+* SOP development
+* process improvement
+* workflow optimization
+* real estate operations support
+* e-commerce operations support
+* fractional operations support
+
+---
+
+# 12) FINAL OUTPUT EXPECTED
+
+Generate a **complete Figma website concept** for **JeselCura.me** including:
+
+1. Homepage
+2. About page
+3. Expertise / Services page
+4. Experience / Portfolio page
+5. Blog index page
+6. Single blog post template
+7. Contact page
+8. Case study template
+9. Reusable design system components
+10. Contact form states
+11. Motion / interaction notes
+12. SEO-ready content structure
+
+The final design should feel like a **MultiplyMii-inspired premium personal consulting portfolio** for an **Operations Leader / Customer Success Strategist / Business Operations Partner**.
