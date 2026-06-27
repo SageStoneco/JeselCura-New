@@ -27,3 +27,13 @@ This repository is deploy-ready for GitHub Pages via `.github/workflows/deploy.y
 5. `public/404.html` and the redirect snippet in `index.html` preserve client-side routes when visitors load deep links directly.
 
 For a project page instead of a custom/root domain, set `VITE_BASE_PATH=/repository-name/` in the Pages workflow build step.
+
+## SEO and routing notes
+
+- Internal navigation uses React Router `Link`/`NavLink` components so links render crawlable `<a href>` elements while preserving client-side navigation.
+- `public/sitemap.xml` lists the primary pages, blog posts, and case studies for crawler discovery.
+- Direct deep links are supported for static hosting:
+  - GitHub Pages uses `public/404.html` plus the redirect restoration script in `index.html`.
+  - Netlify-style hosts can use `public/_redirects`.
+  - Vercel can use `vercel.json`.
+- If organic search becomes a primary business goal, consider adding static pre-rendering to this Vite app or migrating to a server-rendered/static-generated framework such as Next.js so crawlers receive route-specific HTML before JavaScript hydration.
