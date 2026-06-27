@@ -1,8 +1,27 @@
 {
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "has": [{ "type": "host", "value": "jeselcura.me" }],
+      "destination": "https://www.jeselcura.me/$1",
+      "permanent": true
+    },
+    { "source": "/about/", "destination": "/about", "permanent": true },
+    { "source": "/services/", "destination": "/services", "permanent": true },
+    { "source": "/expertise", "destination": "/services", "permanent": true },
+    { "source": "/expertise/", "destination": "/services", "permanent": true },
+    { "source": "/experience/", "destination": "/experience", "permanent": true },
+    { "source": "/case-studies/", "destination": "/case-studies", "permanent": true },
+    { "source": "/faq/", "destination": "/faq", "permanent": true },
+    { "source": "/blog/", "destination": "/blog", "permanent": true },
+    { "source": "/contact/", "destination": "/contact", "permanent": true }
+  ],
   "rewrites": [
     { "source": "/about", "destination": "/index.html" },
-    { "source": "/expertise", "destination": "/index.html" },
+    { "source": "/services", "destination": "/index.html" },
     { "source": "/experience", "destination": "/index.html" },
+    { "source": "/case-studies", "destination": "/index.html" },
+    { "source": "/faq", "destination": "/index.html" },
     { "source": "/blog", "destination": "/index.html" },
     { "source": "/contact", "destination": "/index.html" },
     { "source": "/(.*)", "destination": "/index.html" }

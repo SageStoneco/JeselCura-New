@@ -39,8 +39,8 @@ export function Header() {
         <Link to="/" className="flex items-center gap-2" aria-label="Jesel Cura — home">
           <img
             src={brand.wordmarkHorizontal}
-            alt="Jesel Cura"
-            className={cn("w-auto object-contain transition-all duration-300", scrolled ? "h-8" : "h-10")}
+            alt="Jesel Cura logo"
+            className={cn("w-auto max-w-[230px] rounded-sm bg-[var(--cream)]/90 px-1.5 py-1 object-contain shadow-sm ring-1 ring-[var(--gold)]/20 transition-all duration-300", scrolled ? "h-10" : "h-12")}
           />
         </Link>
 
@@ -80,7 +80,7 @@ export function Header() {
             <SheetContent side="right" className="w-[300px] bg-card">
               <SheetTitle className="sr-only">Navigation</SheetTitle>
               <div className="flex h-full flex-col">
-                <img src={brand.monogram} alt="" className="mt-2 mb-8 h-14 w-14 object-contain" />
+                <img src={brand.monogram} alt="Jesel Cura logo" className="mt-2 mb-8 h-16 w-16 object-contain" />
                 <nav className="flex flex-col gap-1">
                   {navLinks.map((link) => (
                     <NavLink

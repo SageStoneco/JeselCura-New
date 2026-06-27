@@ -237,7 +237,7 @@ function ValueSection() {
               description="I bring together Shopify development, frontend implementation, eCommerce operations, and customer success experience to help growing stores improve usability, conversion paths, support workflows, and scalable systems without losing the personal customer experience that builds loyalty."
             />
             <Button asChild variant="outline" className="mt-8 rounded-full border-foreground/20 bg-transparent hover:bg-foreground/5">
-              <Link to="/expertise">
+              <Link to="/services">
                 See how I can help
                 <ArrowRight className="size-4" />
               </Link>

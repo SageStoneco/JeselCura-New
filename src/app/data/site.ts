@@ -10,8 +10,10 @@ export type NavLink = { label: string; to: string };
 export const navLinks: NavLink[] = [
   { label: "Home", to: "/" },
   { label: "About", to: "/about" },
-  { label: "Expertise", to: "/expertise" },
+  { label: "Services", to: "/services" },
   { label: "Experience", to: "/experience" },
+  { label: "Case Studies", to: "/case-studies" },
+  { label: "FAQ", to: "/faq" },
   { label: "Blog", to: "/blog" },
   { label: "Contact", to: "/contact" },
 ];
@@ -19,33 +21,51 @@ export const navLinks: NavLink[] = [
 // --- SEO metadata pack ------------------------------------------------------
 export const seo = {
   home: {
-    title: "Jesel Cura | Shopify Developer & Customer Success Specialist",
+    path: "/",
+    title: "Jesel Cura | Virtual Assistant, Customer Support & Operations Support",
     description:
-      "Shopify Developer and Customer Success Specialist helping eCommerce businesses build, optimize, and scale Shopify stores with exceptional customer experiences.",
+      "Jesel Cura helps founders and growing businesses stay organized, supported, and ahead with virtual assistant, customer support, customer success, and operations support services.",
   },
   about: {
+    path: "/about",
     title: "About Jesel Cura | Shopify, Frontend & Customer Success",
     description:
       "Learn more about Jesel Cura's background in Shopify development, frontend development, eCommerce operations, React, Next.js, Liquid, and customer success.",
   },
   expertise: {
     title:
-      "Shopify Development Services | Frontend, eCommerce & Customer Success Support",
+      "Virtual Assistant, Customer Support & Operations Services | Jesel Cura",
     description:
-      "Explore Jesel Cura's services across Shopify store development, frontend implementation, eCommerce optimization, React, Next.js, Liquid customization, and customer success workflows.",
+      "Explore Jesel Cura's professional services across virtual assistant support, customer support, customer success, operations support, SOPs, CRM workflows, e-commerce operations, and real estate operations.",
+    path: "/services",
   },
   experience: {
+    path: "/experience",
     title:
       "Jesel Cura Experience | Shopify, Frontend Development, eCommerce & Customer Success",
     description:
       "Explore Jesel Cura's experience across Shopify development, frontend projects, eCommerce operations, customer success, workflow optimization, React, Next.js, and Liquid.",
   },
+  caseStudies: {
+    path: "/case-studies",
+    title: "Case Studies | Jesel Cura Operations & Customer Success Support",
+    description:
+      "Read Jesel Cura case studies across operations support, customer success, customer support workflows, e-commerce operations, real estate operations, and SOP development.",
+  },
+  faq: {
+    path: "/faq",
+    title: "FAQ | Jesel Cura Virtual Assistant & Operations Support",
+    description:
+      "Frequently asked questions about working with Jesel Cura for virtual assistant, customer support, customer success, workflow, SOP, and operations support services.",
+  },
   blog: {
+    path: "/blog",
     title: "Shopify, Frontend & Customer Success Insights | Jesel Cura Blog",
     description:
       "Practical insights on Shopify development, frontend development, eCommerce operations, React, Next.js, Liquid, customer success, and customer experience from Jesel Cura.",
   },
   contact: {
+    path: "/contact",
     title: "Contact Jesel Cura | Shopify Development & Customer Success",
     description:
       "Get in touch with Jesel Cura to discuss Shopify development, frontend implementation, eCommerce optimization, React, Next.js, Liquid customization, or customer success support.",

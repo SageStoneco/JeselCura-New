@@ -1,9 +1,8 @@
 import { useEffect } from "react";
-import { useLocation } from "react-router";
 
-const SITE_NAME = "Jesel Cura";
-const SITE_URL = "https://www.jeselcura.me";
-const DEFAULT_IMAGE = "https://images.unsplash.com/photo-1552664730-d307ca884978?w=1200&h=630&fit=crop&auto=format&q=80";
+export const SITE_NAME = "Jesel Cura";
+export const SITE_URL = "https://www.jeselcura.me";
+export const DEFAULT_IMAGE = `${SITE_URL}/og-image.svg`;
 
 type SeoInput = {
   title: string;
@@ -17,7 +16,8 @@ type SeoInput = {
 function absoluteUrl(path = "/") {
   if (/^https?:\/\//i.test(path)) return path;
   const normalizedPath = path.startsWith("/") ? path : `/${path}`;
-  return `${SITE_URL}${normalizedPath}`;
+  const withoutTrailingSlash = normalizedPath !== "/" ? normalizedPath.replace(/\/+$/, "") : normalizedPath;
+  return `${SITE_URL}${withoutTrailingSlash}`;
 }
 
 function setMeta(attr: "name" | "property", key: string, content: string) {
