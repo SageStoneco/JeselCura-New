@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">Jesel Cura — Shopify Developer and Customer Success Specialist</title>
+  <desc id="desc">Open Graph image for Jesel Cura's eCommerce portfolio.</desc>
+  <rect width="1200" height="630" fill="#efeadf"/>
+  <circle cx="1020" cy="110" r="180" fill="#c7b58a" opacity="0.35"/>
+  <circle cx="160" cy="530" r="220" fill="#9ba58d" opacity="0.28"/>
+  <text x="90" y="210" fill="#2d2d2d" font-family="Georgia, serif" font-size="76" font-weight="700">Jesel Cura</text>
+  <text x="94" y="292" fill="#5a5144" font-family="Arial, sans-serif" font-size="38">Shopify Developer &amp; Customer Success Specialist</text>
+  <text x="94" y="370" fill="#2d2d2d" font-family="Arial, sans-serif" font-size="30">Frontend development, eCommerce operations, React, Next.js &amp; Liquid</text>
+  <text x="94" y="455" fill="#816b31" font-family="Arial, sans-serif" font-size="28">www.jeselcura.me</text>
+</svg>
