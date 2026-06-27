@@ -75,7 +75,7 @@ export const services: Service[] = [
     slug: "operations-management",
     title: "Operations Management",
     summary:
-      "I support day-to-day operations, internal coordination, workflow management, and the systems that keep teams aligned and accountable.",
+      "I support day-to-day operations, internal coordination, workflow management, and the systems that keep Shopify, eCommerce, and service teams aligned and accountable.",
     bullets: [
       "Business operations support and coordination",
       "Internal workflow management",
@@ -96,7 +96,7 @@ export const services: Service[] = [
     slug: "customer-success",
     title: "Customer Success & Client Experience",
     summary:
-      "I help businesses strengthen customer communication, onboarding, and support processes to create a better client experience and improve retention.",
+      "I help businesses strengthen customer communication, onboarding, and support processes to create a better eCommerce customer experience, improve retention, and support customer success.",
     bullets: [
       "Onboarding systems and workflows",
       "Client communication processes",
@@ -106,7 +106,7 @@ export const services: Service[] = [
       "Support process optimization",
     ],
     forWho:
-      "Service and SaaS businesses that want a more consistent client experience and stronger retention.",
+      "Service, SaaS, and eCommerce businesses that want a more consistent customer experience and stronger retention.",
     deliverables: [
       "Onboarding playbook and communication templates",
       "Retention-focused support workflows",
@@ -117,7 +117,7 @@ export const services: Service[] = [
     slug: "process-improvement",
     title: "Process Improvement & SOP Development",
     summary:
-      "I build and refine workflows, SOPs, and documentation that reduce bottlenecks, improve consistency, and make operations easier to scale.",
+      "I build and refine workflows, SOPs, and documentation that reduce bottlenecks, improve consistency, and make Shopify operations, support, and delivery easier to scale.",
     bullets: [
       "SOP creation and process documentation",
       "Workflow mapping and redesign",
@@ -138,7 +138,7 @@ export const services: Service[] = [
     slug: "crm-workflow-systems",
     title: "CRM, Reporting & Workflow Systems",
     summary:
-      "I help organize the systems behind operations — from CRM upkeep and reporting visibility to process tracking and admin structure.",
+      "I help organize the systems behind operations — from CRM upkeep and reporting visibility to Shopify process tracking, admin structure, and support workflows.",
     bullets: [
       "CRM updates and maintenance",
       "Reporting dashboards and operational reporting",
@@ -182,20 +182,20 @@ export const services: Service[] = [
     summary:
       "I support Shopify and eCommerce teams with store operations, customer experience workflows, Liquid-aware improvements, payment processes, reporting, and day-to-day execution.",
     bullets: [
-      "Payment operations support",
-      "Transaction monitoring and reporting",
-      "Post-purchase issue resolution support",
+      "Shopify payment operations support",
+      "Transaction monitoring and Shopify reporting",
+      "Post-purchase customer experience support",
       "Fulfillment and order issue coordination",
       "Operational health checks",
       "Customer support workflow support",
       "Shopify storefront and conversion-support coordination",
     ],
     forWho:
-      "E-commerce brands that have outgrown ad-hoc operations and need dependable structure.",
+      "Shopify and eCommerce brands that have outgrown ad-hoc operations and need dependable structure across store, support, and fulfillment workflows.",
     deliverables: [
       "Payment and transaction reporting workflow",
       "Post-purchase and fulfillment issue playbook",
-      "Recurring operational health checks",
+      "Recurring Shopify store optimization and operational health checks",
     ],
   },
 ];
@@ -205,19 +205,19 @@ export type ValueProp = { title: string; body: string };
 export const valueProps: ValueProp[] = [
   {
     title: "Systems and visibility",
-    body: "Strong businesses need more than hard work — they need systems, visibility, and consistent execution behind the scenes.",
+    body: "Strong eCommerce businesses need more than traffic — they need fast storefronts, clear systems, and consistent execution behind the scenes.",
   },
   {
     title: "Workflows and communication",
-    body: "I improve the workflows, communication, and documentation that often decide whether growth feels sustainable or chaotic.",
+    body: "I improve the Shopify workflows, communication, and documentation that often decide whether growth feels sustainable or chaotic.",
   },
   {
     title: "Customer experience and support",
-    body: "Better customer success and support systems create a more consistent client experience and stronger retention.",
+    body: "Better customer success and support systems create a smoother eCommerce customer experience and stronger retention.",
   },
   {
     title: "A foundation for growth",
-    body: "Whether the need is day-to-day support or process improvement, I help build a stronger operational foundation for growth.",
+    body: "Whether the need is Shopify development support, store optimization, or process improvement, I help build a stronger operational foundation for growth.",
   },
 ];
 
@@ -234,11 +234,11 @@ export const outcomes: Outcome[] = [
   },
   {
     title: "Stronger customer and client experience",
-    body: "Support onboarding, communication, and retention with more thoughtful customer success and service workflows.",
+    body: "Support onboarding, communication, retention, and eCommerce customer experience with more thoughtful customer success workflows.",
   },
   {
     title: "Better systems for growth",
-    body: "Document processes, improve reporting, and build operating systems that help teams scale with more confidence.",
+    body: "Document processes, improve reporting, and build Shopify, React, Next.js, and Liquid-friendly systems that help teams scale with more confidence.",
   },
   {
     title: "Reduced operational friction",
@@ -290,7 +290,7 @@ export const experience: Experience[] = [
     company: "MintAds",
     period: "2021 — 2022",
     scope:
-      "Managed payment operations, transaction reporting, customer experience workflows, fraud-related support, and fulfillment issue resolution for a high-volume e-commerce business.",
+      "Managed Shopify-adjacent payment operations, transaction reporting, eCommerce customer experience workflows, fraud-related support, and fulfillment issue resolution for a high-volume e-commerce business.",
     bullets: [
       "Payment operations & transaction reporting",
       "Customer experience workflows",
@@ -405,7 +405,7 @@ export const caseStudies: CaseStudy[] = [
     category: "Operations & Customer Success",
     image: img("1552664730-d307ca884978"),
     excerpt:
-      "Built onboarding systems, process documentation, and workflow improvements that supported smoother service delivery and a stronger client experience.",
+      "Built onboarding systems, process documentation, and workflow improvements that supported smoother service delivery, customer success, and a stronger client experience.",
     challenge:
       "A growing service business was onboarding every client differently and running on memory. As the team grew, the lack of documented systems became the biggest constraint on quality, consistency, and the founder's time.",
     scope: [
@@ -449,12 +449,12 @@ export const caseStudies: CaseStudy[] = [
     excerpt:
       "Managed Shopify-adjacent eCommerce operations, reporting, fulfillment issue handling, and customer experience workflows for a high-volume online business.",
     challenge:
-      "Payment edge cases, fulfillment issues, and post-purchase problems were handled reactively, creating support backlogs and friction in the most sensitive part of the customer journey.",
+      "Payment edge cases, fulfillment issues, and post-purchase problems were handled reactively, creating support backlogs and friction in the most sensitive part of the Shopify customer journey.",
     scope: [
-      "Supported payment operations and transaction reporting.",
+      "Supported payment operations and Shopify transaction reporting.",
       "Coordinated fulfillment and order issue resolution.",
-      "Standardized post-purchase issue handling.",
-      "Set up operational reporting to surface recurring issues early.",
+      "Standardized post-purchase issue handling to improve eCommerce customer experience.",
+      "Set up operational reporting to surface recurring storefront, payment, and fulfillment issues early.",
     ],
     outcomes: [
       "Calmer, more consistent post-purchase customer experience.",
