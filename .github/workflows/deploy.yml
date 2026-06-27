@@ -23,9 +23,7 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: 24
-      - name: Enable pnpm
-        run: corepack enable
+          node-version: 22
       - name: Install dependencies
         run: pnpm install --no-frozen-lockfile
       - name: Build
