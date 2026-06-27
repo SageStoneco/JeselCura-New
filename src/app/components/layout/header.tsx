@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link, NavLink, useNavigate } from "react-router";
+import { Link, NavLink } from "react-router";
 import { Menu } from "lucide-react";
 import { motion } from "motion/react";
 import { brand } from "../../data/assets";
@@ -11,8 +11,6 @@ import { cn } from "../ui/utils";
 export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
-  const navigate = useNavigate();
-
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
@@ -67,10 +65,10 @@ export function Header() {
 
         <div className="flex items-center gap-3">
           <Button
+            asChild
             className="hidden rounded-full px-5 transition-transform duration-300 hover:-translate-y-0.5 sm:inline-flex"
-            onClick={() => navigate("/contact")}
           >
-            Book a Call
+            <Link to="/contact">Book a Call</Link>
           </Button>
 
           <Sheet open={open} onOpenChange={setOpen}>
@@ -101,14 +99,10 @@ export function Header() {
                     </NavLink>
                   ))}
                 </nav>
-                <Button
-                  className="mt-6 w-full rounded-full"
-                  onClick={() => {
-                    setOpen(false);
-                    navigate("/contact");
-                  }}
-                >
-                  Book a Call
+                <Button asChild className="mt-6 w-full rounded-full">
+                  <Link to="/contact" onClick={() => setOpen(false)}>
+                    Book a Call
+                  </Link>
                 </Button>
               </div>
             </SheetContent>
