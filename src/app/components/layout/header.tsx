@@ -33,14 +33,14 @@ export function Header() {
       <div
         className={cn(
           "mx-auto flex w-full max-w-7xl items-center justify-between px-6 transition-all duration-300 md:px-10",
-          scrolled ? "h-16" : "h-20",
+          scrolled ? "h-18" : "h-24",
         )}
       >
         <Link to="/" className="flex items-center gap-2" aria-label="Jesel Cura — home">
           <img
             src={brand.wordmarkHorizontal}
             alt="Jesel Cura logo"
-            className={cn("w-auto max-w-[230px] rounded-sm bg-[var(--cream)]/90 px-1.5 py-1 object-contain shadow-sm ring-1 ring-[var(--gold)]/20 transition-all duration-300", scrolled ? "h-10" : "h-12")}
+            className={cn("w-auto max-w-[300px] rounded-md bg-[var(--cream)] px-2.5 py-1.5 object-contain shadow-md ring-1 ring-[var(--gold)]/35 transition-all duration-300 sm:max-w-[340px]", scrolled ? "h-12" : "h-16")}
           />
         </Link>
 
@@ -80,7 +80,7 @@ export function Header() {
             <SheetContent side="right" className="w-[300px] bg-card">
               <SheetTitle className="sr-only">Navigation</SheetTitle>
               <div className="flex h-full flex-col">
-                <img src={brand.monogram} alt="Jesel Cura logo" className="mt-2 mb-8 h-16 w-16 object-contain" />
+                <img src={brand.monogram} alt="Jesel Cura logo" className="mt-2 mb-8 h-20 w-20 rounded-md bg-[var(--cream)] p-2 object-contain shadow-md ring-1 ring-[var(--gold)]/35" />
                 <nav className="flex flex-col gap-1">
                   {navLinks.map((link) => (
                     <NavLink
