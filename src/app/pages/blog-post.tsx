@@ -65,7 +65,7 @@ export function BlogPostPage() {
         <div className="overflow-hidden rounded-2xl border border-border bg-secondary">
           <ImageWithFallback
             src={post.image}
-            alt={post.title}
+            alt={`Blog image for ${post.title}`}
             className="aspect-[16/9] w-full object-cover"
           />
         </div>

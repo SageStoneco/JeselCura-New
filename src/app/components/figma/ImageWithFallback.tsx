@@ -11,6 +11,7 @@ export function ImageWithFallback(props: React.ImgHTMLAttributes<HTMLImageElemen
   }
 
   const { src, alt, style, className, ...rest } = props
+  const fallbackAlt = alt ?? 'Image unavailable'
 
   return didError ? (
     <div
@@ -18,7 +19,7 @@ export function ImageWithFallback(props: React.ImgHTMLAttributes<HTMLImageElemen
       style={style}
     >
       <div className="flex items-center justify-center w-full h-full">
-        <img src={ERROR_IMG_SRC} alt="Error loading image" {...rest} data-original-url={src} />
+        <img src={ERROR_IMG_SRC} alt={fallbackAlt} {...rest} data-original-url={src} />
       </div>
     </div>
   ) : (
