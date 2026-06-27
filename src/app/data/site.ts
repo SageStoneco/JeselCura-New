@@ -24,31 +24,31 @@ export const seo = {
       "Shopify Developer and Customer Success Specialist helping eCommerce businesses build, optimize, and scale Shopify stores with exceptional customer experiences.",
   },
   about: {
-    title: "About Jesel Cura | Operations, Customer Success & Process Improvement",
+    title: "About Jesel Cura | Shopify, Frontend & Customer Success",
     description:
-      "Learn more about Jesel Cura's background in business operations, customer success, SOP development, workflow optimization, e-commerce operations, and real estate support.",
+      "Learn more about Jesel Cura's background in Shopify development, frontend development, eCommerce operations, React, Next.js, Liquid, and customer success.",
   },
   expertise: {
     title:
-      "Operations Consulting Services | Customer Success, SOPs, Workflow & Business Operations Support",
+      "Shopify Development Services | Frontend, eCommerce & Customer Success Support",
     description:
-      "Explore Jesel Cura's services across business operations, customer success, SOP development, workflow optimization, real estate operations, e-commerce support, CRM systems, and reporting.",
+      "Explore Jesel Cura's services across Shopify store development, frontend implementation, eCommerce optimization, React, Next.js, Liquid customization, and customer success workflows.",
   },
   experience: {
     title:
-      "Jesel Cura Experience | Operations, Customer Success, E-commerce & Real Estate Support",
+      "Jesel Cura Experience | Shopify, Frontend Development, eCommerce & Customer Success",
     description:
-      "Explore Jesel Cura's experience across operations leadership, customer success, e-commerce operations, process improvement, reporting systems, and real estate operations support.",
+      "Explore Jesel Cura's experience across Shopify development, frontend projects, eCommerce operations, customer success, workflow optimization, React, Next.js, and Liquid.",
   },
   blog: {
-    title: "Operations, Customer Success & Workflow Insights | Jesel Cura Blog",
+    title: "Shopify, Frontend & Customer Success Insights | Jesel Cura Blog",
     description:
-      "Practical insights on operations management, customer success, SOP development, workflow optimization, e-commerce operations, and real estate operations from Jesel Cura.",
+      "Practical insights on Shopify development, frontend development, eCommerce operations, React, Next.js, Liquid, customer success, and customer experience from Jesel Cura.",
   },
   contact: {
-    title: "Contact Jesel Cura | Operations & Customer Success Support",
+    title: "Contact Jesel Cura | Shopify Development & Customer Success",
     description:
-      "Get in touch with Jesel Cura to discuss business operations support, customer success workflows, SOP development, process improvement, e-commerce operations, or real estate operational support.",
+      "Get in touch with Jesel Cura to discuss Shopify development, frontend implementation, eCommerce optimization, React, Next.js, Liquid customization, or customer success support.",
   },
 };
 
