@@ -9,6 +9,7 @@ export function NotFound() {
   useSeo({
     title: "Page not found | Jesel Cura",
     description: "The page you're looking for doesn't exist or may have moved.",
+    noindex: true,
   });
   return (
     <Container className="flex min-h-[70vh] flex-col items-center justify-center py-24 text-center">

@@ -17,6 +17,9 @@ export function CaseStudyPage() {
   useSeo({
     title: study ? `${study.title} — Case Study | Jesel Cura` : "Case study not found | Jesel Cura",
     description: study?.excerpt ?? "Operations and customer success case studies from Jesel Cura.",
+    path: study ? `/work/${study.slug}` : undefined,
+    image: study?.image,
+    noindex: !study,
   });
 
   if (!study) return <NotFound />;
