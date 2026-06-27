@@ -67,7 +67,7 @@ export function Home() {
       <BlogSection />
       <FaqSection />
       <CtaBanner
-        title="Need an operations partner who can bring clarity, structure, and follow-through to your business?"
+        title="Contact Jesel to Bring Clarity, Structure, and Follow-Through to Your Business"
         description="If you're looking for support across operations, customer experience, workflows, or process improvement, I'd love to learn more about your business and where I can help."
       />
     </>
