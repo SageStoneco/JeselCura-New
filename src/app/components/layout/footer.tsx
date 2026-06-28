@@ -1,7 +1,7 @@
 import { Link } from "react-router";
 import { Mail, MapPin, ArrowUpRight } from "lucide-react";
 import { brand, contactInfo } from "../../data/assets";
-import { navLinks, services } from "../../data/site";
+import { navLinks } from "../../data/site";
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -13,8 +13,9 @@ export function Footer() {
           <div>
             <img src={brand.wordmarkHorizontal} alt="Jesel Cura logo" className="h-11 w-auto object-contain" />
             <p className="mt-5 max-w-xs text-sm leading-relaxed text-muted-foreground">
-              Operations leadership, customer success strategy, and scalable
-              systems for founders and growing businesses.
+              Fractional customer success and operations consulting for SaaS,
+              Shopify, and e-commerce teams that need clearer onboarding,
+              support workflows, SOPs, and handoffs.
             </p>
           </div>
 
@@ -32,18 +33,33 @@ export function Footer() {
           </div>
 
           <div>
-            <h4 className="mb-4 text-foreground">Expertise</h4>
+            <h4 className="mb-4 text-foreground">Priority services</h4>
             <ul className="space-y-2.5">
-              {services.slice(0, 5).map((s) => (
-                <li key={s.slug}>
-                  <Link
-                    to="/services"
-                    className="text-sm text-muted-foreground transition-colors hover:text-foreground"
-                  >
-                    {s.title}
-                  </Link>
-                </li>
-              ))}
+              <li>
+                <Link to="/fractional-customer-success-consultant" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
+                  Fractional customer success consultant
+                </Link>
+              </li>
+              <li>
+                <Link to="/shopify-operations-support" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
+                  Shopify operations support
+                </Link>
+              </li>
+              <li>
+                <Link to="/operations-audit" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
+                  Operations audit
+                </Link>
+              </li>
+              <li>
+                <Link to="/case-studies" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
+                  Customer success case studies
+                </Link>
+              </li>
+              <li>
+                <Link to="/contact" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
+                  Book a discovery call
+                </Link>
+              </li>
             </ul>
           </div>
 

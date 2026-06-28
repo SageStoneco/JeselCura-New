@@ -31,7 +31,7 @@ export function FaqPage() {
       <JsonLd variant="faq" />
       <PageHero
         eyebrow="FAQ"
-        title="Frequently Asked Questions"
+        title="Customer Success & Operations Consulting FAQ"
         description="Answers about working with Jesel Cura for customer success consulting, onboarding workflows, support operations, Shopify operations, SOPs, and fractional support."
       />
 

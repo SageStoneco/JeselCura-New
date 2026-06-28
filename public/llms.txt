@@ -1,0 +1,33 @@
+# Jesel Cura
+
+> Fractional Customer Success & Operations Consultant for SaaS and Shopify teams.
+
+Jesel Cura helps lean SaaS, Shopify, e-commerce, and service teams improve the customer-facing operations that affect onboarding, support, SOPs, handoffs, CRM workflows, retention follow-through, and day-to-day execution.
+
+The site is intended for founders, operators, customer success leads, support managers, and small teams that need practical operational support without keyword-stuffed claims, invented metrics, or unrealistic ranking promises.
+
+## Main services
+
+- Fractional Customer Success Consulting: ongoing customer success and operations support for SaaS teams that need better onboarding, CRM workflows, SOPs, support operations, and retention routines.
+- Shopify Operations Support: practical workflow, SOP, support, order issue, and post-purchase operations support for Shopify and e-commerce teams.
+- Operations Audit: a diagnostic review of onboarding, support workflows, SOPs, customer handoffs, and operational bottlenecks with a prioritized action plan.
+- Customer Onboarding and Support Operations: workflow cleanup, documentation, templates, escalation paths, and implementation support for customer-facing teams.
+
+## Key URLs
+
+- Home: https://www.jeselcura.me/
+- About: https://www.jeselcura.me/about
+- Services: https://www.jeselcura.me/services
+- Case studies: https://www.jeselcura.me/case-studies
+- FAQ: https://www.jeselcura.me/faq
+- Operations audit: https://www.jeselcura.me/operations-audit
+- Fractional customer success consultant: https://www.jeselcura.me/fractional-customer-success-consultant
+- Shopify operations support: https://www.jeselcura.me/shopify-operations-support
+- SaaS onboarding workflow case study: https://www.jeselcura.me/case-studies/saas-onboarding-workflow-case-study
+- Shopify support operations case study: https://www.jeselcura.me/case-studies/shopify-support-operations-case-study
+- SaaS onboarding article: https://www.jeselcura.me/blog/improve-saas-customer-onboarding
+- Shopify support workflow checklist: https://www.jeselcura.me/blog/shopify-customer-support-workflow-checklist
+
+## Contact
+
+- Contact page: https://www.jeselcura.me/contact
