@@ -90,6 +90,9 @@ export function About() {
                   to adapt systems, processes, and support structures to fit the needs
                   of the business.
                 </p>
+                <p>
+                  If you need practical help now, explore my <Link to="/services" className="font-medium text-foreground underline underline-offset-4">customer success and operations services</Link>, review <Link to="/case-studies" className="font-medium text-foreground underline underline-offset-4">case studies</Link>, or <Link to="/contact" className="font-medium text-foreground underline underline-offset-4">book a discovery call</Link>.
+                </p>
               </div>
             </Reveal>
           </div>
