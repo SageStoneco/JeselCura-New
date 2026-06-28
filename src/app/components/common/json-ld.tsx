@@ -10,10 +10,10 @@ const personSchema = {
   name: "Jesel Cura",
   url: SITE_URL,
   image: `${SITE_URL}/og-image.svg`,
-  jobTitle: "Fractional Customer Success and Operations Consultant",
+  jobTitle: "Fractional Customer Success & Operations Consultant",
   description:
     "Jesel Cura helps SaaS, Shopify, and e-commerce teams improve onboarding, support workflows, SOPs, customer handoffs, retention operations, and day-to-day operations.",
-  sameAs: [SITE_URL, contactInfo.linkedin],
+  sameAs: [contactInfo.linkedin],
   email: contactInfo.email,
 };
 
@@ -34,6 +34,17 @@ const professionalServiceSchema = {
   founder: { "@type": "Person", name: "Jesel Cura", url: SITE_URL },
   areaServed: "Worldwide",
   serviceType: services.map(([name]) => name),
+  knowsAbout: [
+    "SaaS operations",
+    "Shopify operations",
+    "ecommerce operations",
+    "customer success operations",
+    "SOP development",
+    "customer onboarding workflow cleanup",
+    "CRM workflow improvement",
+    "customer support operations",
+    "retention operations",
+  ],
   hasOfferCatalog: {
     "@type": "OfferCatalog",
     name: "Customer success and operations consulting services",
@@ -44,7 +55,15 @@ const professionalServiceSchema = {
   },
 };
 
-const websiteSchema = { "@context": "https://schema.org", "@type": "WebSite", name: "Jesel Cura", url: SITE_URL };
+const websiteSchema = { "@context": "https://schema.org", "@type": "WebSite", name: "Jesel Cura", url: SITE_URL, description: "Fractional customer success and operations consulting for SaaS, Shopify, and ecommerce teams.", publisher: { "@type": "Person", name: "Jesel Cura", url: SITE_URL } };
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+  ],
+};
 const serviceSchemas = services.map(([name, description]) => ({ "@context": "https://schema.org", "@type": "Service", name, description, provider: { "@type": "Person", name: "Jesel Cura", url: SITE_URL }, areaServed: "Worldwide" }));
 const faqSchema = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.structuredDataAnswer ?? String(f.a) } })) };
 const fractionalCsSchema = {
@@ -93,6 +112,6 @@ const shopifyOpsFaqSchema = {
 const contactPageSchema = { "@context": "https://schema.org", "@type": "ContactPage", name: "Book a Discovery Call | Jesel Cura", url: `${SITE_URL}/contact`, about: professionalServiceSchema };
 
 export function JsonLd({ variant = "home" }: { variant?: JsonLdVariant }) {
-  const schemas = variant === "home" ? [personSchema, professionalServiceSchema, websiteSchema] : variant === "services" ? serviceSchemas : variant === "faq" ? [faqSchema] : variant === "fractionalCs" ? [fractionalCsSchema, fractionalCsFaqSchema] : variant === "shopifyOps" ? [shopifyOpsSchema, shopifyOpsFaqSchema] : [contactPageSchema];
+  const schemas = variant === "home" ? [personSchema, professionalServiceSchema, websiteSchema, breadcrumbSchema] : variant === "services" ? serviceSchemas : variant === "faq" ? [faqSchema] : variant === "fractionalCs" ? [fractionalCsSchema, fractionalCsFaqSchema] : variant === "shopifyOps" ? [shopifyOpsSchema, shopifyOpsFaqSchema] : [contactPageSchema];
   return <>{schemas.map((schema, i) => <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />)}</>;
 }
