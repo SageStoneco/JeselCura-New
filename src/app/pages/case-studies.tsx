@@ -1,43 +1,12 @@
+import { Link } from "react-router";
 import { caseStudies, seo } from "../data/site";
 import { useSeo } from "../lib/seo";
+import { Button } from "../components/ui/button";
 import { Container, Section } from "../components/common/container";
 import { PageHero } from "../components/common/page-hero";
-import { SectionHeader } from "../components/common/section-header";
-import { Reveal } from "../components/common/reveal";
-import { CaseStudyCard } from "../components/cards/case-study-card";
 import { CtaBanner } from "../components/common/cta-banner";
 
 export function CaseStudies() {
   useSeo(seo.caseStudies);
-
-  return (
-    <>
-      <PageHero
-        eyebrow="Case studies"
-        title="Operational Support and Customer Success Impact Stories"
-        description="Explore examples of how structured operations, customer support workflows, SOPs, and follow-through help growing businesses reduce friction and create better customer experiences."
-      />
-
-      <Section>
-        <Container>
-          <Reveal>
-            <SectionHeader
-              eyebrow="Portfolio"
-              title="Case studies"
-              description="A closer look at the operational challenges Jesel Cura helps businesses work through."
-            />
-          </Reveal>
-          <div className="mt-12 grid gap-6 md:grid-cols-2">
-            {caseStudies.map((study, i) => (
-              <Reveal key={study.slug} delay={(i % 2) * 0.08}>
-                <CaseStudyCard study={study} />
-              </Reveal>
-            ))}
-          </div>
-        </Container>
-      </Section>
-
-      <CtaBanner />
-    </>
-  );
+  return <><PageHero eyebrow="Case studies" title="Customer Success & Operations Case Studies" description="Examples of how clearer onboarding, support operations, SOPs, handoffs, and operational follow-through help lean teams reduce friction without inventing metrics or fake results." /><Section><Container><div className="space-y-8">{caseStudies.map((study)=><article key={study.slug} className="rounded-3xl border border-border bg-card p-8 md:p-10"><p className="eyebrow text-[var(--gold)]">Client type: {study.category}</p><h2 className="mt-3">{study.title}</h2><div className="mt-8 grid gap-6 md:grid-cols-2"><div><h3>Challenge</h3><p className="mt-2 text-sm leading-relaxed text-muted-foreground">{study.challenge}</p><h3 className="mt-6">What was broken</h3><p className="mt-2 text-sm leading-relaxed text-muted-foreground">Workflows depended too much on memory, scattered communication, manual follow-up, and unclear ownership across customer-facing operations.</p><h3 className="mt-6">What changed</h3><ul className="mt-2 space-y-2 text-sm text-muted-foreground">{study.scope.map((item)=><li key={item}>• {item}</li>)}</ul></div><div><h3>Tools or processes improved</h3><p className="mt-2 text-sm leading-relaxed text-muted-foreground">Onboarding workflows, customer communications, SOPs, reporting visibility, support processes, and operational handoffs where relevant to the engagement.</p><h3 className="mt-6">Outcome</h3><ul className="mt-2 space-y-2 text-sm text-muted-foreground">{study.outcomes.map((item)=><li key={item}>• {item}</li>)}</ul><h3 className="mt-6">What similar teams can learn</h3><p className="mt-2 text-sm leading-relaxed text-muted-foreground">Clear ownership, documented workflows, and consistent follow-up often reduce manual work and make customer handoffs easier to manage.</p><Button asChild className="mt-6 rounded-full"><Link to="/contact">Book a Discovery Call</Link></Button></div></div></article>)}</div></Container></Section><CtaBanner title="Ready to make your customer operations easier to run?" description="Book a discovery call to discuss your onboarding, support workflows, SOPs, and operations needs." /></>;
 }

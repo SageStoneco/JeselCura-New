@@ -12,6 +12,7 @@ import { FaqPage } from "./pages/faq";
 import { Contact } from "./pages/contact";
 import { Inbox } from "./pages/inbox";
 import { NotFound } from "./pages/not-found";
+import { LandingPage } from "./pages/landing-page";
 
 export const router = createBrowserRouter([
   {
@@ -28,6 +29,13 @@ export const router = createBrowserRouter([
       { path: "blog", Component: Blog },
       { path: "blog/:slug", Component: BlogPostPage },
       { path: "work/:slug", Component: CaseStudyPage },
+      { path: "fractional-customer-success-consultant", Component: LandingPage },
+      { path: "customer-onboarding-consultant", Component: LandingPage },
+      { path: "support-operations-consultant", Component: LandingPage },
+      { path: "sop-consultant", Component: LandingPage },
+      { path: "shopify-operations-support", Component: LandingPage },
+      { path: "operations-audit", Component: LandingPage },
+      { path: "customer-retention-consultant", Component: LandingPage },
       { path: "contact", Component: Contact },
       { path: "inbox", Component: Inbox },
       { path: "*", Component: NotFound },
