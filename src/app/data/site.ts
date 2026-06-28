@@ -23,9 +23,9 @@ export const navLinks: NavLink[] = [
 export const seo = {
   home: {
     path: "/",
-    title: "Fractional CS & Ops Consultant | Jesel Cura",
+    title: "Fractional Customer Success & Operations Consultant | Jesel Cura",
     description:
-      "Fractional customer success and operations support for SaaS and Shopify teams improving onboarding, SOPs, CRM workflows, and retention.",
+      "Jesel Cura helps SaaS, Shopify, and ecommerce teams clean up onboarding, support workflows, SOPs, CRM processes, and retention operations.",
     ogDescription:
       "Fractional customer success and operations support for SaaS and e-commerce teams that need cleaner onboarding, support workflows, SOPs, and retention operations.",
     twitterDescription:
@@ -42,7 +42,7 @@ export const seo = {
       "Learn about Jesel Cura’s approach to customer success, support operations, onboarding workflows, SOPs, and operational support for SaaS and e-commerce teams.",
   },
   expertise: {
-    title: "CS & Operations Consulting Services | Jesel Cura",
+    title: "Customer Success & Operations Consulting Services | Jesel Cura",
     description:
       "Explore operations audits, optimization sprints, onboarding support, SOP development, and fractional customer success operations support for SaaS and e-commerce teams.",
     path: "/services",
@@ -59,7 +59,7 @@ export const seo = {
   },
   caseStudies: {
     path: "/case-studies",
-    title: "CS & Operations Case Studies | Jesel Cura",
+    title: "Customer Success & Operations Case Studies | Jesel Cura",
     description:
       "See how Jesel Cura helps SaaS and e-commerce teams improve onboarding, support operations, SOPs, retention workflows, and customer experience.",
     ogDescription:
