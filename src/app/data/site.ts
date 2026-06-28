@@ -442,6 +442,49 @@ export type CaseStudy = {
 };
 
 export const caseStudies: CaseStudy[] = [
+
+  {
+    slug: "saas-onboarding-workflow-case-study",
+    title: "SaaS Customer Onboarding Workflow Case Study",
+    category: "SaaS Customer Success",
+    image: img("1551434678-e076c223a692"),
+    excerpt:
+      "A placeholder proof page for a SaaS team that needs a clearer onboarding workflow, customer handoffs, activation checklist, SOPs, and CRM follow-up rhythm.",
+    challenge:
+      "[Client type] had a SaaS customer onboarding workflow that depended on manual reminders, scattered customer notes, and inconsistent handoffs after signup. The goal was to make activation easier to track without adding another tool.",
+    scope: [
+      "Reviewed the customer journey from signup through first value and ongoing support.",
+      "Audited onboarding emails, kickoff steps, CRM fields, task ownership, and internal handoffs.",
+      "Created a practical onboarding checklist, customer communication templates, and SOP notes for recurring steps.",
+      "Mapped where screenshots, workflow diagrams, anonymized CRM examples, and [Client quote] should be added before publishing.",
+    ],
+    outcomes: [
+      "A clearer customer onboarding workflow with defined ownership, statuses, and next actions.",
+      "A before-and-after narrative ready to update with [Measurable result] once real data is available.",
+      "Suggested trust signals: anonymized workflow screenshots, tool list, stakeholder roles, and approved client quote.",
+    ],
+  },
+  {
+    slug: "shopify-support-operations-case-study",
+    title: "Shopify Support Operations Case Study",
+    category: "Shopify Operations Support",
+    image: img("1556741533-6e6a62bd8b49"),
+    excerpt:
+      "A placeholder proof page for a Shopify or e-commerce team improving order issue handling, support SOPs, post-purchase communication, and escalation workflows.",
+    challenge:
+      "[Client type] was handling Shopify support operations reactively across order issues, fulfillment questions, returns, payment exceptions, and customer updates. The goal was to make support calmer, more consistent, and easier for a small team to run.",
+    scope: [
+      "Reviewed common support tickets, Shopify order workflows, fulfillment handoffs, escalation paths, and customer communication templates.",
+      "Documented support SOPs for recurring order issues, refund or return scenarios, and post-purchase updates.",
+      "Created checklist-style workflows for triage, ownership, resolution, and follow-up.",
+      "Marked where anonymized ticket examples, workflow diagrams, screenshots, and [Client quote] should be added before publishing.",
+    ],
+    outcomes: [
+      "A stronger Shopify customer support workflow with clearer triage, escalation, and follow-up steps.",
+      "A results section ready for [Measurable result] after verified client data is available.",
+      "Suggested trust signals: anonymized support board, Shopify workflow screenshot, SOP excerpt, and approved testimonial placeholder.",
+    ],
+  },
   {
     slug: "service-business-operations",
     title: "Service business operations",
@@ -597,6 +640,102 @@ export const blogCategories = [
 ];
 
 export const blogPosts: BlogPost[] = [
+
+  {
+    slug: "improve-saas-customer-onboarding-without-more-tools",
+    title: "How to Improve SaaS Customer Onboarding Without Adding More Tools",
+    category: "Customer Success",
+    date: "June 28, 2026",
+    readTime: "9 min read",
+    excerpt:
+      "A practical guide to improving SaaS customer onboarding by clarifying ownership, checklists, customer communication, CRM stages, and activation workflows before buying another platform.",
+    image: img("1551434678-e076c223a692", 1400, 900),
+    featured: true,
+    body: [
+      { paragraphs: [
+        "If SaaS customer onboarding feels messy, the first instinct is often to add another tool. But most onboarding problems start before the tool layer: unclear ownership, vague activation milestones, inconsistent customer communication, and missing follow-up rhythms.",
+        "Before you buy more software, tighten the workflow your team already has. A cleaner customer onboarding workflow can improve visibility, reduce manual chasing, and help customers reach value with less confusion. This article walks through practical steps for lean SaaS teams that want better customer success operations without adding complexity."
+      ]},
+      { heading: "Start by defining what activated actually means", paragraphs: [
+        "Onboarding cannot be improved until the team agrees on the destination. For one SaaS product, activation might mean importing data and inviting the first teammate. For another, it might mean completing a setup checklist, launching the first campaign, or using a core feature three times.",
+        "Write the activation definition in plain language. Then list the customer actions, internal actions, and support moments required to get there. If a step does not help the customer reach first value, it may be noise."
+      ]},
+      { heading: "Map the current onboarding workflow", paragraphs: [
+        "Document what happens today from signup or closed-won through first value. Include emails, kickoff calls, CRM updates, help docs, Slack messages, payment checks, setup tasks, and support handoffs. The goal is not a beautiful diagram. The goal is to see where work waits, duplicates, or disappears.",
+        "Useful example: Signup received → account created → welcome email sent → setup checklist assigned → data import reviewed → first success checkpoint scheduled → support handoff completed. Under each step, name the owner, tool, trigger, and definition of done."
+      ]},
+      { heading: "Build a simple onboarding checklist", paragraphs: [
+        "An onboarding checklist should show what must happen, who owns it, when it is due, and what blocks progress. Keep it short enough that the team will use it. Include customer-facing steps and internal steps so nobody assumes someone else handled the follow-up.",
+        "Checklist items may include: confirm account details, send welcome message, verify setup requirements, schedule kickoff if needed, track activation milestone, log blockers in the CRM, send first-value follow-up, and move the customer to the right post-onboarding segment."
+      ]},
+      { heading: "Use your CRM as the source of truth", paragraphs: [
+        "A CRM or customer record does not need to be complicated to be useful. Create a small set of onboarding statuses that reflect the real journey: New, Setup Started, Waiting on Customer, Blocked, Activated, Handoff Complete. Add only the fields your team will actually use.",
+        "If your CRM says every customer is fine but your team is tracking problems in private spreadsheets, the CRM is not telling the truth. Reduce fields, clarify stage definitions, and make updates part of the workflow instead of a separate admin chore."
+      ]},
+      { heading: "Standardize customer communication", paragraphs: [
+        "Customers should not receive a different onboarding experience based on who happens to help them. Create templates for the welcome email, setup reminder, blocker follow-up, first-value check-in, and post-onboarding handoff. Keep the tone human and adaptable.",
+        "A useful template includes the customer goal, the next action, the owner, the due date, and where to ask for help. This reduces ambiguity without sounding robotic."
+      ]},
+      { heading: "Common mistakes", paragraphs: [
+        "Common mistakes include tracking too many onboarding stages, skipping ownership, sending reminders with no clear next action, documenting SOPs far away from the work, and measuring activity instead of customer activation.",
+        "Another mistake is treating onboarding as a one-time setup project. Onboarding should feed customer success operations: what customers struggle with early often predicts future support volume, retention risk, and expansion readiness."
+      ]},
+      { heading: "When to get help", paragraphs: [
+        "Consider outside help if onboarding depends on one person, customers repeatedly ask what happens next, support tickets spike after signup, the CRM is not trusted, or the team has outgrown founder-led onboarding.",
+        "A fractional customer success and operations consultant can audit the workflow, document SOPs, clean up CRM stages, and create a practical onboarding system your team can actually maintain."
+      ], callout: "Improve the workflow first. Add tools only after the process is clear."},
+      { heading: "CTA", paragraphs: [
+        "Need a clearer SaaS onboarding workflow? Start with the fractional customer success consultant page, review the operations audit, browse case studies, or contact Jesel Cura to discuss your current onboarding process."
+      ]}
+    ],
+  },
+  {
+    slug: "shopify-customer-support-workflow-checklist",
+    title: "Shopify Customer Support Workflow Checklist for Small Ecommerce Teams",
+    category: "E-commerce Operations",
+    date: "June 28, 2026",
+    readTime: "9 min read",
+    excerpt:
+      "A practical Shopify customer support workflow checklist for small ecommerce teams improving support SOPs, order issue handling, escalations, and post-purchase customer experience.",
+    image: img("1556741533-6e6a62bd8b49", 1400, 900),
+    body: [
+      { paragraphs: [
+        "A Shopify customer support workflow is more than answering tickets quickly. It is the system that connects orders, fulfillment, returns, refunds, payment issues, product questions, and customer updates so small teams can respond consistently without losing context.",
+        "If your ecommerce team is handling support from memory, every exception becomes harder than it needs to be. The checklist below helps you organize Shopify support operations with practical SOPs and clear ownership."
+      ]},
+      { heading: "Define support categories before you write SOPs", paragraphs: [
+        "Start by grouping the support work your team sees most often. Common categories include where is my order, address changes, damaged or missing items, returns and exchanges, refund requests, discount code issues, payment questions, product questions, and fulfillment delays.",
+        "Each category should have a clear owner, response template, Shopify lookup steps, escalation rule, and definition of done. This makes the support workflow easier to train and easier to improve."
+      ]},
+      { heading: "Build the core Shopify support workflow", paragraphs: [
+        "A simple workflow usually looks like this: ticket received → category assigned → order reviewed in Shopify → fulfillment or payment status checked → response sent → escalation created if needed → resolution logged → customer follow-up completed.",
+        "The important part is not the exact tool. The important part is that every support request has a status, owner, next action, and closing step. Without those basics, tickets get answered but issues remain unresolved."
+      ]},
+      { heading: "Create SOPs for recurring issues", paragraphs: [
+        "Support SOPs should be short, searchable, and close to the work. For each recurring issue, include when to use the SOP, what to check in Shopify, what to say to the customer, when to escalate, and how to document the outcome.",
+        "Example SOP topics: delayed shipment, wrong address after checkout, failed payment, refund request, exchange request, damaged item, missing package, subscription change, fraud review, and VIP customer escalation."
+      ]},
+      { heading: "Checklist for small ecommerce teams", paragraphs: [
+        "Use this ecommerce customer support checklist: define ticket categories; create macros or response templates; document Shopify lookup steps; clarify refund and return rules; assign escalation owners; create a daily support review; track recurring issues; review unresolved tickets; update SOPs monthly; and share recurring customer experience patterns with operations or fulfillment.",
+        "The checklist works best when one person owns maintenance. If everyone owns the support process, nobody owns the support process."
+      ]},
+      { heading: "Examples of workflow improvements", paragraphs: [
+        "If customers often ask about order status, improve the post-purchase email sequence and internal order-status macro. If refunds are inconsistent, document refund rules and approval thresholds. If fulfillment delays create angry tickets, create a proactive delay message and escalation workflow.",
+        "Small improvements compound when they remove repeated decisions from the support queue. The goal is not to remove human judgment; it is to save human judgment for the situations that actually need it."
+      ]},
+      { heading: "Common mistakes", paragraphs: [
+        "Common mistakes include using too many ticket tags, writing long SOPs nobody reads, failing to connect support insights back to fulfillment, skipping follow-up after escalation, and letting refund decisions vary by agent or day.",
+        "Another mistake is treating Shopify support operations as purely reactive. Support data often reveals product page confusion, shipping communication gaps, fulfillment bottlenecks, and retention risks."
+      ]},
+      { heading: "When to get help", paragraphs: [
+        "Get help when your team keeps answering the same questions, support quality depends on one person, refunds and returns feel inconsistent, order issues sit unresolved, or customer experience problems are creating operational drag.",
+        "Shopify operations support can help you audit tickets, build support SOPs, clean up escalation paths, and create a workflow your team can run every day."
+      ], callout: "A calm support queue usually starts with clear operations, not faster typing."},
+      { heading: "CTA", paragraphs: [
+        "Need a clearer Shopify customer support workflow? Review Shopify operations support, start with an operations audit, browse case studies, or contact Jesel Cura to discuss your support process."
+      ]}
+    ],
+  },
   {
     slug: "customer-success-and-operational-excellence",
     title: "The connection between customer success and operational excellence",

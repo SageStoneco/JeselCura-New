@@ -6,7 +6,87 @@ import { Container, Section } from "../components/common/container";
 import { PageHero } from "../components/common/page-hero";
 import { CtaBanner } from "../components/common/cta-banner";
 
+const filters = [
+  "SaaS customer success",
+  "Shopify operations support",
+  "Customer onboarding",
+  "Support operations",
+  "SOP development",
+  "CRM workflows",
+  "Customer retention",
+  "Ecommerce customer experience",
+];
+
 export function CaseStudies() {
   useSeo(seo.caseStudies);
-  return <><PageHero eyebrow="Case studies" title="Customer Success & Operations Case Studies" description="Examples of how clearer onboarding, support operations, SOPs, handoffs, and operational follow-through help lean teams reduce friction without inventing metrics or fake results." /><Section><Container><div className="space-y-8">{caseStudies.map((study)=><article key={study.slug} className="rounded-3xl border border-border bg-card p-8 md:p-10"><p className="eyebrow text-[var(--gold)]">Client type: {study.category}</p><h2 className="mt-3">{study.title}</h2><div className="mt-8 grid gap-6 md:grid-cols-2"><div><h3>Challenge</h3><p className="mt-2 text-sm leading-relaxed text-muted-foreground">{study.challenge}</p><h3 className="mt-6">What was broken</h3><p className="mt-2 text-sm leading-relaxed text-muted-foreground">Workflows depended too much on memory, scattered communication, manual follow-up, and unclear ownership across customer-facing operations.</p><h3 className="mt-6">What changed</h3><ul className="mt-2 space-y-2 text-sm text-muted-foreground">{study.scope.map((item)=><li key={item}>• {item}</li>)}</ul></div><div><h3>Tools or processes improved</h3><p className="mt-2 text-sm leading-relaxed text-muted-foreground">Onboarding workflows, customer communications, SOPs, reporting visibility, support processes, and operational handoffs where relevant to the engagement.</p><h3 className="mt-6">Outcome</h3><ul className="mt-2 space-y-2 text-sm text-muted-foreground">{study.outcomes.map((item)=><li key={item}>• {item}</li>)}</ul><h3 className="mt-6">What similar teams can learn</h3><p className="mt-2 text-sm leading-relaxed text-muted-foreground">Clear ownership, documented workflows, and consistent follow-up often reduce manual work and make customer handoffs easier to manage.</p><div className="mt-6 flex flex-wrap gap-3"><Button asChild className="rounded-full"><Link to="/contact">Book a Discovery Call</Link></Button><Button asChild variant="outline" className="rounded-full bg-transparent"><Link to="/services">View Services</Link></Button></div></div></div></article>)}</div></Container></Section><CtaBanner title="Ready to make your customer operations easier to run?" description="Book a discovery call to discuss your onboarding, support workflows, SOPs, and operations needs." /></>;
+  return (
+    <>
+      <PageHero
+        eyebrow="Case studies"
+        title="Customer Success & Operations Case Studies"
+        description="Proof-focused examples and templates showing how clearer onboarding, support operations, SOPs, CRM workflows, and customer communication can help lean SaaS and Shopify teams reduce friction. Placeholder case studies are clearly marked and ready for real client details."
+      />
+
+      <Section>
+        <Container>
+          <div className="mx-auto max-w-3xl text-center">
+            <p className="text-lg leading-relaxed text-muted-foreground">
+              This library is designed to show the types of operational problems I help solve: messy SaaS onboarding, reactive Shopify support, missing SOPs, unclear CRM stages, scattered handoffs, and retention workflows that need more structure.
+            </p>
+          </div>
+
+          <div className="mt-10 rounded-3xl border border-border bg-[#efeadf] p-6 md:p-8">
+            <h2 className="text-2xl">Suggested filters</h2>
+            <div className="mt-5 flex flex-wrap gap-3">
+              {filters.map((filter) => (
+                <span key={filter} className="rounded-full border border-border bg-card px-4 py-2 text-sm text-foreground/80">
+                  {filter}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div className="mt-12 grid gap-6 md:grid-cols-2">
+            {caseStudies.map((study) => (
+              <article key={study.slug} className="flex h-full flex-col rounded-3xl border border-border bg-card p-8">
+                <p className="eyebrow text-[var(--gold)]">{study.category}</p>
+                <h2 className="mt-3 text-2xl">{study.title}</h2>
+                <p className="mt-4 flex-1 text-sm leading-relaxed text-muted-foreground">{study.excerpt}</p>
+                <div className="mt-6">
+                  <h3 className="text-base">What the work covers</h3>
+                  <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
+                    {study.scope.slice(0, 3).map((item) => (
+                      <li key={item}>• {item}</li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="mt-7 flex flex-wrap gap-3">
+                  <Button asChild className="rounded-full">
+                    <Link to={`/case-studies/${study.slug}`}>Read the case study</Link>
+                  </Button>
+                  <Button asChild variant="outline" className="rounded-full bg-transparent">
+                    <Link to="/operations-audit">Start with an audit</Link>
+                  </Button>
+                </div>
+              </article>
+            ))}
+          </div>
+        </Container>
+      </Section>
+
+      <Section className="bg-[#efeadf]">
+        <Container className="max-w-4xl text-center">
+          <h2>Trust-building proof to add before publishing client stories</h2>
+          <p className="mt-4 text-muted-foreground">
+            Add anonymized screenshots, workflow diagrams, before-and-after SOP excerpts, approved client quotes, tool stacks, stakeholder roles, and verified results only when they are real and approved. Do not add fake client names, fake metrics, or unsupported claims.
+          </p>
+        </Container>
+      </Section>
+
+      <CtaBanner
+        title="Want your onboarding or support workflow to become the next proof page?"
+        description="Book a discovery call to review your SaaS customer success, Shopify operations, SOP, CRM, or customer retention workflow."
+      />
+    </>
+  );
 }

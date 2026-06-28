@@ -17,7 +17,7 @@ export function CaseStudyPage() {
   useSeo({
     title: study ? `${study.title} — Case Study | Jesel Cura` : "Case study not found | Jesel Cura",
     description: study?.excerpt ?? "Operations and customer success case studies from Jesel Cura.",
-    path: study ? `/work/${study.slug}` : undefined,
+    path: study ? `/case-studies/${study.slug}` : undefined,
     image: study?.image,
     noindex: !study,
   });
@@ -31,7 +31,7 @@ export function CaseStudyPage() {
       <section className="border-b border-border bg-[#efeadf] pt-12 pb-12 md:pt-16">
         <Container className="max-w-4xl">
           <Link
-            to="/experience"
+            to="/case-studies"
             className="inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
           >
             <ArrowLeft className="size-4" />
@@ -102,12 +102,51 @@ export function CaseStudyPage() {
           </Reveal>
         </div>
 
-        <div className="mt-12 text-center">
+        <Reveal>
+          <div className="mt-12 rounded-2xl border border-border bg-card p-7">
+            <h2>Detailed case study template</h2>
+            <div className="mt-6 grid gap-6 md:grid-cols-2">
+              <div>
+                <h3>Client context</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">[Client type] in [Industry] with a lean team managing [Workflow improved].</p>
+                <h3 className="mt-5">What I audited or reviewed</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Customer journey, support queue, onboarding steps, SOPs, CRM fields, handoffs, communication templates, reporting, and [Tool used].</p>
+                <h3 className="mt-5">Deliverables</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Workflow map, SOP outline, checklist, templates, ownership notes, before-and-after summary, and placeholder results section for [Measurable result].</p>
+              </div>
+              <div>
+                <h3>Before and after</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Before: [Problem], scattered follow-up, unclear ownership, and inconsistent customer communication. After: clearer statuses, documented next steps, defined owners, and reusable customer-facing templates.</p>
+                <h3 className="mt-5">Results</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Add only verified outcomes here: [Measurable result], [Client quote], approved screenshots, anonymized workflow diagrams, or real examples.</p>
+                <h3 className="mt-5">Related services</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Internal links to fractional customer success consulting, Shopify operations support, operations audits, case studies, and contact.</p>
+              </div>
+            </div>
+          </div>
+        </Reveal>
+
+        <Reveal>
+          <div className="mt-8 rounded-2xl border border-border bg-[#efeadf] p-7">
+            <h2>FAQ</h2>
+            <div className="mt-5 space-y-4 text-sm leading-relaxed text-muted-foreground">
+              <p><strong>Can this be adapted to my tools?</strong> Yes. Replace [Tool used] with your CRM, helpdesk, project management, ecommerce, or documentation system.</p>
+              <p><strong>Can you use anonymized proof?</strong> Yes. Screenshots, workflow diagrams, and examples should be anonymized and approved before publishing.</p>
+              <p><strong>What should go in the results section?</strong> Use only verified outcomes such as [Measurable result], reduced manual work, clearer ownership, or approved qualitative feedback.</p>
+              <p><strong>What is the primary CTA?</strong> Book a discovery call. The secondary CTA is to start with an operations audit.</p>
+            </div>
+          </div>
+        </Reveal>
+
+        <div className="mt-12 flex flex-wrap justify-center gap-3 text-center">
           <Button asChild size="lg" className="rounded-full px-7">
             <Link to="/contact">
-              Start a similar project
+              Book a discovery call
               <ArrowRight className="size-4" />
             </Link>
+          </Button>
+          <Button asChild size="lg" variant="outline" className="rounded-full bg-transparent px-7">
+            <Link to="/operations-audit">Start with an operations audit</Link>
           </Button>
         </div>
       </Container>
