@@ -83,6 +83,46 @@ const homeJsonLd = [
   },
 ];
 
+
+const serviceJsonLdByPath = {
+  '/fractional-customer-success-consultant': [
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      name: "Fractional Customer Success Consulting",
+      url: `${SITE_URL}/fractional-customer-success-consultant`,
+      description: "Fractional customer success consulting for SaaS, Shopify, and ecommerce teams that need cleaner onboarding, support workflows, SOPs, CRM visibility, and retention operations.",
+      provider: { "@type": "Person", name: "Jesel Cura", url: SITE_URL },
+      areaServed: "Worldwide",
+      serviceType: "Fractional Customer Success Consulting",
+    },
+  ],
+  '/customer-success-operations-consultant': [
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      name: "Customer Success Operations Consulting",
+      url: `${SITE_URL}/customer-success-operations-consultant`,
+      description: "Customer success operations consulting for teams improving customer onboarding, support workflows, CRM processes, SOPs, handoffs, and retention routines.",
+      provider: { "@type": "Person", name: "Jesel Cura", url: SITE_URL },
+      areaServed: "Worldwide",
+      serviceType: "Customer Success Operations Consulting",
+    },
+  ],
+  '/shopify-ecommerce-operations-support': [
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      name: "Shopify Ecommerce Operations Support",
+      url: `${SITE_URL}/shopify-ecommerce-operations-support`,
+      description: "Shopify and ecommerce operations support for customer communication, support workflows, SOPs, CRM/customer data organization, follow-ups, and operational clarity.",
+      provider: { "@type": "Person", name: "Jesel Cura", url: SITE_URL },
+      areaServed: "Worldwide",
+      serviceType: "Shopify Ecommerce Operations Support",
+    },
+  ],
+};
+
 const jsonLdTags = (schemas) => schemas.map((schema) => `<script type="application/ld+json">${JSON.stringify(schema).replaceAll('</script', '<\\/script')}</script>`).join('\n    ');
 
 const body = (p) => `<main id="seo-content" class="seo-prerender"><section><h1>${esc(p[3])}</h1>${p[4].map(x=>`<p>${esc(x)}</p>`).join('')}</section><section><h2>${esc(p[5][0])}</h2><ul>${p[5].slice(1).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></section></main>`;
@@ -99,8 +139,9 @@ function render(template, p) {
     .replace(/<meta name="twitter:title" content=".*?" \/>/s, `<meta name="twitter:title" content="${esc(p[1])}" />`)
     .replace(/<meta name="twitter:description" content=".*?" \/>/s, `<meta name="twitter:description" content="${esc(p[2])}" />`)
     .replace('<div id="root"></div>', `<div id="root">${body(p)}</div>`);
-  if (p[0] === '/') {
-    html = html.replace('</head>', `    ${jsonLdTags(homeJsonLd)}\n  </head>`);
+  const schemas = p[0] === '/' ? homeJsonLd : serviceJsonLdByPath[p[0]];
+  if (schemas) {
+    html = html.replace('</head>', `    ${jsonLdTags(schemas)}\n  </head>`);
   }
   return html;
 }
