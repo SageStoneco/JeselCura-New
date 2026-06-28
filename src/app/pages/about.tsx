@@ -40,7 +40,7 @@ export function About() {
     <>
       <PageHero
         eyebrow="About"
-        title="Operations Support Built on Systems, Service, and Follow-Through"
+        title="About Jesel Cura"
         description="I've spent the past 8+ years supporting businesses across operations, customer success, e-commerce, and real estate — helping teams improve workflows, strengthen communication, build better systems, and create more structure behind the scenes."
       >
         <Button asChild size="lg" className="rounded-full px-7">
@@ -117,7 +117,7 @@ export function About() {
                     <p.icon className="size-6" />
                   </span>
                   <div>
-                    <h4 className="text-foreground">{p.title}</h4>
+                    <h3 className="text-foreground">{p.title}</h3>
                     <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{p.body}</p>
                   </div>
                 </div>
@@ -138,7 +138,7 @@ export function About() {
                   <li key={step.number} className="flex gap-5">
                     <span className="font-serif text-3xl text-[var(--accent)]">{step.number}</span>
                     <div>
-                      <h4 className="text-foreground">{step.title}</h4>
+                      <h3 className="text-foreground">{step.title}</h3>
                       <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{step.body}</p>
                     </div>
                   </li>
@@ -168,7 +168,7 @@ export function About() {
             {industries.map((ind, i) => (
               <Reveal key={ind.title} delay={i * 0.06}>
                 <div className="flex h-full flex-col rounded-2xl border border-border bg-card p-6">
-                  <h4 className="text-pretty text-foreground">{ind.title}</h4>
+                  <h3 className="text-pretty text-foreground">{ind.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{ind.body}</p>
                 </div>
               </Reveal>
