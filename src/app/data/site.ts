@@ -22,63 +22,61 @@ export const navLinks: NavLink[] = [
 export const seo = {
   home: {
     path: "/",
-    title: "Jesel Cura | Virtual Assistant, Customer Support & Operations Support",
+    title: "Fractional Customer Success & Operations Consultant | Jesel Cura",
     description:
-      "Jesel Cura helps founders and growing businesses stay organized, supported, and ahead with virtual assistant, customer support, customer success, and operations support services.",
+      "I help SaaS and e-commerce teams improve onboarding, support workflows, SOPs, customer retention, and day-to-day operations through fractional CS and operations support.",
   },
   about: {
     path: "/about",
-    title: "About Jesel Cura | Shopify, Frontend & Customer Success",
+    title: "About Jesel Cura | Fractional CS & Operations Consultant",
     description:
-      "Learn more about Jesel Cura's background in Shopify development, frontend development, eCommerce operations, React, Next.js, Liquid, and customer success.",
+      "Learn how Jesel Cura helps SaaS, Shopify, and e-commerce businesses improve customer onboarding, support workflows, SOPs, and operational consistency.",
   },
   expertise: {
-    title:
-      "Virtual Assistant, Customer Support & Operations Services | Jesel Cura",
+    title: "Customer Success & Operations Consulting Services | Jesel Cura",
     description:
-      "Explore Jesel Cura's professional services across virtual assistant support, customer support, customer success, operations support, SOPs, CRM workflows, e-commerce operations, and real estate operations.",
+      "Explore operations audits, optimization sprints, onboarding support, SOP development, and fractional customer success operations support for SaaS and e-commerce teams.",
     path: "/services",
   },
   experience: {
     path: "/experience",
-    title:
-      "Jesel Cura Experience | Shopify, Frontend Development, eCommerce & Customer Success",
+    title: "Customer Success & Operations Experience | Jesel Cura",
     description:
-      "Explore Jesel Cura's experience across Shopify development, frontend projects, eCommerce operations, customer success, workflow optimization, React, Next.js, and Liquid.",
+      "Explore Jesel Cura's experience across customer success, onboarding, support workflows, SOPs, Shopify operations, and operational execution.",
   },
   caseStudies: {
     path: "/case-studies",
-    title: "Case Studies | Jesel Cura Operations & Customer Success Support",
+    title: "Customer Success & Operations Case Studies | Jesel Cura",
     description:
-      "Read Jesel Cura case studies across operations support, customer success, customer support workflows, e-commerce operations, real estate operations, and SOP development.",
+      "See how Jesel Cura helps SaaS and e-commerce teams improve onboarding, support operations, SOPs, retention workflows, and customer experience.",
   },
   faq: {
     path: "/faq",
-    title: "FAQ | Jesel Cura Virtual Assistant & Operations Support",
+    title: "Customer Success & Operations Consulting FAQ | Jesel Cura",
     description:
-      "Frequently asked questions about working with Jesel Cura for virtual assistant, customer support, customer success, workflow, SOP, and operations support services.",
+      "Get answers about working with Jesel Cura for customer success consulting, onboarding workflows, support operations, Shopify operations, SOPs, and fractional support.",
   },
   blog: {
     path: "/blog",
-    title: "Shopify, Frontend & Customer Success Insights | Jesel Cura Blog",
+    title: "Customer Success & Operations Insights | Jesel Cura Blog",
     description:
-      "Practical insights on Shopify development, frontend development, eCommerce operations, React, Next.js, Liquid, customer success, and customer experience from Jesel Cura.",
+      "Practical articles on onboarding, support operations, SOPs, retention workflows, Shopify operations, and customer success for lean teams.",
   },
   contact: {
     path: "/contact",
-    title: "Contact Jesel Cura | Shopify Development & Customer Success",
+    title: "Book a Discovery Call | Jesel Cura",
     description:
-      "Get in touch with Jesel Cura to discuss Shopify development, frontend implementation, eCommerce optimization, React, Next.js, Liquid customization, or customer success support.",
+      "Book a discovery call with Jesel Cura to discuss customer success consulting, operations support, onboarding workflows, SOPs, and e-commerce operations.",
   },
 };
 
 // --- Hero trust / expertise strip ------------------------------------------
 export const trustStrip: string[] = [
   "8+ Years in Operations, Customer Success & Support",
-  "Shopify, E-commerce & Customer Success Experience",
-  "React, Next.js, Liquid & Frontend Workflow Support",
-  "Remote Team Coordination & Process Improvement",
-  "Available for Consulting, Fractional Support & Strategic Partnerships",
+  "SaaS, Shopify & E-commerce Operations Experience",
+  "Onboarding, SOP & Support Workflow Improvement",
+  "Remote Team Coordination & Process Documentation",
+  "Available for Audits, Sprints & Fractional Partnerships",
 ];
 
 export type Service = {
@@ -537,30 +535,16 @@ export const testimonials: Testimonial[] = [
 export type FAQ = { q: string; a: string };
 
 export const faqs: FAQ[] = [
-  {
-    q: "What kinds of businesses do you support?",
-    a: "I've supported businesses across service operations, customer success, e-commerce, and real estate. I'm especially well-suited for founders and growing teams that need stronger systems, clearer workflows, and more reliable operational support.",
-  },
-  {
-    q: "Do you offer consulting, hands-on support, or both?",
-    a: "Both. Depending on the engagement, I can support strategy, process design, workflow improvement, documentation, and hands-on operational execution.",
-  },
-  {
-    q: "Can you support customer success and operations at the same time?",
-    a: "Yes. A large part of my experience sits at the intersection of customer experience and operational execution, including onboarding, communication workflows, reporting, support systems, and retention-focused process improvements.",
-  },
-  {
-    q: "Do you work with real estate and e-commerce businesses?",
-    a: "Yes. My background includes property operations, tenant/vendor coordination, maintenance workflows, owner communication support, payment operations, reporting, and post-purchase customer support processes.",
-  },
-  {
-    q: "Are you available for project-based work or ongoing support?",
-    a: "Yes. I'm open to consulting, fractional operations support, project-based work, and longer-term operational partnerships depending on fit.",
-  },
-  {
-    q: "How do we get started?",
-    a: "The best place to start is a conversation. From there, we can talk through your goals, current operational challenges, and what kind of support would be most useful.",
-  },
+  { q: "What does a fractional customer success consultant do?", a: "A fractional customer success consultant helps improve onboarding, support workflows, customer handoffs, retention processes, documentation, and customer experience without requiring a full-time hire." },
+  { q: "Do you work with SaaS startups?", a: "Yes. I support early and lean SaaS teams that need clearer onboarding, customer success workflows, support processes, SOPs, and operational follow-through." },
+  { q: "Do you work with Shopify or e-commerce brands?", a: "Yes. I help Shopify and e-commerce teams improve support workflows, backend operations, order-related processes, documentation, and post-purchase customer experience." },
+  { q: "Can you help if our SOPs are outdated or missing?", a: "Yes. I can audit existing documentation, identify missing procedures, clean up outdated SOPs, and create practical documentation your team can actually use." },
+  { q: "Can you improve our onboarding workflow?", a: "Yes. I help map onboarding steps, clarify ownership, improve customer handoffs, create templates, and document the process so onboarding feels more consistent." },
+  { q: "Can you help clean up customer support processes?", a: "Yes. I can review helpdesk workflows, repetitive questions, escalation paths, macros, response processes, and documentation to make support easier to manage." },
+  { q: "What tools do you work with?", a: "I am comfortable with tools such as HubSpot, Salesforce, Asana, ClickUp, Notion, Monday.com, Zendesk, Intercom, Slack, Google Workspace, Airtable, Zapier, Shopify, Trello, and Loom." },
+  { q: "How do I know which service I need?", a: "Start with an operations audit if you need clarity, an optimization sprint if you already know what needs cleanup, or fractional support if you need ongoing execution." },
+  { q: "Do you replace a full-time operations hire?", a: "No. I provide fractional and project-based support for teams that need experienced operational help before they are ready for a full-time hire or alongside an existing team." },
+  { q: "How do we start working together?", a: "Book a discovery call so we can discuss your current workflows, customer experience challenges, team capacity, and the right next step." },
 ];
 
 export type BlogPost = {

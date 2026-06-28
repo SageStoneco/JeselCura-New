@@ -3,6 +3,7 @@ import { Mail, MapPin, CalendarClock, Linkedin, ArrowRight } from "lucide-react"
 import { contactInfo } from "../data/assets";
 import { faqs, seo } from "../data/site";
 import { useSeo } from "../lib/seo";
+import { JsonLd } from "../components/common/json-ld";
 import { Container, Section } from "../components/common/container";
 import { PageHero } from "../components/common/page-hero";
 import { Reveal } from "../components/common/reveal";
@@ -13,6 +14,7 @@ export function Contact() {
   useSeo(seo.contact);
   return (
     <>
+      <JsonLd variant="contact" />
       <PageHero
         eyebrow="Contact"
         title="Let's Talk About What Your Operations Need"
