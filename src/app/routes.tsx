@@ -28,6 +28,7 @@ export const router = createBrowserRouter([
       { path: "faq", Component: FaqPage },
       { path: "blog", Component: Blog },
       { path: "blog/:slug", Component: BlogPostPage },
+      { path: "case-studies/:slug", Component: CaseStudyPage },
       { path: "work/:slug", Component: CaseStudyPage },
       { path: "fractional-customer-success-consultant", Component: LandingPage },
       { path: "customer-onboarding-consultant", Component: LandingPage },
