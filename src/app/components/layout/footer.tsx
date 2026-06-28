@@ -41,8 +41,13 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link to="/shopify-operations-support" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
-                  Shopify operations support
+                <Link to="/customer-success-operations-consultant" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
+                  Customer success operations consultant
+                </Link>
+              </li>
+              <li>
+                <Link to="/shopify-ecommerce-operations-support" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
+                  Shopify &amp; ecommerce operations support
                 </Link>
               </li>
               <li>
