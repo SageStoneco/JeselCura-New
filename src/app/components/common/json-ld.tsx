@@ -2,7 +2,7 @@ import { contactInfo } from "../../data/assets";
 import { caseStudies, faqs } from "../../data/site";
 import { SITE_URL } from "../../lib/seo";
 
-type JsonLdVariant = "home" | "services" | "faq" | "contact" | "caseStudies" | "operationsAudit" | "fractionalCs" | "shopifyOps";
+type JsonLdVariant = "home" | "services" | "faq" | "contact" | "caseStudies" | "operationsAudit" | "fractionalCs" | "csOps" | "shopifyEcommerceOps" | "shopifyOps";
 
 const personSchema = {
   "@context": "https://schema.org",
@@ -88,6 +88,44 @@ const fractionalCsFaqSchema = {
     ["How do we start?", "Start with a discovery call so we can review your current customer success operations and decide whether an audit, sprint, or fractional engagement is the right fit."],
   ].map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })),
 };
+const csOpsSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "Customer Success Operations Consulting",
+  url: `${SITE_URL}/customer-success-operations-consultant`,
+  description: "Customer success operations consulting for teams improving CS workflows, documentation, reporting, customer handoffs, lifecycle touchpoints, and operational consistency.",
+  provider: { "@type": "Person", name: "Jesel Cura", url: SITE_URL },
+  areaServed: "Worldwide",
+  serviceType: "Customer Success Operations Consulting",
+};
+const csOpsFaqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: [
+    ["What is customer success operations consulting?", "It is practical support for the systems behind customer success: workflows, documentation, handoffs, reporting, lifecycle touchpoints, and the routines that keep customer work consistent."],
+    ["Can you help if we already have a CS team?", "Yes. Jesel supports existing CS teams that need cleaner processes, documentation, reporting visibility, and cross-functional handoffs."],
+    ["Is this a strategy engagement or implementation support?", "It can be both. The work typically starts with clarity and prioritization, then moves into practical documentation, workflow, and implementation support."],
+  ].map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })),
+};
+const shopifyEcommerceOpsSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "Shopify Ecommerce Operations Support",
+  url: `${SITE_URL}/shopify-ecommerce-operations-support`,
+  description: "Shopify ecommerce operations support for brands improving support workflows, order communication, SOPs, CRM and customer data hygiene, follow-ups, and operational clarity.",
+  provider: { "@type": "Person", name: "Jesel Cura", url: SITE_URL },
+  areaServed: "Worldwide",
+  serviceType: "Shopify Ecommerce Operations Support",
+};
+const shopifyEcommerceOpsFaqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: [
+    ["What is Shopify ecommerce operations support?", "It is practical support for the workflows behind the customer experience, including support processes, order communication, SOPs, customer data hygiene, follow-ups, and operational clarity."],
+    ["Is this Shopify development?", "No. This focuses on operations, customer communication, support workflows, documentation, and data hygiene."],
+    ["Can you help with support macros and SOPs?", "Yes. Deliverables can include support categories, macros, escalation notes, refund or return SOPs, order issue workflows, and follow-up routines."],
+  ].map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })),
+};
 const shopifyOpsSchema = {
   "@context": "https://schema.org",
   "@type": "Service",
@@ -141,6 +179,6 @@ const caseStudiesSchema = {
 const contactPageSchema = { "@context": "https://schema.org", "@type": "ContactPage", name: "Book a Discovery Call | Jesel Cura", url: `${SITE_URL}/contact`, about: professionalServiceSchema };
 
 export function JsonLd({ variant = "home" }: { variant?: JsonLdVariant }) {
-  const schemas = variant === "home" ? [personSchema, professionalServiceSchema, websiteSchema] : variant === "services" ? serviceSchemas : variant === "faq" ? [faqSchema] : variant === "caseStudies" ? [caseStudiesSchema] : variant === "operationsAudit" ? [operationsAuditSchema] : variant === "fractionalCs" ? [fractionalCsSchema, fractionalCsFaqSchema] : variant === "shopifyOps" ? [shopifyOpsSchema, shopifyOpsFaqSchema] : [contactPageSchema];
+  const schemas = variant === "home" ? [personSchema, professionalServiceSchema, websiteSchema] : variant === "services" ? serviceSchemas : variant === "faq" ? [faqSchema] : variant === "caseStudies" ? [caseStudiesSchema] : variant === "operationsAudit" ? [operationsAuditSchema] : variant === "fractionalCs" ? [fractionalCsSchema, fractionalCsFaqSchema] : variant === "csOps" ? [csOpsSchema, csOpsFaqSchema] : variant === "shopifyEcommerceOps" ? [shopifyEcommerceOpsSchema, shopifyEcommerceOpsFaqSchema] : variant === "shopifyOps" ? [shopifyOpsSchema, shopifyOpsFaqSchema] : [contactPageSchema];
   return <>{schemas.map((schema, i) => <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />)}</>;
 }
