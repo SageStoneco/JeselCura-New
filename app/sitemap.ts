@@ -4,25 +4,23 @@ const paths = [
   "",
   "/about",
   "/services",
-  "/experience",
   "/case-studies",
   "/faq",
-  "/blog",
   "/contact",
-  "/fractional-customer-success-consultant",
-  "/customer-onboarding-consultant",
-  "/support-operations-consultant",
-  "/sop-consultant",
-  "/shopify-operations-support",
   "/operations-audit",
-  "/customer-retention-consultant",
+  "/fractional-customer-success-consultant",
+  "/shopify-operations-support",
+  "/case-studies/saas-onboarding-workflow-case-study",
+  "/case-studies/shopify-support-operations-case-study",
+  "/blog/improve-saas-customer-onboarding",
+  "/blog/shopify-customer-support-workflow-checklist",
 ];
 
 export default function sitemap() {
   return paths.map((path) => ({
     url: `${baseUrl}${path}`,
     lastModified: new Date(),
-    changeFrequency: path === "/blog" ? "weekly" : "monthly",
-    priority: path === "" ? 1 : path === "/services" ? 0.9 : 0.8,
+    changeFrequency: path.startsWith("/blog/") ? "monthly" : "monthly",
+    priority: path === "" ? 1 : path === "/services" ? 0.9 : path.includes("blog") ? 0.6 : 0.8,
   }));
 }

@@ -14,7 +14,9 @@
     { "source": "/case-studies/", "destination": "/case-studies", "permanent": true },
     { "source": "/faq/", "destination": "/faq", "permanent": true },
     { "source": "/blog/", "destination": "/blog", "permanent": true },
-    { "source": "/contact/", "destination": "/contact", "permanent": true }
+    { "source": "/contact/", "destination": "/contact", "permanent": true },
+    { "source": "/blog/improve-saas-customer-onboarding-without-more-tools", "destination": "/blog/improve-saas-customer-onboarding", "permanent": true },
+    { "source": "/blog/improve-saas-customer-onboarding-without-more-tools/", "destination": "/blog/improve-saas-customer-onboarding", "permanent": true }
   ],
   "rewrites": [
     { "source": "/about", "destination": "/index.html" },
