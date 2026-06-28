@@ -15,7 +15,7 @@ export function CaseStudyPage() {
   const study = caseStudies.find((s) => s.slug === slug);
 
   useSeo({
-    title: study ? `${study.title} — Case Study | Jesel Cura` : "Case study not found | Jesel Cura",
+    title: study ? (study.slug === "saas-onboarding-workflow-case-study" ? "SaaS Onboarding Workflow Case Study" : study.slug === "shopify-support-operations-case-study" ? "Shopify Support Operations Case Study" : `${study.title} — Case Study | Jesel Cura`) : "Case study not found | Jesel Cura",
     description: study?.excerpt ?? "Operations and customer success case studies from Jesel Cura.",
     path: study ? `/case-studies/${study.slug}` : undefined,
     image: study?.image,
