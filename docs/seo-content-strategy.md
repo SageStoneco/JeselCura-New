@@ -4,9 +4,9 @@
 
 | Page | Title | Meta description |
 | --- | --- | --- |
-| Homepage | Fractional Customer Success & Operations Consultant \| Jesel Cura | I help SaaS and e-commerce teams improve onboarding, support workflows, SOPs, customer retention, and day-to-day operations through fractional CS and operations support. |
+| Homepage | Fractional Customer Success & Operations Consultant \| Jesel Cura | I help SaaS and e-commerce teams improve onboarding, support workflows, SOPs, customer retention, and day-to-day operations through fractional customer success and operations support. |
 | Services | Customer Success & Operations Consulting Services \| Jesel Cura | Explore operations audits, optimization sprints, onboarding support, SOP development, and fractional customer success operations support for SaaS and e-commerce teams. |
-| About | About Jesel Cura \| Fractional CS & Operations Consultant | Learn how Jesel Cura helps SaaS, Shopify, and e-commerce businesses improve customer onboarding, support workflows, SOPs, and operational consistency. |
+| About | About Jesel Cura \| Fractional Customer Success & Operations Consultant | Learn how Jesel Cura helps SaaS, Shopify, and e-commerce businesses improve customer onboarding, support workflows, SOPs, retention, and operational consistency. |
 | Case Studies | Customer Success & Operations Case Studies \| Jesel Cura | See how Jesel Cura helps SaaS and e-commerce teams improve onboarding, support operations, SOPs, retention workflows, and customer experience. |
 | FAQ | Customer Success & Operations Consulting FAQ \| Jesel Cura | Get answers about working with Jesel Cura for customer success consulting, onboarding workflows, support operations, Shopify operations, SOPs, and fractional support. |
 | Contact | Book a Discovery Call \| Jesel Cura | Book a discovery call with Jesel Cura to discuss customer success consulting, operations support, onboarding workflows, SOPs, and e-commerce operations. |

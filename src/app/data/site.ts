@@ -24,13 +24,13 @@ export const seo = {
     path: "/",
     title: "Fractional Customer Success & Operations Consultant | Jesel Cura",
     description:
-      "I help SaaS and e-commerce teams improve onboarding, support workflows, SOPs, customer retention, and day-to-day operations through fractional CS and operations support.",
+      "I help SaaS and e-commerce teams improve onboarding, support workflows, SOPs, customer retention, and day-to-day operations through fractional customer success and operations support.",
   },
   about: {
     path: "/about",
-    title: "About Jesel Cura | Fractional CS & Operations Consultant",
+    title: "About Jesel Cura | Fractional Customer Success & Operations Consultant",
     description:
-      "Learn how Jesel Cura helps SaaS, Shopify, and e-commerce businesses improve customer onboarding, support workflows, SOPs, and operational consistency.",
+      "Learn how Jesel Cura helps SaaS, Shopify, and e-commerce businesses improve customer onboarding, support workflows, SOPs, retention, and operational consistency.",
   },
   expertise: {
     title: "Customer Success & Operations Consulting Services | Jesel Cura",

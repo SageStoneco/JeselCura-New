@@ -1,6 +1,6 @@
 # Jesel Cura Portfolio
 
-A polished React/Vite portfolio for Jesel Cura, focused on operations, customer success, scalable systems, and virtual assistant support.
+A polished React/Vite portfolio for Jesel Cura, focused on operations, customer success, scalable systems, and customer success and operations support.
 
 ## Local development
 

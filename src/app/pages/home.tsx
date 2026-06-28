@@ -63,7 +63,7 @@ export function Home() {
         <Container>
           <div className="mx-auto max-w-4xl text-center">
             <p className="eyebrow text-[var(--gold)]">Fractional customer success · Support operations · SOPs</p>
-            <h1 className="mt-5 text-balance">Fractional Customer Success & Operations Support for SaaS and E-commerce Teams</h1>
+            <h1 className="mt-5 text-balance">Fractional Customer Success & Operations Partner</h1>
             <p className="mx-auto mt-6 max-w-3xl text-pretty text-lg leading-relaxed text-muted-foreground">
               Jesel helps lean SaaS and e-commerce teams clean up onboarding, support workflows, SOPs, customer handoffs, and retention operations so founders and teams can scale with less chaos.
             </p>
