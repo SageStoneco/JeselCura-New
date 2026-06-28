@@ -17,7 +17,7 @@ export function Contact() {
       <JsonLd variant="contact" />
       <PageHero
         eyebrow="Contact"
-        title="Let's Talk About What Your Operations Need"
+        title="Contact Jesel Cura About Customer Success & Operations Support"
         description="If you're looking for support across operations, customer success, workflow improvement, SOPs, reporting, or day-to-day execution, I'd love to hear more about your business and where things stand today. Whether you need a strategic operational partner, hands-on support, or help improving the systems behind the scenes, feel free to reach out."
       />
 
