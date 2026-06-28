@@ -41,6 +41,13 @@ export function FaqPage() {
         </Container>
       </Section>
 
+      <Section className="bg-[#efeadf]">
+        <Container className="max-w-4xl">
+          <h2>Helpful service paths</h2>
+          <p className="mt-4 text-muted-foreground">If you are still comparing options, review the <Link to="/services" className="font-medium text-foreground underline underline-offset-4">customer success and operations consulting services</Link>, start with a <Link to="/operations-audit" className="font-medium text-foreground underline underline-offset-4">customer success operations audit</Link>, or <Link to="/contact" className="font-medium text-foreground underline underline-offset-4">book a discovery call</Link> to talk through your workflow needs.</p>
+        </Container>
+      </Section>
+
       <CtaBanner buttonLabel="Book a Discovery Call" buttonTo="/contact" />
     </>
   );

@@ -1,8 +1,8 @@
 import { contactInfo } from "../../data/assets";
-import { faqs } from "../../data/site";
+import { caseStudies, faqs } from "../../data/site";
 import { SITE_URL } from "../../lib/seo";
 
-type JsonLdVariant = "home" | "services" | "faq" | "contact" | "fractionalCs" | "shopifyOps";
+type JsonLdVariant = "home" | "services" | "faq" | "contact" | "caseStudies" | "operationsAudit" | "fractionalCs" | "shopifyOps";
 
 const personSchema = {
   "@context": "https://schema.org",
@@ -19,7 +19,7 @@ const personSchema = {
 
 const services = [
   ["Operations Audit", "Workflow review, bottleneck identification, support and onboarding process assessment, SOP review, and a prioritized action plan."],
-  ["Operations Optimization Sprint", "Implementation support for SOP cleanup, helpdesk workflows, onboarding flows, customer handoffs, process documentation, and lightweight automation recommendations."],
+  ["Shopify Operations Support", "Support for ecommerce support workflows, order issue processes, Shopify SOPs, and post-purchase customer communication."],
   ["Fractional CS & Operations Partner", "Ongoing customer success operations, onboarding and retention workflow support, support process improvement, internal documentation, and weekly execution."],
 ];
 
@@ -66,7 +66,6 @@ const breadcrumbSchema = {
 };
 const serviceSchemas = services.map(([name, description]) => ({ "@context": "https://schema.org", "@type": "Service", name, description, provider: { "@type": "Person", name: "Jesel Cura", url: SITE_URL }, areaServed: "Worldwide" }));
 const faqSchema = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.structuredDataAnswer ?? String(f.a) } })) };
-const homeFaqSchema = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.slice(0, 6).map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.structuredDataAnswer ?? String(f.a) } })) };
 const fractionalCsSchema = {
   "@context": "https://schema.org",
   "@type": "Service",
@@ -110,9 +109,38 @@ const shopifyOpsFaqSchema = {
     ["How do we start?", "Start by booking a discovery call. We will discuss where support, order operations, customer communication, or documentation is creating friction."],
   ].map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })),
 };
+
+const operationsAuditSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "Customer Success and Operations Audit",
+  url: `${SITE_URL}/operations-audit`,
+  description: "A focused diagnostic for SaaS, Shopify, and e-commerce teams that need to find bottlenecks in onboarding, support workflows, SOPs, handoffs, and operational execution.",
+  provider: { "@type": "Person", name: "Jesel Cura", url: SITE_URL },
+  areaServed: "Worldwide",
+  serviceType: "Operations Audit",
+};
+
+const caseStudiesSchema = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: "Customer Success & Operations Case Studies",
+  url: `${SITE_URL}/case-studies`,
+  description: "Examples and templates showing customer success, onboarding, support operations, SOP, CRM workflow, and ecommerce customer experience work.",
+  mainEntity: {
+    "@type": "ItemList",
+    itemListElement: caseStudies.map((study, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      url: `${SITE_URL}/case-studies/${study.slug}`,
+      name: study.title,
+      description: study.excerpt,
+    })),
+  },
+};
 const contactPageSchema = { "@context": "https://schema.org", "@type": "ContactPage", name: "Book a Discovery Call | Jesel Cura", url: `${SITE_URL}/contact`, about: professionalServiceSchema };
 
 export function JsonLd({ variant = "home" }: { variant?: JsonLdVariant }) {
-  const schemas = variant === "home" ? [personSchema, professionalServiceSchema, websiteSchema, homeFaqSchema, breadcrumbSchema] : variant === "services" ? serviceSchemas : variant === "faq" ? [faqSchema] : variant === "fractionalCs" ? [fractionalCsSchema, fractionalCsFaqSchema] : variant === "shopifyOps" ? [shopifyOpsSchema, shopifyOpsFaqSchema] : [contactPageSchema];
+  const schemas = variant === "home" ? [personSchema, professionalServiceSchema, websiteSchema] : variant === "services" ? serviceSchemas : variant === "faq" ? [faqSchema] : variant === "caseStudies" ? [caseStudiesSchema] : variant === "operationsAudit" ? [operationsAuditSchema] : variant === "fractionalCs" ? [fractionalCsSchema, fractionalCsFaqSchema] : variant === "shopifyOps" ? [shopifyOpsSchema, shopifyOpsFaqSchema] : [contactPageSchema];
   return <>{schemas.map((schema, i) => <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />)}</>;
 }

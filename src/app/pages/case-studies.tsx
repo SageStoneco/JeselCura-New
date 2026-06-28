@@ -5,6 +5,7 @@ import { Button } from "../components/ui/button";
 import { Container, Section } from "../components/common/container";
 import { PageHero } from "../components/common/page-hero";
 import { CtaBanner } from "../components/common/cta-banner";
+import { JsonLd } from "../components/common/json-ld";
 
 const filters = [
   "SaaS customer success",
@@ -21,6 +22,7 @@ export function CaseStudies() {
   useSeo(seo.caseStudies);
   return (
     <>
+      <JsonLd variant="caseStudies" />
       <PageHero
         eyebrow="Case studies"
         title="Customer Success & Operations Case Studies"
@@ -62,10 +64,10 @@ export function CaseStudies() {
                 </div>
                 <div className="mt-7 flex flex-wrap gap-3">
                   <Button asChild className="rounded-full">
-                    <Link to={`/case-studies/${study.slug}`}>Read the case study</Link>
+                    <Link to={`/case-studies/${study.slug}`}>Read the {study.category.toLowerCase()} case study</Link>
                   </Button>
                   <Button asChild variant="outline" className="rounded-full bg-transparent">
-                    <Link to="/operations-audit">Start with an audit</Link>
+                    <Link to="/operations-audit">Start with a customer success operations audit</Link>
                   </Button>
                 </div>
               </article>
@@ -83,7 +85,7 @@ export function CaseStudies() {
         </Container>
       </Section>
 
-      <Section><Container><div className="rounded-3xl border border-border bg-card p-8"><h2>Explore related services</h2><p className="mt-4 text-muted-foreground">If these examples match what your team is dealing with, compare <Link to="/fractional-customer-success-consultant" className="font-medium text-foreground underline underline-offset-4">SaaS customer success consulting</Link>, <Link to="/shopify-operations-support" className="font-medium text-foreground underline underline-offset-4">Shopify operations support</Link>, or a <Link to="/operations-audit" className="font-medium text-foreground underline underline-offset-4">customer success operations audit</Link>. You can also <Link to="/contact" className="font-medium text-foreground underline underline-offset-4">discuss a similar project</Link>.</p></div></Container></Section>
+      <Section><Container><div className="rounded-3xl border border-border bg-card p-8"><h2>Explore related services</h2><p className="mt-4 text-muted-foreground">If these examples match what your team is dealing with, compare <Link to="/services" className="font-medium text-foreground underline underline-offset-4">customer success and operations services</Link>, <Link to="/fractional-customer-success-consultant" className="font-medium text-foreground underline underline-offset-4">SaaS customer success consulting</Link>, <Link to="/shopify-operations-support" className="font-medium text-foreground underline underline-offset-4">Shopify operations support</Link>, or a <Link to="/operations-audit" className="font-medium text-foreground underline underline-offset-4">customer success operations audit</Link>. You can also <Link to="/contact" className="font-medium text-foreground underline underline-offset-4">discuss a similar project</Link>.</p></div></Container></Section>
 
       <CtaBanner
         title="Want your onboarding or support workflow to become the next proof page?"
