@@ -3,7 +3,7 @@ import { motion, useScroll, useSpring } from "motion/react";
 import { ArrowLeft, ArrowRight, Calendar, Clock } from "lucide-react";
 import { blogPosts } from "../data/site";
 import { brand, contactInfo } from "../data/assets";
-import { Container } from "../components/common/container";
+import { Container, Section } from "../components/common/container";
 import { Reveal } from "../components/common/reveal";
 import { BlogCard } from "../components/cards/blog-card";
 import { CtaBanner } from "../components/common/cta-banner";
@@ -166,6 +166,7 @@ export function BlogPostPage() {
         </Container>
       </section>
 
+      <Section className="bg-[#efeadf]"><Container><div className="rounded-3xl border border-border bg-card p-8"><h2>Related next steps</h2><div className="mt-5 flex flex-wrap gap-3 text-sm"><Link to="/fractional-customer-success-consultant" className="rounded-full border border-border px-4 py-2 font-medium">Fractional customer success consultant</Link><Link to="/shopify-operations-support" className="rounded-full border border-border px-4 py-2 font-medium">Shopify operations support</Link><Link to="/operations-audit" className="rounded-full border border-border px-4 py-2 font-medium">Operations audit</Link><Link to="/case-studies" className="rounded-full border border-border px-4 py-2 font-medium">Case studies</Link><Link to="/contact" className="rounded-full border border-border px-4 py-2 font-medium">Contact Jesel</Link></div></div></Container></Section>
       <CtaBanner title="Enjoyed the read? Let's talk about your operations." />
     </>
   );

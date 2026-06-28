@@ -23,7 +23,7 @@ export const navLinks: NavLink[] = [
 export const seo = {
   home: {
     path: "/",
-    title: "Fractional CS & Operations Consultant | Jesel Cura",
+    title: "Fractional CS & Ops Consultant | Jesel Cura",
     description:
       "Fractional customer success and operations support for SaaS and Shopify teams improving onboarding, SOPs, CRM workflows, and retention.",
     ogDescription:
@@ -33,7 +33,7 @@ export const seo = {
   },
   about: {
     path: "/about",
-    title: "About Jesel Cura | Fractional Customer Success & Operations Consultant",
+    title: "About Jesel Cura | CS & Operations Consultant",
     description:
       "Learn how Jesel Cura helps SaaS, Shopify, and e-commerce businesses improve customer onboarding, support workflows, SOPs, retention, and operational consistency.",
     ogDescription:
@@ -42,7 +42,7 @@ export const seo = {
       "Learn about Jesel Cura’s approach to customer success, support operations, onboarding workflows, SOPs, and operational support for SaaS and e-commerce teams.",
   },
   expertise: {
-    title: "Customer Success & Operations Consulting Services | Jesel Cura",
+    title: "Customer Success & Ops Consulting Services | Jesel Cura",
     description:
       "Explore operations audits, optimization sprints, onboarding support, SOP development, and fractional customer success operations support for SaaS and e-commerce teams.",
     path: "/services",
@@ -59,7 +59,7 @@ export const seo = {
   },
   caseStudies: {
     path: "/case-studies",
-    title: "Customer Success & Operations Case Studies | Jesel Cura",
+    title: "Customer Success & Ops Case Studies | Jesel Cura",
     description:
       "See how Jesel Cura helps SaaS and e-commerce teams improve onboarding, support operations, SOPs, retention workflows, and customer experience.",
     ogDescription:
@@ -69,7 +69,7 @@ export const seo = {
   },
   faq: {
     path: "/faq",
-    title: "Customer Success & Operations Consulting FAQ | Jesel Cura",
+    title: "Customer Success & Operations FAQ | Jesel Cura",
     description:
       "Get answers about working with Jesel Cura for customer success consulting, onboarding workflows, support operations, Shopify operations, SOPs, and fractional support.",
     ogDescription:
@@ -79,13 +79,13 @@ export const seo = {
   },
   blog: {
     path: "/blog",
-    title: "Customer Success & Operations Insights | Jesel Cura Blog",
+    title: "CS & Operations Insights | Jesel Cura Blog",
     description:
       "Practical articles on onboarding, support operations, SOPs, retention workflows, Shopify operations, and customer success for lean teams.",
   },
   contact: {
     path: "/contact",
-    title: "Book a Discovery Call | Jesel Cura",
+    title: "Contact Jesel Cura | CS & Operations Consultant",
     description:
       "Book a discovery call with Jesel Cura to discuss customer success consulting, operations support, onboarding workflows, SOPs, and e-commerce operations.",
     ogDescription:
@@ -642,7 +642,7 @@ export const blogCategories = [
 export const blogPosts: BlogPost[] = [
 
   {
-    slug: "improve-saas-customer-onboarding-without-more-tools",
+    slug: "improve-saas-customer-onboarding",
     title: "How to Improve SaaS Customer Onboarding Without Adding More Tools",
     category: "Customer Success",
     date: "June 28, 2026",

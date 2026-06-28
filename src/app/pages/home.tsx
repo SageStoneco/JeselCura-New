@@ -33,10 +33,10 @@ const serviceCards = [
     body: "Find the onboarding, support, SOP, and handoff bottlenecks that are slowing the team down, then leave with a prioritized action plan.",
   },
   {
-    title: "Operations Optimization Sprint",
-    href: "/services#operations-optimization-sprint",
+    title: "Shopify Operations Support",
+    href: "/shopify-operations-support",
     icon: Workflow,
-    body: "Clean up the workflows you already know need work, from helpdesk processes and SOPs to onboarding steps and internal documentation.",
+    body: "Clean up ecommerce support workflows, order issue processes, Shopify SOPs, and post-purchase customer communication.",
   },
   {
     title: "Fractional CS & Operations Partner",
@@ -82,7 +82,7 @@ export function Home() {
 
       <Section><Container><Reveal><SectionHeader eyebrow="Problems I solve" title="Operational friction that affects customers and teams" description="Most customer experience problems are process problems underneath. I help make the recurring work clearer, easier to hand off, and easier to improve." /></Reveal><div className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">{problems.map((item)=><div key={item} className="flex gap-3 rounded-2xl border border-border bg-card p-5"><ClipboardList className="mt-1 size-5 shrink-0 text-[var(--accent)]"/><span>{item}</span></div>)}</div></Container></Section>
 
-      <Section className="bg-[#efeadf]"><Container><Reveal><SectionHeader align="center" eyebrow="How I help" title="Focused services for onboarding, support workflows, SOPs, and retention operations" /></Reveal><div className="mt-12 grid gap-6 lg:grid-cols-3">{serviceCards.map(({title,href,icon:Icon,body})=><Reveal key={title}><Link to={href} className="block h-full rounded-2xl border border-border bg-card p-7 transition hover:-translate-y-1 hover:border-[var(--accent)]/40"><Icon className="size-8 text-[var(--accent)]"/><h3 className="mt-5">{title}</h3><p className="mt-3 text-sm leading-relaxed text-muted-foreground">{body}</p><span className="mt-5 inline-flex items-center gap-2 text-sm font-medium">Learn more <ArrowRight className="size-4" /></span></Link></Reveal>)}</div></Container></Section>
+      <Section className="bg-[#efeadf]"><Container><Reveal><SectionHeader align="center" eyebrow="How I help" title="Focused services for onboarding, support workflows, SOPs, and retention operations" /></Reveal><div className="mt-12 grid gap-6 lg:grid-cols-3">{serviceCards.map(({title,href,icon:Icon,body})=><Reveal key={title}><Link to={href} className="block h-full rounded-2xl border border-border bg-card p-7 transition hover:-translate-y-1 hover:border-[var(--accent)]/40"><Icon className="size-8 text-[var(--accent)]"/><h3 className="mt-5">{title}</h3><p className="mt-3 text-sm leading-relaxed text-muted-foreground">{body}</p><span className="mt-5 inline-flex items-center gap-2 text-sm font-medium">Learn more <ArrowRight className="size-4" /></span></Link></Reveal>)}</div><p className="mt-8 text-center text-sm text-muted-foreground">Need a diagnostic first? Start with an <Link to="/operations-audit" className="font-medium text-foreground underline underline-offset-4">operations audit</Link>, compare <Link to="/services" className="font-medium text-foreground underline underline-offset-4">all services</Link>, or review <Link to="/case-studies" className="font-medium text-foreground underline underline-offset-4">case studies</Link>.</p></Container></Section>
 
       <Section><Container><div className="rounded-3xl border border-border bg-card p-8 md:p-10"><SectionHeader eyebrow="You may be a fit if" title="You need practical customer operations support, not another vague strategy deck" /><div className="mt-8 grid gap-3 md:grid-cols-2">{fitItems.map((item)=><p key={item} className="flex gap-2 text-sm text-muted-foreground"><CheckCircle2 className="mt-0.5 size-4 text-[var(--accent)]" />{item}</p>)}</div><p className="mt-6 text-sm text-muted-foreground">Want examples before reaching out? View the <Link to="/case-studies" className="font-medium text-foreground underline underline-offset-4">customer success and operations case studies</Link>.</p></div></Container></Section>
 

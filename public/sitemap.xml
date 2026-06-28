@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://www.jeselcura.me/</loc>
+    <loc>https://www.jeselcura.me</loc>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -16,11 +16,6 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://www.jeselcura.me/experience</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://www.jeselcura.me/case-studies</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -28,100 +23,10 @@
   <url>
     <loc>https://www.jeselcura.me/faq</loc>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.jeselcura.me/blog</loc>
-    <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.jeselcura.me/contact</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.jeselcura.me/work/service-business-operations</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.jeselcura.me/work/real-estate-operations-support</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.jeselcura.me/work/ecommerce-back-office-operations</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.jeselcura.me/work/remote-team-operations</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://www.jeselcura.me/blog/customer-success-and-operational-excellence</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://www.jeselcura.me/blog/build-sops-that-help-your-team-scale</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://www.jeselcura.me/blog/what-founders-should-delegate-first</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://www.jeselcura.me/blog/build-a-crm-that-tells-the-truth</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://www.jeselcura.me/blog/operating-rhythms-for-remote-teams</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://www.jeselcura.me/blog/real-estate-operations-reduce-friction</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://www.jeselcura.me/blog/ecommerce-back-office-workflows</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://www.jeselcura.me/blog/signs-you-need-better-workflows</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://www.jeselcura.me/fractional-customer-success-consultant</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.jeselcura.me/customer-onboarding-consultant</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.jeselcura.me/support-operations-consultant</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.jeselcura.me/sop-consultant</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.jeselcura.me/shopify-operations-support</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -131,22 +36,27 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.jeselcura.me/customer-retention-consultant</loc>
+    <loc>https://www.jeselcura.me/fractional-customer-success-consultant</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.jeselcura.me/shopify-operations-support</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.jeselcura.me/case-studies/saas-onboarding-workflow-case-study</loc>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.jeselcura.me/case-studies/shopify-support-operations-case-study</loc>
     <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://www.jeselcura.me/blog/improve-saas-customer-onboarding-without-more-tools</loc>
+    <loc>https://www.jeselcura.me/blog/improve-saas-customer-onboarding</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
