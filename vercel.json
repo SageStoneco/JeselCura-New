@@ -65,6 +65,61 @@
       "source": "/blog/improve-saas-customer-onboarding-without-more-tools/",
       "destination": "/blog/improve-saas-customer-onboarding",
       "permanent": true
+    },
+    {
+      "source": "/customer-onboarding-consultant/",
+      "destination": "/customer-onboarding-consultant",
+      "permanent": true
+    },
+    {
+      "source": "/support-operations-consultant/",
+      "destination": "/support-operations-consultant",
+      "permanent": true
+    },
+    {
+      "source": "/sop-consultant/",
+      "destination": "/sop-consultant",
+      "permanent": true
+    },
+    {
+      "source": "/customer-retention-consultant/",
+      "destination": "/customer-retention-consultant",
+      "permanent": true
+    },
+    {
+      "source": "/operations-audit/",
+      "destination": "/operations-audit",
+      "permanent": true
+    },
+    {
+      "source": "/shopify-operations-support/",
+      "destination": "/shopify-operations-support",
+      "permanent": true
+    },
+    {
+      "source": "/fractional-customer-success-consultant/",
+      "destination": "/fractional-customer-success-consultant",
+      "permanent": true
+    },
+    {
+      "source": "/blog/shopify-customer-support-workflow-checklist/",
+      "destination": "/blog/shopify-customer-support-workflow-checklist",
+      "permanent": true
+    },
+    {
+      "source": "/blog/improve-saas-customer-onboarding/",
+      "destination": "/blog/improve-saas-customer-onboarding",
+      "permanent": true
+    },
+    {
+      "source": "/case-studies/shopify-support-operations-case-study/",
+      "destination": "/case-studies/shopify-support-operations-case-study",
+      "permanent": true
+    },
+    {
+      "source": "/case-studies/saas-onboarding-workflow-case-study/",
+      "destination": "/case-studies/saas-onboarding-workflow-case-study",
+      "permanent": true
     }
   ],
   "rewrites": [

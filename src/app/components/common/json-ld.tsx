@@ -66,6 +66,7 @@ const breadcrumbSchema = {
 };
 const serviceSchemas = services.map(([name, description]) => ({ "@context": "https://schema.org", "@type": "Service", name, description, provider: { "@type": "Person", name: "Jesel Cura", url: SITE_URL }, areaServed: "Worldwide" }));
 const faqSchema = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.structuredDataAnswer ?? String(f.a) } })) };
+const homeFaqSchema = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.slice(0, 6).map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.structuredDataAnswer ?? String(f.a) } })) };
 const fractionalCsSchema = {
   "@context": "https://schema.org",
   "@type": "Service",
@@ -112,6 +113,6 @@ const shopifyOpsFaqSchema = {
 const contactPageSchema = { "@context": "https://schema.org", "@type": "ContactPage", name: "Book a Discovery Call | Jesel Cura", url: `${SITE_URL}/contact`, about: professionalServiceSchema };
 
 export function JsonLd({ variant = "home" }: { variant?: JsonLdVariant }) {
-  const schemas = variant === "home" ? [personSchema, professionalServiceSchema, websiteSchema, breadcrumbSchema] : variant === "services" ? serviceSchemas : variant === "faq" ? [faqSchema] : variant === "fractionalCs" ? [fractionalCsSchema, fractionalCsFaqSchema] : variant === "shopifyOps" ? [shopifyOpsSchema, shopifyOpsFaqSchema] : [contactPageSchema];
+  const schemas = variant === "home" ? [personSchema, professionalServiceSchema, websiteSchema, homeFaqSchema, breadcrumbSchema] : variant === "services" ? serviceSchemas : variant === "faq" ? [faqSchema] : variant === "fractionalCs" ? [fractionalCsSchema, fractionalCsFaqSchema] : variant === "shopifyOps" ? [shopifyOpsSchema, shopifyOpsFaqSchema] : [contactPageSchema];
   return <>{schemas.map((schema, i) => <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />)}</>;
 }

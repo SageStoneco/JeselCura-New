@@ -8,6 +8,17 @@ https://jeselcura.me/* https://www.jeselcura.me/:splat 301!
 /faq/        /faq         301
 /blog/       /blog        301
 /contact/    /contact     301
+/customer-onboarding-consultant/ /customer-onboarding-consultant 301
+/support-operations-consultant/ /support-operations-consultant 301
+/sop-consultant/ /sop-consultant 301
+/customer-retention-consultant/ /customer-retention-consultant 301
+/operations-audit/ /operations-audit 301
+/shopify-operations-support/ /shopify-operations-support 301
+/fractional-customer-success-consultant/ /fractional-customer-success-consultant 301
+/blog/shopify-customer-support-workflow-checklist/ /blog/shopify-customer-support-workflow-checklist 301
+/blog/improve-saas-customer-onboarding/ /blog/improve-saas-customer-onboarding 301
+/case-studies/shopify-support-operations-case-study/ /case-studies/shopify-support-operations-case-study 301
+/case-studies/saas-onboarding-workflow-case-study/ /case-studies/saas-onboarding-workflow-case-study 301
 /about                                                     /about/index.html 200
 /services                                                  /services/index.html 200
 /contact                                                   /contact/index.html 200
