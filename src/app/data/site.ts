@@ -42,7 +42,7 @@ export const seo = {
       "Learn about Jesel Cura’s approach to customer success, support operations, onboarding workflows, SOPs, and operational support for SaaS and e-commerce teams.",
   },
   expertise: {
-    title: "Customer Success & Operations Consulting Services",
+    title: "CS & Operations Consulting Services | Jesel Cura",
     description:
       "Explore operations audits, optimization sprints, onboarding support, SOP development, and fractional customer success operations support for SaaS and e-commerce teams.",
     path: "/services",
@@ -59,7 +59,7 @@ export const seo = {
   },
   caseStudies: {
     path: "/case-studies",
-    title: "Customer Success & Operations Case Studies",
+    title: "CS & Operations Case Studies | Jesel Cura",
     description:
       "See how Jesel Cura helps SaaS and e-commerce teams improve onboarding, support operations, SOPs, retention workflows, and customer experience.",
     ogDescription:
@@ -85,9 +85,9 @@ export const seo = {
   },
   contact: {
     path: "/contact",
-    title: "Book a Discovery Call | Jesel Cura",
+    title: "Contact Jesel Cura | Discovery Call",
     description:
-      "Book a discovery call with Jesel Cura to discuss customer success consulting, operations support, onboarding workflows, SOPs, and e-commerce operations.",
+      "Contact Jesel Cura to discuss customer success consulting, operations support, onboarding workflows, SOPs, Shopify operations, and ecommerce support.",
     ogDescription:
       "Book a discovery call to discuss customer success consulting, operations support, onboarding workflows, SOPs, support operations, and e-commerce operations.",
     twitterDescription:
