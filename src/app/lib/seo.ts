@@ -8,6 +8,10 @@ type SeoInput = {
   title: string;
   description: string;
   path?: string;
+  ogTitle?: string;
+  ogDescription?: string;
+  twitterTitle?: string;
+  twitterDescription?: string;
   image?: string;
   type?: "website" | "article";
   noindex?: boolean;
@@ -48,6 +52,10 @@ export function useSeo({
   title,
   description,
   path,
+  ogTitle,
+  ogDescription,
+  twitterTitle,
+  twitterDescription,
   image = DEFAULT_IMAGE,
   type = "website",
   noindex = false,
@@ -56,22 +64,27 @@ export function useSeo({
     const canonical = absoluteUrl(path ?? window.location.pathname);
     const imageUrl = absoluteUrl(image);
 
+    const openGraphTitle = ogTitle ?? title;
+    const openGraphDescription = ogDescription ?? description;
+    const xTitle = twitterTitle ?? openGraphTitle;
+    const xDescription = twitterDescription ?? openGraphDescription;
+
     document.title = title;
     setLink("canonical", canonical);
 
     setMeta("name", "description", description);
     setMeta("name", "robots", noindex ? "noindex, nofollow" : "index, follow");
 
-    setMeta("property", "og:title", title);
-    setMeta("property", "og:description", description);
+    setMeta("property", "og:title", openGraphTitle);
+    setMeta("property", "og:description", openGraphDescription);
     setMeta("property", "og:type", type);
     setMeta("property", "og:site_name", SITE_NAME);
     setMeta("property", "og:url", canonical);
     setMeta("property", "og:image", imageUrl);
 
     setMeta("name", "twitter:card", "summary_large_image");
-    setMeta("name", "twitter:title", title);
-    setMeta("name", "twitter:description", description);
+    setMeta("name", "twitter:title", xTitle);
+    setMeta("name", "twitter:description", xDescription);
     setMeta("name", "twitter:image", imageUrl);
-  }, [description, image, noindex, path, title, type]);
+  }, [description, image, noindex, ogDescription, ogTitle, path, title, twitterDescription, twitterTitle, type]);
 }

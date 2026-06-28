@@ -19,14 +19,14 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/favicon.svg" />
     <meta property="og:title" content="Fractional Customer Success & Operations Consultant | Jesel Cura" />
-    <meta property="og:description" content="I help SaaS and e-commerce teams improve onboarding, support workflows, SOPs, customer retention, and day-to-day operations through fractional customer success and operations support." />
+    <meta property="og:description" content="Fractional customer success and operations support for SaaS and e-commerce teams that need cleaner onboarding, support workflows, SOPs, and retention operations." />
     <meta property="og:url" content="https://www.jeselcura.me/" />
     <meta property="og:image" content="https://www.jeselcura.me/og-image.svg" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Jesel Cura" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Fractional Customer Success & Operations Consultant | Jesel Cura" />
-    <meta name="twitter:description" content="I help SaaS and e-commerce teams improve onboarding, support workflows, SOPs, customer retention, and day-to-day operations through fractional customer success and operations support." />
+    <meta name="twitter:description" content="Fractional customer success and operations support for SaaS and e-commerce teams that need cleaner onboarding, support workflows, SOPs, and retention operations." />
     <meta name="twitter:image" content="https://www.jeselcura.me/og-image.svg" />
     <script>
       (function () {
@@ -34,32 +34,49 @@
           "/": {
             title: "Fractional Customer Success & Operations Consultant | Jesel Cura",
             description: "I help SaaS and e-commerce teams improve onboarding, support workflows, SOPs, customer retention, and day-to-day operations through fractional customer success and operations support.",
-            canonical: "https://www.jeselcura.me/"
+            canonical: "https://www.jeselcura.me/",
+            ogDescription: "Fractional customer success and operations support for SaaS and e-commerce teams that need cleaner onboarding, support workflows, SOPs, and retention operations.",
+            twitterDescription: "Fractional customer success and operations support for SaaS and e-commerce teams that need cleaner onboarding, support workflows, SOPs, and retention operations."
           },
           "/about": {
             title: "About Jesel Cura | Fractional Customer Success & Operations Consultant",
             description: "Learn how Jesel Cura helps SaaS, Shopify, and e-commerce businesses improve customer onboarding, support workflows, SOPs, retention, and operational consistency.",
-            canonical: "https://www.jeselcura.me/about"
+            canonical: "https://www.jeselcura.me/about",
+            ogDescription: "Learn about Jesel Cura’s approach to customer success, support operations, onboarding workflows, SOPs, and operational support for SaaS and e-commerce teams.",
+            twitterDescription: "Learn about Jesel Cura’s approach to customer success, support operations, onboarding workflows, SOPs, and operational support for SaaS and e-commerce teams."
           },
           "/services": {
             title: "Customer Success & Operations Consulting Services | Jesel Cura",
             description: "Explore operations audits, optimization sprints, onboarding support, SOP development, and fractional customer success operations support for SaaS and e-commerce teams.",
-            canonical: "https://www.jeselcura.me/services"
+            canonical: "https://www.jeselcura.me/services",
+            ogDescription: "Operations audits, optimization sprints, onboarding workflow support, SOP development, and fractional CS operations support for SaaS and e-commerce teams.",
+            twitterDescription: "Operations audits, optimization sprints, onboarding workflow support, SOP development, and fractional CS operations support for SaaS and e-commerce teams."
           },
           "/faq": {
             title: "Customer Success & Operations Consulting FAQ | Jesel Cura",
             description: "Get answers about working with Jesel Cura for customer success consulting, onboarding workflows, support operations, Shopify operations, SOPs, and fractional support.",
-            canonical: "https://www.jeselcura.me/faq"
+            canonical: "https://www.jeselcura.me/faq",
+            ogDescription: "Answers about customer success consulting, support operations, onboarding workflows, SOP development, Shopify operations, and working with Jesel Cura.",
+            twitterDescription: "Answers about customer success consulting, support operations, onboarding workflows, SOP development, Shopify operations, and working with Jesel Cura."
           },
           "/case-studies": {
             title: "Customer Success & Operations Case Studies | Jesel Cura",
             description: "See how Jesel Cura helps SaaS and e-commerce teams improve onboarding, support operations, SOPs, retention workflows, and customer experience.",
-            canonical: "https://www.jeselcura.me/case-studies"
+            canonical: "https://www.jeselcura.me/case-studies",
+            ogDescription: "Case studies showing how SaaS and e-commerce teams improve customer onboarding, support workflows, SOPs, and operations with Jesel Cura.",
+            twitterDescription: "Case studies showing how SaaS and e-commerce teams improve customer onboarding, support workflows, SOPs, and operations with Jesel Cura."
           },
           "/contact": {
             title: "Book a Discovery Call | Jesel Cura",
             description: "Book a discovery call with Jesel Cura to discuss customer success consulting, operations support, onboarding workflows, SOPs, and e-commerce operations.",
-            canonical: "https://www.jeselcura.me/contact"
+            canonical: "https://www.jeselcura.me/contact",
+            ogDescription: "Book a discovery call to discuss customer success consulting, operations support, onboarding workflows, SOPs, support operations, and e-commerce operations.",
+            twitterDescription: "Book a discovery call to discuss customer success consulting, operations support, onboarding workflows, SOPs, support operations, and e-commerce operations."
+          },
+          "/fractional-customer-success-consultant": {
+            title: "Fractional Customer Success Consultant for SaaS Teams | Jesel Cura",
+            description: "Fractional customer success consulting for SaaS teams that need stronger onboarding, cleaner customer handoffs, better support workflows, and improved retention operations.",
+            canonical: "https://www.jeselcura.me/fractional-customer-success-consultant"
           }
         };
         var path = window.location.pathname.replace(/\/+$/, "") || "/";
@@ -73,10 +90,10 @@
         setMeta('meta[name="description"]', "content", page.description);
         setMeta('link[rel="canonical"]', "href", page.canonical);
         setMeta('meta[property="og:title"]', "content", page.title);
-        setMeta('meta[property="og:description"]', "content", page.description);
+        setMeta('meta[property="og:description"]', "content", page.ogDescription || page.description);
         setMeta('meta[property="og:url"]', "content", page.canonical);
         setMeta('meta[name="twitter:title"]', "content", page.title);
-        setMeta('meta[name="twitter:description"]', "content", page.description);
+        setMeta('meta[name="twitter:description"]', "content", page.twitterDescription || page.ogDescription || page.description);
       })();
     </script>
     <style>html, body { height: 100%; margin: 0; } #root { height: 100%; }</style>

@@ -7,9 +7,13 @@ import { Container } from "./container";
 export function CtaBanner({
   title = "Let's build operations your business can grow on.",
   description = "Whether you need a focused project or an ongoing operations partner, the first step is a simple conversation.",
+  buttonLabel = "Book a Call",
+  buttonTo = "/contact",
 }: {
   title?: string;
   description?: string;
+  buttonLabel?: string;
+  buttonTo?: string;
 }) {
   return (
     <section className="py-20 md:py-28">
@@ -32,7 +36,7 @@ export function CtaBanner({
                 size="lg"
                 className="rounded-full bg-[var(--background)] px-7 text-foreground hover:bg-[var(--background)]/90"
               >
-                <Link to="/contact">Book a Call</Link>
+                <Link to={buttonTo}>{buttonLabel}</Link>
               </Button>
               <Button
                 asChild

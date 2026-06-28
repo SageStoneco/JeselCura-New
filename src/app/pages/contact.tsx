@@ -83,6 +83,13 @@ export function Contact() {
                 See all services
                 <ArrowRight className="size-4" />
               </Link>
+              <Link
+                to="/faq"
+                className="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-foreground transition-colors hover:text-[var(--accent)]"
+              >
+                Read the FAQ
+                <ArrowRight className="size-4" />
+              </Link>
             </Reveal>
             <Reveal delay={0.1}>
               <FaqList items={faqs.slice(0, 5)} />

@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 // Single source of truth for site content. Copy is grounded in Jesel Cura's real
 // background and mirrors the approved website copy + SEO structure. No fabricated
 // metrics — outcomes are described qualitatively.
@@ -25,18 +26,30 @@ export const seo = {
     title: "Fractional Customer Success & Operations Consultant | Jesel Cura",
     description:
       "I help SaaS and e-commerce teams improve onboarding, support workflows, SOPs, customer retention, and day-to-day operations through fractional customer success and operations support.",
+    ogDescription:
+      "Fractional customer success and operations support for SaaS and e-commerce teams that need cleaner onboarding, support workflows, SOPs, and retention operations.",
+    twitterDescription:
+      "Fractional customer success and operations support for SaaS and e-commerce teams that need cleaner onboarding, support workflows, SOPs, and retention operations.",
   },
   about: {
     path: "/about",
     title: "About Jesel Cura | Fractional Customer Success & Operations Consultant",
     description:
       "Learn how Jesel Cura helps SaaS, Shopify, and e-commerce businesses improve customer onboarding, support workflows, SOPs, retention, and operational consistency.",
+    ogDescription:
+      "Learn about Jesel Cura’s approach to customer success, support operations, onboarding workflows, SOPs, and operational support for SaaS and e-commerce teams.",
+    twitterDescription:
+      "Learn about Jesel Cura’s approach to customer success, support operations, onboarding workflows, SOPs, and operational support for SaaS and e-commerce teams.",
   },
   expertise: {
     title: "Customer Success & Operations Consulting Services | Jesel Cura",
     description:
       "Explore operations audits, optimization sprints, onboarding support, SOP development, and fractional customer success operations support for SaaS and e-commerce teams.",
     path: "/services",
+    ogDescription:
+      "Operations audits, optimization sprints, onboarding workflow support, SOP development, and fractional CS operations support for SaaS and e-commerce teams.",
+    twitterDescription:
+      "Operations audits, optimization sprints, onboarding workflow support, SOP development, and fractional CS operations support for SaaS and e-commerce teams.",
   },
   experience: {
     path: "/experience",
@@ -49,12 +62,20 @@ export const seo = {
     title: "Customer Success & Operations Case Studies | Jesel Cura",
     description:
       "See how Jesel Cura helps SaaS and e-commerce teams improve onboarding, support operations, SOPs, retention workflows, and customer experience.",
+    ogDescription:
+      "Case studies showing how SaaS and e-commerce teams improve customer onboarding, support workflows, SOPs, and operations with Jesel Cura.",
+    twitterDescription:
+      "Case studies showing how SaaS and e-commerce teams improve customer onboarding, support workflows, SOPs, and operations with Jesel Cura.",
   },
   faq: {
     path: "/faq",
     title: "Customer Success & Operations Consulting FAQ | Jesel Cura",
     description:
       "Get answers about working with Jesel Cura for customer success consulting, onboarding workflows, support operations, Shopify operations, SOPs, and fractional support.",
+    ogDescription:
+      "Answers about customer success consulting, support operations, onboarding workflows, SOP development, Shopify operations, and working with Jesel Cura.",
+    twitterDescription:
+      "Answers about customer success consulting, support operations, onboarding workflows, SOP development, Shopify operations, and working with Jesel Cura.",
   },
   blog: {
     path: "/blog",
@@ -67,6 +88,10 @@ export const seo = {
     title: "Book a Discovery Call | Jesel Cura",
     description:
       "Book a discovery call with Jesel Cura to discuss customer success consulting, operations support, onboarding workflows, SOPs, and e-commerce operations.",
+    ogDescription:
+      "Book a discovery call to discuss customer success consulting, operations support, onboarding workflows, SOPs, support operations, and e-commerce operations.",
+    twitterDescription:
+      "Book a discovery call to discuss customer success consulting, operations support, onboarding workflows, SOPs, support operations, and e-commerce operations.",
   },
 };
 
@@ -532,7 +557,7 @@ export const testimonials: Testimonial[] = [
   },
 ];
 
-export type FAQ = { q: string; a: string };
+export type FAQ = { q: string; a: ReactNode; structuredDataAnswer?: string };
 
 export const faqs: FAQ[] = [
   { q: "What does a fractional customer success consultant do?", a: "A fractional customer success consultant helps improve onboarding, support workflows, customer handoffs, retention processes, documentation, and customer experience without requiring a full-time hire." },

@@ -2,7 +2,7 @@ import { contactInfo } from "../../data/assets";
 import { faqs } from "../../data/site";
 import { SITE_URL } from "../../lib/seo";
 
-type JsonLdVariant = "home" | "services" | "faq" | "contact";
+type JsonLdVariant = "home" | "services" | "faq" | "contact" | "fractionalCs";
 
 const personSchema = {
   "@context": "https://schema.org",
@@ -46,10 +46,20 @@ const professionalServiceSchema = {
 
 const websiteSchema = { "@context": "https://schema.org", "@type": "WebSite", name: "Jesel Cura", url: SITE_URL };
 const serviceSchemas = services.map(([name, description]) => ({ "@context": "https://schema.org", "@type": "Service", name, description, provider: { "@type": "Person", name: "Jesel Cura", url: SITE_URL }, areaServed: "Worldwide" }));
-const faqSchema = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) };
+const faqSchema = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.structuredDataAnswer ?? String(f.a) } })) };
+const fractionalCsSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "Fractional Customer Success Consulting",
+  url: `${SITE_URL}/fractional-customer-success-consultant`,
+  description: "Fractional customer success consulting for SaaS teams that need stronger onboarding, cleaner customer handoffs, better support workflows, SOPs, and retention operations.",
+  provider: { "@type": "Person", name: "Jesel Cura", url: SITE_URL },
+  areaServed: "Worldwide",
+  serviceType: "Fractional Customer Success Consulting",
+};
 const contactPageSchema = { "@context": "https://schema.org", "@type": "ContactPage", name: "Book a Discovery Call | Jesel Cura", url: `${SITE_URL}/contact`, about: professionalServiceSchema };
 
 export function JsonLd({ variant = "home" }: { variant?: JsonLdVariant }) {
-  const schemas = variant === "home" ? [personSchema, professionalServiceSchema, websiteSchema] : variant === "services" ? serviceSchemas : variant === "faq" ? [faqSchema] : [contactPageSchema];
+  const schemas = variant === "home" ? [personSchema, professionalServiceSchema, websiteSchema] : variant === "services" ? serviceSchemas : variant === "faq" ? [faqSchema] : variant === "fractionalCs" ? [fractionalCsSchema] : [contactPageSchema];
   return <>{schemas.map((schema, i) => <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />)}</>;
 }
