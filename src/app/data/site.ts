@@ -23,9 +23,9 @@ export const navLinks: NavLink[] = [
 export const seo = {
   home: {
     path: "/",
-    title: "Fractional Customer Success & Operations Consultant | Jesel Cura",
+    title: "Fractional CS & Operations Consultant | Jesel Cura",
     description:
-      "I help SaaS and e-commerce teams improve onboarding, support workflows, SOPs, customer retention, and day-to-day operations through fractional customer success and operations support.",
+      "Fractional customer success and operations support for SaaS and Shopify teams improving onboarding, SOPs, CRM workflows, and retention.",
     ogDescription:
       "Fractional customer success and operations support for SaaS and e-commerce teams that need cleaner onboarding, support workflows, SOPs, and retention operations.",
     twitterDescription:
