@@ -2,7 +2,7 @@ import { contactInfo } from "../../data/assets";
 import { faqs } from "../../data/site";
 import { SITE_URL } from "../../lib/seo";
 
-type JsonLdVariant = "home" | "services" | "faq" | "contact" | "fractionalCs";
+type JsonLdVariant = "home" | "services" | "faq" | "contact" | "fractionalCs" | "shopifyOps";
 
 const personSchema = {
   "@context": "https://schema.org",
@@ -57,9 +57,42 @@ const fractionalCsSchema = {
   areaServed: "Worldwide",
   serviceType: "Fractional Customer Success Consulting",
 };
+
+const fractionalCsFaqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: [
+    ["What does a fractional customer success consultant do?", "A fractional customer success consultant helps SaaS teams improve customer onboarding, customer handoffs, support workflows, SOPs, customer communication, and retention operations without requiring a full-time leadership hire."],
+    ["Is this only for SaaS companies?", "This page is focused on SaaS customer success, but the same operating principles can support lean service and ecommerce teams with recurring customer workflows."],
+    ["Can you help with customer onboarding workflows?", "Yes. I can review the current onboarding path, clarify ownership, improve templates, document handoffs, and create practical onboarding workflows your team can maintain."],
+    ["Do you work inside our existing tools?", "Often, yes. I usually start by improving CRM workflows, documentation, templates, and team habits before recommending new tools."],
+    ["How do we start?", "Start with a discovery call so we can review your current customer success operations and decide whether an audit, sprint, or fractional engagement is the right fit."],
+  ].map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })),
+};
+const shopifyOpsSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "Shopify Operations Support",
+  url: `${SITE_URL}/shopify-operations-support`,
+  description: "Shopify operations support for ecommerce teams improving support workflows, SOPs, order issue processes, and customer experience.",
+  provider: { "@type": "Person", name: "Jesel Cura", url: SITE_URL },
+  areaServed: "Worldwide",
+  serviceType: "Shopify Operations Support",
+};
+const shopifyOpsFaqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: [
+    ["What is Shopify operations support?", "Shopify operations support helps ecommerce teams improve the behind-the-scenes workflows that affect orders, support, fulfillment coordination, documentation, and customer experience."],
+    ["Can you help with Shopify customer support workflows?", "Yes. I can help organize support categories, templates, escalation paths, order issue workflows, and documentation so customer questions are easier to handle consistently."],
+    ["Do you write Shopify SOPs?", "Yes. Depending on scope, deliverables may include Shopify SOPs for support, order issue handling, refunds or returns coordination, fulfillment handoffs, and recurring admin tasks."],
+    ["Is this the same as hiring a Shopify developer?", "No. This service focuses on ecommerce operations support, customer experience, workflows, SOPs, and coordination. It can complement development work when operational clarity is needed."],
+    ["How do we start?", "Start by booking a discovery call. We will discuss where support, order operations, customer communication, or documentation is creating friction."],
+  ].map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })),
+};
 const contactPageSchema = { "@context": "https://schema.org", "@type": "ContactPage", name: "Book a Discovery Call | Jesel Cura", url: `${SITE_URL}/contact`, about: professionalServiceSchema };
 
 export function JsonLd({ variant = "home" }: { variant?: JsonLdVariant }) {
-  const schemas = variant === "home" ? [personSchema, professionalServiceSchema, websiteSchema] : variant === "services" ? serviceSchemas : variant === "faq" ? [faqSchema] : variant === "fractionalCs" ? [fractionalCsSchema] : [contactPageSchema];
+  const schemas = variant === "home" ? [personSchema, professionalServiceSchema, websiteSchema] : variant === "services" ? serviceSchemas : variant === "faq" ? [faqSchema] : variant === "fractionalCs" ? [fractionalCsSchema, fractionalCsFaqSchema] : variant === "shopifyOps" ? [shopifyOpsSchema, shopifyOpsFaqSchema] : [contactPageSchema];
   return <>{schemas.map((schema, i) => <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />)}</>;
 }
