@@ -15,6 +15,8 @@ export function Inbox() {
   useSeo({
     title: "Inquiry inbox | Jesel Cura",
     description: "Private inquiry inbox for Jesel Cura contact form submissions.",
+    path: "/inbox",
+    noindex: true,
   });
 
   const [unlocked, setUnlocked] = useState(false);

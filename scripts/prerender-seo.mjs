@@ -27,6 +27,62 @@ const pages = [
 
 const esc = (s) => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const canonical = (path) => `${SITE_URL}${path === '/' ? '/' : path}`;
+
+const homeJsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: "Jesel Cura",
+    jobTitle: "Fractional Customer Success & Operations Consultant",
+    url: `${SITE_URL}/`,
+    image: `${SITE_URL}/og-image.svg`,
+    description:
+      "Helps lean SaaS, Shopify, and ecommerce teams clean up onboarding, support workflows, SOPs, CRM workflows, customer handoffs, and retention operations.",
+    sameAs: ["https://www.linkedin.com/in/jeselcura"],
+    email: "hello@jeselcura.me",
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "Jesel Cura",
+    url: `${SITE_URL}/`,
+    description: "Fractional customer success and operations consulting for SaaS, Shopify, and ecommerce teams.",
+    publisher: { "@type": "Person", name: "Jesel Cura", url: `${SITE_URL}/` },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    name: "Jesel Cura Customer Success & Operations Consulting",
+    url: `${SITE_URL}/`,
+    image: `${SITE_URL}/og-image.svg`,
+    description:
+      "Fractional customer success and operations consulting for SaaS, Shopify, and ecommerce teams that need clearer onboarding, support workflows, SOPs, CRM workflows, customer handoffs, and retention operations.",
+    founder: { "@type": "Person", name: "Jesel Cura", url: `${SITE_URL}/` },
+    areaServed: "Worldwide",
+    serviceType: ["Operations Audit", "Shopify Operations Support", "Fractional Customer Success & Operations Partner"],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: [
+      [
+        "What does a customer success operations consultant do?",
+        "A customer success operations consultant improves the workflows behind onboarding, support, customer communication, SOPs, CRM follow-up, and retention so teams can serve customers more consistently.",
+      ],
+      [
+        "Can you help with Shopify support workflows?",
+        "Yes. Shopify operations support can include helpdesk categories, response templates, escalation paths, order issue workflows, return or refund coordination, and Shopify SOPs.",
+      ],
+      [
+        "Do you create SOPs and process documentation?",
+        "Yes. SOP development and process documentation are core parts of the work, especially for onboarding, support operations, customer handoffs, CRM workflows, and recurring admin tasks.",
+      ],
+    ].map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })),
+  },
+];
+
+const jsonLdTags = (schemas) => schemas.map((schema) => `<script type="application/ld+json">${JSON.stringify(schema).replaceAll('</script', '<\\/script')}</script>`).join('\n    ');
+
 const body = (p) => `<main id="seo-content" class="seo-prerender"><section><h1>${esc(p[3])}</h1>${p[4].map(x=>`<p>${esc(x)}</p>`).join('')}</section><section><h2>${esc(p[5][0])}</h2><ul>${p[5].slice(1).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></section></main>`;
 
 function render(template, p) {
@@ -41,6 +97,9 @@ function render(template, p) {
     .replace(/<meta name="twitter:title" content=".*?" \/>/s, `<meta name="twitter:title" content="${esc(p[1])}" />`)
     .replace(/<meta name="twitter:description" content=".*?" \/>/s, `<meta name="twitter:description" content="${esc(p[2])}" />`)
     .replace('<div id="root"></div>', `<div id="root">${body(p)}</div>`);
+  if (p[0] === '/') {
+    html = html.replace('</head>', `    ${jsonLdTags(homeJsonLd)}\n  </head>`);
+  }
   return html;
 }
 
