@@ -133,11 +133,5 @@
       "destination": "/case-studies/saas-onboarding-workflow-case-study",
       "permanent": true
     }
-  ],
-  "rewrites": [
-    {
-      "source": "/(.*)",
-      "destination": "/index.html"
-    }
   ]
 }
