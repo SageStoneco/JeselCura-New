@@ -31,7 +31,7 @@ const dedicatedPages: Record<string, DedicatedPage> = {
   "fractional-customer-success-consultant": {
     title: "Fractional Customer Success Consultant | Jesel Cura",
     description: "Fractional customer success consulting for SaaS, Shopify, and ecommerce teams that need cleaner onboarding, support workflows, SOPs, CRM visibility, and retention operations.",
-    h1: "Fractional Customer Success Consultant for Lean Teams",
+    h1: "Fractional Customer Success Consultant",
     eyebrow: "fractional customer success consultant",
     path: "/fractional-customer-success-consultant",
     schema: "fractionalCs",
@@ -51,8 +51,8 @@ const dedicatedPages: Record<string, DedicatedPage> = {
   },
   "customer-success-operations-consultant": {
     title: "Customer Success Operations Consultant | Jesel Cura",
-    description: "Improve customer onboarding, support workflows, CRM processes, SOPs, handoffs, and retention routines with customer success operations consulting.",
-    h1: "Customer Success Operations Consultant for Clearer Workflows",
+    description: "Improve customer onboarding, support workflows, CRM processes, SOPs, customer handoffs, and retention routines with customer success operations consulting.",
+    h1: "Customer Success Operations Consultant",
     eyebrow: "customer success operations consultant",
     path: "/customer-success-operations-consultant",
     schema: "csOps",
@@ -73,7 +73,7 @@ const dedicatedPages: Record<string, DedicatedPage> = {
   "shopify-ecommerce-operations-support": {
     title: "Shopify & Ecommerce Operations Support | Jesel Cura",
     description: "Shopify and ecommerce operations support for customer communication, support workflows, SOPs, CRM/customer data organization, follow-ups, and operational clarity.",
-    h1: "Shopify Ecommerce Operations Support for Growing Brands",
+    h1: "Shopify & Ecommerce Operations Support",
     eyebrow: "Shopify ecommerce operations support",
     path: "/shopify-ecommerce-operations-support",
     schema: "shopifyEcommerceOps",
@@ -115,7 +115,12 @@ function InternalLinks() {
 
 function DedicatedLanding({ page }: { page: DedicatedPage }) {
   useSeo({ title: page.title, description: page.description, path: page.path });
-  return <><JsonLd variant={page.schema} /><PageHero eyebrow={page.eyebrow} title={page.h1} description={page.hero}><div className="flex flex-col justify-center gap-3 sm:flex-row"><Button asChild size="lg" className="rounded-full"><Link to="/contact">Book a Discovery Call</Link></Button><Button asChild size="lg" variant="outline" className="rounded-full bg-transparent"><Link to="/services">View SOP and CRM workflow support<ArrowRight className="size-4" /></Link></Button></div></PageHero><Section><Container><h2>Who it helps</h2><Checklist items={page.who} /><InternalLinks /></Container></Section><Section className="bg-[#efeadf]"><Container><h2>Problems solved</h2><Checklist items={page.problems} /></Container></Section><Section><Container><h2>Services included</h2><Checklist items={page.services} /></Container></Section><Section className="bg-[#efeadf]"><Container><h2>Outcomes</h2><Checklist items={page.outcomes} /></Container></Section><Section><Container><div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr]"><div><h2>Process</h2><Numbered items={page.process} /></div><div className="rounded-3xl border border-border bg-card p-8"><h2>CTA</h2><p className="mt-4 text-muted-foreground">If your customer-facing operations feel too dependent on memory, disconnected tools, or one overloaded person, a focused conversation can clarify the next best step.</p><Button asChild className="mt-6 rounded-full"><Link to="/contact">Book a Discovery Call</Link></Button></div></div></Container></Section><Section><Container className="max-w-4xl"><h2 className="mb-8">FAQs</h2><FaqList items={page.faqs} /></Container></Section><CtaBanner title={page.ctaTitle} description={page.ctaDescription} buttonLabel="Book a Discovery Call" buttonTo="/contact" /></>;
+  const isFractional = page.schema === "fractionalCs";
+  const isCsOps = page.schema === "csOps";
+  const problemHeading = isFractional ? "Problems this solves" : isCsOps ? "Common CS operations gaps" : "Ecommerce operations problems this solves";
+  const workflowHeading = isFractional ? "Customer success workflows I help improve" : isCsOps ? "Workflows I help clean up" : "Shopify support workflows I help improve";
+  const processHeading = isFractional ? "How the engagement works" : "How the process works";
+  return <><JsonLd variant={page.schema} /><PageHero eyebrow={page.eyebrow} title={page.h1} description={page.hero}><div className="flex flex-col justify-center gap-3 sm:flex-row"><Button asChild size="lg" className="rounded-full"><Link to="/contact">Book a Discovery Call</Link></Button><Button asChild size="lg" variant="outline" className="rounded-full bg-transparent"><Link to="/services">View SOP and CRM workflow support<ArrowRight className="size-4" /></Link></Button></div></PageHero><Section><Container><h2>Who this is for</h2><Checklist items={page.who} /><InternalLinks /></Container></Section><Section className="bg-[#efeadf]"><Container><h2>{problemHeading}</h2><Checklist items={page.problems} /></Container></Section><Section><Container><h2>{workflowHeading}</h2><Checklist items={page.services.slice(0, 4)} /></Container></Section><Section className="bg-[#efeadf]"><Container><h2>Services included</h2><Checklist items={page.services} /></Container></Section><Section><Container><h2>Outcomes clients can expect</h2><Checklist items={page.outcomes} /></Container></Section><Section className="bg-[#efeadf]"><Container><div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr]"><div><h2>{processHeading}</h2><Numbered items={page.process} /></div><div className="rounded-3xl border border-border bg-card p-8"><h2>CTA to contact or book a discovery call</h2><p className="mt-4 text-muted-foreground">If your customer-facing operations feel too dependent on memory, disconnected tools, or one overloaded person, a focused conversation can clarify the next best step.</p><Button asChild className="mt-6 rounded-full"><Link to="/contact">Book a Discovery Call</Link></Button></div></div></Container></Section><Section><Container className="max-w-4xl"><h2 className="mb-8">FAQs</h2><FaqList items={page.faqs} /></Container></Section><CtaBanner title={page.ctaTitle} description={page.ctaDescription} buttonLabel="Book a Discovery Call" buttonTo="/contact" /></>;
 }
 
 const genericProblems = ["Unclear ownership", "Manual repeat work", "Scattered documentation", "Inconsistent customer communication", "Slow or unclear handoffs", "Processes that depend on memory"];
