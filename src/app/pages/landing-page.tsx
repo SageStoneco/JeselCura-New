@@ -30,8 +30,8 @@ type DedicatedPage = {
 
 const dedicatedPages: Record<string, DedicatedPage> = {
   "fractional-customer-success-consultant": {
-    title: "Fractional Customer Success & Operations Consultant | Jesel Cura",
-    description: "Fractional customer success consulting for SaaS, Shopify, and ecommerce teams that need cleaner onboarding, support workflows, SOPs, CRM visibility, and retention operations.",
+    title: "Fractional Customer Success & Operations Consultant for SaaS & Ecommerce | Jesel Cura",
+    description: "Fix onboarding, support workflows, SOPs, CRM visibility, and retention operations without hiring a full-time customer success leader.",
     h1: "Fractional Customer Success & Operations Consultant",
     eyebrow: "fractional customer success consultant",
     path: "/fractional-customer-success-consultant",
@@ -82,8 +82,8 @@ const dedicatedPages: Record<string, DedicatedPage> = {
     ctaDescription: "Book a discovery call to review workflows, documentation, reporting, handoffs, lifecycle touchpoints, and operational consistency.",
   },
   "shopify-ecommerce-operations-support": {
-    title: "Shopify & Ecommerce Operations Support | Jesel Cura",
-    description: "Shopify & Ecommerce Operations Support for customer communication, support workflows, SOPs, CRM/customer data organization, follow-ups, and operational clarity.",
+    title: "Shopify & Ecommerce Operations Support | Customer Success & Retention Consulting",
+    description: "Streamline Shopify and ecommerce operations, support workflows, SOPs, customer data, follow-ups, and retention strategies.",
     h1: "Shopify & Ecommerce Operations Support",
     eyebrow: "Shopify ecommerce operations support",
     path: "/shopify-ecommerce-operations-support",
@@ -106,6 +106,58 @@ const dedicatedPages: Record<string, DedicatedPage> = {
     ],
     ctaTitle: "Ready to clean up ecommerce operations?",
     ctaDescription: "Book a discovery call to discuss support workflows, order communication, SOPs, customer data hygiene, follow-ups, and operational clarity.",
+  },
+  "customer-onboarding-workflow-cleanup": {
+    title: "Customer Onboarding Workflow Cleanup for SaaS & Ecommerce | Jesel Cura",
+    description: "Clean up customer onboarding workflows, handoffs, CRM stages, templates, and SOPs so SaaS and ecommerce customers reach value faster.",
+    h1: "Customer Onboarding Workflow Cleanup",
+    eyebrow: "SaaS onboarding optimization",
+    path: "/customer-onboarding-workflow-cleanup",
+    schema: "csOps",
+    hero: "Practical cleanup for onboarding workflows that depend too much on memory, manual reminders, unclear ownership, or inconsistent customer handoffs.",
+    narrative: [
+      "Customer onboarding workflow cleanup helps SaaS, ecommerce, and service teams turn scattered first-touch processes into a repeatable path from signup or purchase to first value.",
+      "Jesel reviews the current onboarding journey, CRM stages, customer communication, internal handoffs, setup checklists, and support escalations to find where customers wait, repeat themselves, or lose momentum.",
+      "The output is a practical onboarding system: clear owners, useful checklists, customer templates, handoff notes, CRM status recommendations, and SOPs your team can maintain."
+    ],
+    who: ["SaaS teams with inconsistent activation workflows", "Ecommerce teams improving post-purchase onboarding or setup", "Founders still owning too many customer handoffs", "Support and CS teams that need clearer next steps"],
+    problems: ["Onboarding varies by teammate", "Customers are unsure what happens next", "CRM stages do not reflect true onboarding status", "Handoffs from sales or support lose context", "Setup steps depend on manual reminders", "SOPs are missing or outdated"],
+    services: ["Onboarding journey mapping", "Activation checklist design", "CRM stage and field recommendations", "Customer communication templates", "Sales-to-success handoff cleanup", "Onboarding SOP documentation"],
+    outcomes: ["Clearer path to first value", "Less manual chasing", "More consistent customer communication", "Better visibility into blockers", "A repeatable onboarding workflow for lean teams"],
+    process: ["Map the current onboarding journey and owner handoffs.", "Identify blockers, duplicated work, and missing communication.", "Build checklists, templates, CRM recommendations, and SOPs.", "Support rollout and refinement after real customer use."],
+    faqs: [
+      { q: "What is onboarding workflow cleanup?", a: "It is a focused review and improvement of the steps, owners, templates, CRM statuses, and SOPs that move a new customer toward first value." },
+      { q: "Do we need a new onboarding tool?", a: "Usually not first. The work starts by clarifying the process and improving the tools your team already uses." },
+      { q: "Can this support SaaS onboarding optimization?", a: "Yes. The workflow can be shaped around activation milestones, CRM stages, customer handoffs, and support touchpoints." }
+    ],
+    ctaTitle: "Ready to clean up onboarding?",
+    ctaDescription: "Book a discovery call to review onboarding handoffs, CRM stages, templates, and SOPs."
+  },
+  "support-sops-crm-workflow-improvements": {
+    title: "Support SOPs & CRM Workflow Improvements | Customer Success Operations",
+    description: "Improve support SOPs, CRM workflows, escalation paths, documentation, and retention follow-up routines for lean customer success teams.",
+    h1: "Support SOPs & CRM Workflow Improvements",
+    eyebrow: "support SOPs and CRM workflows",
+    path: "/support-sops-crm-workflow-improvements",
+    schema: "csOps",
+    hero: "Focused improvements for teams whose support process, SOPs, and CRM records do not clearly show what happened, who owns it, or what needs to happen next.",
+    narrative: [
+      "Support SOPs and CRM workflow improvements help teams make recurring customer work easier to answer, track, hand off, and improve.",
+      "Jesel reviews support categories, macros, escalation rules, CRM fields, customer statuses, documentation, and follow-up routines to find gaps that create repeated questions or poor visibility.",
+      "The work creates practical support operations assets: searchable SOPs, clearer escalation paths, CRM recommendations, ownership notes, and retention follow-up rhythms."
+    ],
+    who: ["Support teams answering the same questions manually", "CS teams that do not trust CRM visibility", "Shopify and ecommerce teams with recurring order issues", "Operators who need documentation close to the work"],
+    problems: ["SOPs are scattered or too long", "CRM fields do not support action", "Escalations are unclear", "Support insights do not feed retention", "Customer status is hard to trust", "Follow-up depends on memory"],
+    services: ["Support SOP cleanup", "CRM workflow and field recommendations", "Escalation path documentation", "Knowledge base structure", "Support macro and template review", "Retention follow-up workflow design"],
+    outcomes: ["More consistent support answers", "Clearer CRM visibility", "Faster handoffs and escalations", "Documentation the team can use", "Stronger retention follow-through"],
+    process: ["Review support tickets, SOPs, CRM views, and handoffs.", "Prioritize gaps causing repeated work or customer friction.", "Create cleaner SOPs, CRM recommendations, templates, and escalation notes.", "Help the team adopt and maintain the new workflow."],
+    faqs: [
+      { q: "Can you clean up existing SOPs?", a: "Yes. Existing SOPs can be shortened, reorganized, updated, and moved closer to the workflow where people need them." },
+      { q: "Do you implement CRM changes?", a: "The engagement can include CRM field, stage, view, and hygiene recommendations, plus implementation support depending on access and scope." },
+      { q: "Is this only for SaaS teams?", a: "No. It also fits Shopify, ecommerce, service, and support teams with recurring customer operations work." }
+    ],
+    ctaTitle: "Ready to improve support SOPs and CRM workflows?",
+    ctaDescription: "Book a discovery call to discuss support documentation, CRM visibility, escalation paths, and retention follow-up."
   },
 };
 
