@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 180" role="img" aria-labelledby="title desc">
-  <title id="title">Jesel Cura</title>
-  <desc id="desc">Jesel Cura wordmark with JC monogram and customer success operations tagline.</desc>
+  <title id="title">Jesel Cura official logo</title>
+  <desc id="desc">Official Jesel Cura logo with JC monogram and Virtual Assistant / Customer Support tagline.</desc>
   <g transform="translate(10 10) scale(.62)">
     <path d="M152 61c26 6 48 26 57 52" fill="none" stroke="#c7b299" stroke-width="12" stroke-linecap="butt"/>
     <path d="M210 145c-8 32-37 56-72 56-27 0-51-15-64-37" fill="none" stroke="#c7b299" stroke-width="12" stroke-linecap="butt"/>
@@ -12,5 +12,5 @@
   <line x1="338" y1="112" x2="440" y2="112" stroke="#b08d57" stroke-width="2"/>
   <circle cx="462" cy="112" r="4" fill="#b08d57"/>
   <line x1="485" y1="112" x2="590" y2="112" stroke="#b08d57" stroke-width="2"/>
-  <text x="286" y="145" fill="#111111" font-family="Poppins, Manrope, Arial, sans-serif" font-size="15" letter-spacing="8">CS & OPERATIONS CONSULTANT</text>
+  <text x="285" y="145" fill="#111111" font-family="Poppins, Manrope, Arial, sans-serif" font-size="12" letter-spacing="5">VIRTUAL ASSISTANT • CUSTOMER SUPPORT</text>
 </svg>
