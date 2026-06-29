@@ -17,7 +17,7 @@ Each new landing page should include: unique metadata, one H1, intro, service ex
 
 | URL | Target keyword | Title | H1 | Focus |
 | --- | --- | --- | --- | --- |
-| /fractional-customer-success-consultant | fractional customer success consultant | Fractional Customer Success Consultant for SaaS Teams \| Jesel Cura | Fractional Customer Success Consultant for Lean SaaS Teams | Improve onboarding, customer handoffs, support workflows, retention processes, and customer experience without hiring full-time. |
+| /fractional-customer-success-consultant | fractional customer success consultant | Fractional Customer Success Consultant \| Jesel Cura | Fractional Customer Success Consultant for Lean SaaS Teams | Improve onboarding, customer handoffs, support workflows, retention processes, and customer experience without hiring full-time. |
 | /customer-onboarding-consultant | customer onboarding consultant | Customer Onboarding Consultant for SaaS & Service Teams \| Jesel Cura | Customer Onboarding Consultant for Smoother Customer Handoffs | Improve onboarding workflows, welcome sequences, customer handoffs, documentation, and activation steps. |
 | /support-operations-consultant | support operations consultant | Support Operations Consultant for SaaS & E-commerce Teams \| Jesel Cura | Support Operations Consultant for Cleaner, Faster Customer Support | Improve helpdesk workflows, response processes, macros, SOPs, escalation paths, and support quality. |
 | /sop-consultant | SOP consultant | SOP Consultant for Customer Success & Operations Teams \| Jesel Cura | SOP Consultant for Clearer, Easier-to-Follow Operations | Create and improve SOPs for onboarding, support, customer handoffs, admin workflows, and recurring operations. |

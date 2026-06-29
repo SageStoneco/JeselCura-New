@@ -102,6 +102,16 @@
       "permanent": true
     },
     {
+      "source": "/customer-success-operations-consultant/",
+      "destination": "/customer-success-operations-consultant",
+      "permanent": true
+    },
+    {
+      "source": "/shopify-ecommerce-operations-support/",
+      "destination": "/shopify-ecommerce-operations-support",
+      "permanent": true
+    },
+    {
       "source": "/blog/shopify-customer-support-workflow-checklist/",
       "destination": "/blog/shopify-customer-support-workflow-checklist",
       "permanent": true

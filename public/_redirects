@@ -15,6 +15,8 @@ https://jeselcura.me/* https://www.jeselcura.me/:splat 301!
 /operations-audit/ /operations-audit 301
 /shopify-operations-support/ /shopify-operations-support 301
 /fractional-customer-success-consultant/ /fractional-customer-success-consultant 301
+/customer-success-operations-consultant/ /customer-success-operations-consultant 301
+/shopify-ecommerce-operations-support/ /shopify-ecommerce-operations-support 301
 /blog/shopify-customer-support-workflow-checklist/ /blog/shopify-customer-support-workflow-checklist 301
 /blog/improve-saas-customer-onboarding/ /blog/improve-saas-customer-onboarding 301
 /case-studies/shopify-support-operations-case-study/ /case-studies/shopify-support-operations-case-study 301
@@ -27,6 +29,8 @@ https://jeselcura.me/* https://www.jeselcura.me/:splat 301!
 /operations-audit                                          /operations-audit/index.html 200
 /shopify-operations-support                                /shopify-operations-support/index.html 200
 /fractional-customer-success-consultant                    /fractional-customer-success-consultant/index.html 200
+/customer-success-operations-consultant            /customer-success-operations-consultant/index.html 200
+/shopify-ecommerce-operations-support              /shopify-ecommerce-operations-support/index.html 200
 /blog/shopify-customer-support-workflow-checklist          /blog/shopify-customer-support-workflow-checklist/index.html 200
 /blog/improve-saas-customer-onboarding                     /blog/improve-saas-customer-onboarding/index.html 200
 /case-studies/shopify-support-operations-case-study        /case-studies/shopify-support-operations-case-study/index.html 200
