@@ -22,6 +22,8 @@ The site is intended for founders, operators, customer success leads, support ma
 - FAQ: https://www.jeselcura.me/faq
 - Operations audit: https://www.jeselcura.me/operations-audit
 - Fractional customer success consultant: https://www.jeselcura.me/fractional-customer-success-consultant
+- Customer success operations consultant: https://www.jeselcura.me/customer-success-operations-consultant
+- Shopify ecommerce operations support: https://www.jeselcura.me/shopify-ecommerce-operations-support
 - Shopify operations support: https://www.jeselcura.me/shopify-operations-support
 - SaaS onboarding workflow case study: https://www.jeselcura.me/case-studies/saas-onboarding-workflow-case-study
 - Shopify support operations case study: https://www.jeselcura.me/case-studies/shopify-support-operations-case-study
