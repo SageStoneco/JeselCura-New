@@ -3,6 +3,215 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/about/",
+      "has": [
+        {
+          "type": "host",
+          "value": "jeselcura.me"
+        }
+      ],
+      "destination": "https://www.jeselcura.me/about",
+      "permanent": true
+    },
+    {
+      "source": "/services/",
+      "has": [
+        {
+          "type": "host",
+          "value": "jeselcura.me"
+        }
+      ],
+      "destination": "https://www.jeselcura.me/services",
+      "permanent": true
+    },
+    {
+      "source": "/case-studies/",
+      "has": [
+        {
+          "type": "host",
+          "value": "jeselcura.me"
+        }
+      ],
+      "destination": "https://www.jeselcura.me/case-studies",
+      "permanent": true
+    },
+    {
+      "source": "/faq/",
+      "has": [
+        {
+          "type": "host",
+          "value": "jeselcura.me"
+        }
+      ],
+      "destination": "https://www.jeselcura.me/faq",
+      "permanent": true
+    },
+    {
+      "source": "/contact/",
+      "has": [
+        {
+          "type": "host",
+          "value": "jeselcura.me"
+        }
+      ],
+      "destination": "https://www.jeselcura.me/contact",
+      "permanent": true
+    },
+    {
+      "source": "/operations-audit/",
+      "has": [
+        {
+          "type": "host",
+          "value": "jeselcura.me"
+        }
+      ],
+      "destination": "https://www.jeselcura.me/operations-audit",
+      "permanent": true
+    },
+    {
+      "source": "/fractional-customer-success-consultant/",
+      "has": [
+        {
+          "type": "host",
+          "value": "jeselcura.me"
+        }
+      ],
+      "destination": "https://www.jeselcura.me/fractional-customer-success-consultant",
+      "permanent": true
+    },
+    {
+      "source": "/customer-success-operations-consultant/",
+      "has": [
+        {
+          "type": "host",
+          "value": "jeselcura.me"
+        }
+      ],
+      "destination": "https://www.jeselcura.me/customer-success-operations-consultant",
+      "permanent": true
+    },
+    {
+      "source": "/shopify-ecommerce-operations-support/",
+      "has": [
+        {
+          "type": "host",
+          "value": "jeselcura.me"
+        }
+      ],
+      "destination": "https://www.jeselcura.me/shopify-ecommerce-operations-support",
+      "permanent": true
+    },
+    {
+      "source": "/expertise",
+      "has": [
+        {
+          "type": "host",
+          "value": "jeselcura.me"
+        }
+      ],
+      "destination": "https://www.jeselcura.me/services",
+      "permanent": true
+    },
+    {
+      "source": "/expertise/",
+      "has": [
+        {
+          "type": "host",
+          "value": "jeselcura.me"
+        }
+      ],
+      "destination": "https://www.jeselcura.me/services",
+      "permanent": true
+    },
+    {
+      "source": "/blog/improve-saas-customer-onboarding-without-more-tools",
+      "has": [
+        {
+          "type": "host",
+          "value": "jeselcura.me"
+        }
+      ],
+      "destination": "https://www.jeselcura.me/blog/improve-saas-customer-onboarding",
+      "permanent": true
+    },
+    {
+      "source": "/blog/improve-saas-customer-onboarding-without-more-tools/",
+      "has": [
+        {
+          "type": "host",
+          "value": "jeselcura.me"
+        }
+      ],
+      "destination": "https://www.jeselcura.me/blog/improve-saas-customer-onboarding",
+      "permanent": true
+    },
+    {
+      "source": "/shopify-operations-support",
+      "has": [
+        {
+          "type": "host",
+          "value": "jeselcura.me"
+        }
+      ],
+      "destination": "https://www.jeselcura.me/shopify-ecommerce-operations-support",
+      "permanent": true
+    },
+    {
+      "source": "/shopify-operations-support/",
+      "has": [
+        {
+          "type": "host",
+          "value": "jeselcura.me"
+        }
+      ],
+      "destination": "https://www.jeselcura.me/shopify-ecommerce-operations-support",
+      "permanent": true
+    },
+    {
+      "source": "/work/shopify-support-operations-case-study",
+      "has": [
+        {
+          "type": "host",
+          "value": "jeselcura.me"
+        }
+      ],
+      "destination": "https://www.jeselcura.me/case-studies/shopify-support-operations-case-study",
+      "permanent": true
+    },
+    {
+      "source": "/work/shopify-support-operations-case-study/",
+      "has": [
+        {
+          "type": "host",
+          "value": "jeselcura.me"
+        }
+      ],
+      "destination": "https://www.jeselcura.me/case-studies/shopify-support-operations-case-study",
+      "permanent": true
+    },
+    {
+      "source": "/work/saas-onboarding-workflow-case-study",
+      "has": [
+        {
+          "type": "host",
+          "value": "jeselcura.me"
+        }
+      ],
+      "destination": "https://www.jeselcura.me/case-studies/saas-onboarding-workflow-case-study",
+      "permanent": true
+    },
+    {
+      "source": "/work/saas-onboarding-workflow-case-study/",
+      "has": [
+        {
+          "type": "host",
+          "value": "jeselcura.me"
+        }
+      ],
+      "destination": "https://www.jeselcura.me/case-studies/saas-onboarding-workflow-case-study",
+      "permanent": true
+    },
+    {
       "source": "/(.*)",
       "has": [
         {
@@ -11,6 +220,36 @@
         }
       ],
       "destination": "https://www.jeselcura.me/$1",
+      "permanent": true
+    },
+    {
+      "source": "/shopify-operations-support",
+      "destination": "/shopify-ecommerce-operations-support",
+      "permanent": true
+    },
+    {
+      "source": "/shopify-operations-support/",
+      "destination": "/shopify-ecommerce-operations-support",
+      "permanent": true
+    },
+    {
+      "source": "/work/shopify-support-operations-case-study",
+      "destination": "/case-studies/shopify-support-operations-case-study",
+      "permanent": true
+    },
+    {
+      "source": "/work/shopify-support-operations-case-study/",
+      "destination": "/case-studies/shopify-support-operations-case-study",
+      "permanent": true
+    },
+    {
+      "source": "/work/saas-onboarding-workflow-case-study",
+      "destination": "/case-studies/saas-onboarding-workflow-case-study",
+      "permanent": true
+    },
+    {
+      "source": "/work/saas-onboarding-workflow-case-study/",
+      "destination": "/case-studies/saas-onboarding-workflow-case-study",
       "permanent": true
     },
     {
@@ -91,11 +330,6 @@
     {
       "source": "/operations-audit/",
       "destination": "/operations-audit",
-      "permanent": true
-    },
-    {
-      "source": "/shopify-operations-support/",
-      "destination": "/shopify-operations-support",
       "permanent": true
     },
     {
