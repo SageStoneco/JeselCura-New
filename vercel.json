@@ -1,4 +1,10 @@
 {
+  "framework": "vite",
+  "buildCommand": "pnpm build",
+  "installCommand": "pnpm install --frozen-lockfile",
+  "outputDirectory": "dist",
+  "cleanUrls": true,
+  "trailingSlash": false,
   "redirects": [
     {
       "source": "/(.*)",
@@ -130,12 +136,6 @@
       "source": "/case-studies/saas-onboarding-workflow-case-study/",
       "destination": "/case-studies/saas-onboarding-workflow-case-study",
       "permanent": true
-    }
-  ],
-  "rewrites": [
-    {
-      "source": "/(.*)",
-      "destination": "/index.html"
     }
   ]
 }

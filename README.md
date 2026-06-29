@@ -5,35 +5,36 @@ A polished React/Vite portfolio for Jesel Cura, focused on operations, customer 
 ## Local development
 
 ```bash
-npm install
-npm run dev
+pnpm install
+pnpm dev
 ```
 
 ## Production build
 
 ```bash
-npm run build
-npm run preview
+pnpm build
+pnpm preview
 ```
 
-## GitHub Pages deployment
+## Vercel deployment
 
-This repository is deploy-ready for GitHub Pages via `.github/workflows/deploy.yml`.
+This repository is configured for Vercel with `vercel.json`.
 
-1. Push the `main` branch to GitHub.
-2. In repository settings, set **Pages → Source** to **GitHub Actions**.
-3. The workflow installs dependencies with npm, builds the Vite app, and publishes `dist`.
-4. `public/CNAME` configures the custom domain `www.jeselcura.me`.
-5. `public/404.html` and the redirect snippet in `index.html` preserve client-side routes when visitors load deep links directly.
+1. Import the repository into Vercel.
+2. Use the included project settings:
+   - Framework: Vite
+   - Install command: `pnpm install --frozen-lockfile`
+   - Build command: `pnpm build`
+   - Output directory: `dist`
+3. Add the production domain in Vercel as `www.jeselcura.me`.
+4. Configure the apex domain `jeselcura.me` to redirect to `https://www.jeselcura.me` using the included Vercel redirect rule.
+5. Deploy from the connected production branch.
 
-For a project page instead of a custom/root domain, set `VITE_BASE_PATH=/repository-name/` in the Pages workflow build step.
+GitHub Pages deployment has been removed. Do not use a GitHub Pages workflow, `public/CNAME`, or GitHub Pages 404 redirect shim for this site.
 
 ## SEO and routing notes
 
 - Internal navigation uses React Router `Link`/`NavLink` components so links render crawlable `<a href>` elements while preserving client-side navigation.
 - `public/sitemap.xml` lists the primary pages, blog posts, and case studies for crawler discovery.
-- Direct deep links are supported for static hosting:
-  - GitHub Pages uses `public/404.html` plus the redirect restoration script in `index.html`.
-  - Netlify-style hosts can use `public/_redirects`.
-  - Vercel can use `vercel.json`.
-- If organic search becomes a primary business goal, consider adding static pre-rendering to this Vite app or migrating to a server-rendered/static-generated framework such as Next.js so crawlers receive route-specific HTML before JavaScript hydration.
+- `scripts/prerender-seo.mjs` creates route-specific static HTML in `dist/` during `pnpm build`, so Vercel can serve SEO-ready pages directly.
+- `vercel.json` keeps canonical URL handling on Vercel with clean URLs, no trailing slashes, and redirects from `jeselcura.me` to `www.jeselcura.me`.

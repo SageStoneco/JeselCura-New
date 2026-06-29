@@ -6,7 +6,7 @@ import { ImageWithFallback } from "../figma/ImageWithFallback";
 export function CaseStudyCard({ study }: { study: CaseStudy }) {
   return (
     <Link
-      to={`/work/${study.slug}`}
+      to={`/case-studies/${study.slug}`}
       className="group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-card transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_28px_70px_-32px_rgba(45,45,45,0.45)]"
     >
       <div className="relative aspect-[16/9] overflow-hidden bg-secondary">
