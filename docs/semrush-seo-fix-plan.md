@@ -15,7 +15,7 @@ Each core page should have exactly one visible H1 that matches the page intent a
 | `/faq` | Customer Success & Operations Consulting FAQ |
 | `/contact` | Contact Jesel Cura About Customer Success & Operations Support |
 | `/operations-audit` | Operations Audit for Customer Success, Support, and Workflow Bottlenecks |
-| `/fractional-customer-success-consultant` | Fractional Customer Success Consultant for SaaS Teams |
+| `/fractional-customer-success-consultant` | Fractional Customer Success Consultant |
 | `/shopify-operations-support` | Shopify Operations Support for E-commerce Teams |
 | `/case-studies/saas-onboarding-workflow-case-study` | SaaS Onboarding Workflow Case Study |
 | `/case-studies/shopify-support-operations-case-study` | Shopify Support Operations Case Study |
