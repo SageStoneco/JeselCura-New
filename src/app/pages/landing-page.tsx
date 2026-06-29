@@ -29,9 +29,9 @@ type DedicatedPage = {
 
 const dedicatedPages: Record<string, DedicatedPage> = {
   "fractional-customer-success-consultant": {
-    title: "Fractional Customer Success Consultant | Jesel Cura",
+    title: "Fractional Customer Success & Operations Consultant | Jesel Cura",
     description: "Fractional customer success consulting for SaaS, Shopify, and ecommerce teams that need cleaner onboarding, support workflows, SOPs, CRM visibility, and retention operations.",
-    h1: "Fractional Customer Success Consultant",
+    h1: "Fractional Customer Success & Operations Consultant",
     eyebrow: "fractional customer success consultant",
     path: "/fractional-customer-success-consultant",
     schema: "fractionalCs",
@@ -50,9 +50,9 @@ const dedicatedPages: Record<string, DedicatedPage> = {
     ctaDescription: "Book a discovery call to discuss onboarding, support workflows, SOPs, CRM visibility, handoffs, and retention routines.",
   },
   "customer-success-operations-consultant": {
-    title: "Customer Success Operations Consultant | Jesel Cura",
-    description: "Improve customer onboarding, support workflows, CRM processes, SOPs, customer handoffs, and retention routines with customer success operations consulting.",
-    h1: "Customer Success Operations Consultant",
+    title: "Customer Success and Operations Consulting | Jesel Cura",
+    description: "Customer Success and Operations Consulting for teams improving onboarding, support workflows, CRM processes, SOPs, customer handoffs, and retention routines.",
+    h1: "Customer Success and Operations Consulting",
     eyebrow: "customer success operations consultant",
     path: "/customer-success-operations-consultant",
     schema: "csOps",
@@ -72,7 +72,7 @@ const dedicatedPages: Record<string, DedicatedPage> = {
   },
   "shopify-ecommerce-operations-support": {
     title: "Shopify & Ecommerce Operations Support | Jesel Cura",
-    description: "Shopify and ecommerce operations support for customer communication, support workflows, SOPs, CRM/customer data organization, follow-ups, and operational clarity.",
+    description: "Shopify & Ecommerce Operations Support for customer communication, support workflows, SOPs, CRM/customer data organization, follow-ups, and operational clarity.",
     h1: "Shopify & Ecommerce Operations Support",
     eyebrow: "Shopify ecommerce operations support",
     path: "/shopify-ecommerce-operations-support",

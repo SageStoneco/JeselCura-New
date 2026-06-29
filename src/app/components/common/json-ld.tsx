@@ -110,7 +110,7 @@ const shopifyEcommerceOpsSchema = {
   "@type": "Service",
   name: "Shopify Ecommerce Operations Support",
   url: `${SITE_URL}/shopify-ecommerce-operations-support`,
-  description: "Shopify and ecommerce operations support for customer communication, support workflows, SOPs, CRM/customer data organization, follow-ups, and operational clarity.",
+  description: "Shopify & Ecommerce Operations Support for customer communication, support workflows, SOPs, CRM/customer data organization, follow-ups, and operational clarity.",
   provider: { "@type": "Person", name: "Jesel Cura", url: SITE_URL },
   areaServed: "Worldwide",
   serviceType: "Shopify Ecommerce Operations Support",
