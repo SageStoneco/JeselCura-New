@@ -1,12 +1,16 @@
-// Centralized brand + photo assets. Logo SVGs live in public/ so browsers, crawlers,
-// and social preview tools can request stable, non-hashed URLs directly.
+// Centralized brand + photo assets. Logo SVGs are imported from src/assets so Vite
+// fingerprints them into the production bundle for Vercel while the same files remain
+// in public/ for crawlers and direct, stable URL requests.
+import wordmarkHorizontal from "../../assets/jesel-cura-wordmark.svg";
+import monogram from "../../assets/jesel-cura-monogram.svg";
+import wordmarkStacked from "../../assets/jesel-cura-stacked.svg";
 import portraitProfessional from "../../imports/Jess-Portrait.JPG";
 import portraitCasual from "../../imports/IMG_1983.jpeg";
 
 export const brand = {
-  wordmarkHorizontal: "/jesel-cura-wordmark.svg",
-  monogram: "/jesel-cura-monogram.svg",
-  wordmarkStacked: "/jesel-cura-stacked.svg",
+  wordmarkHorizontal,
+  monogram,
+  wordmarkStacked,
   portraitProfessional,
   portraitCasual,
 };
