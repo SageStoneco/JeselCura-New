@@ -1,15 +1,12 @@
-// Centralized brand + photo assets. Imported as ES modules so Vite hashes them
-// for production. Never reference the raw path strings directly in JSX.
-import wordmarkHorizontal from "../../assets/jesel-cura-wordmark.svg";
-import monogram from "../../assets/jesel-cura-monogram.svg";
-import wordmarkStacked from "../../assets/jesel-cura-stacked.svg";
+// Centralized brand + photo assets. Logo SVGs live in public/ so browsers, crawlers,
+// and social preview tools can request stable, non-hashed URLs directly.
 import portraitProfessional from "../../imports/Jess-Portrait.JPG";
 import portraitCasual from "../../imports/IMG_1983.jpeg";
 
 export const brand = {
-  wordmarkHorizontal,
-  monogram,
-  wordmarkStacked,
+  wordmarkHorizontal: "/jesel-cura-wordmark.svg",
+  monogram: "/jesel-cura-monogram.svg",
+  wordmarkStacked: "/jesel-cura-stacked.svg",
   portraitProfessional,
   portraitCasual,
 };
