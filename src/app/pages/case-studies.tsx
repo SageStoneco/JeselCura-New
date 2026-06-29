@@ -9,7 +9,7 @@ import { JsonLd } from "../components/common/json-ld";
 
 const filters = [
   "SaaS customer success",
-  "Shopify operations support",
+  "Shopify ecommerce operations support",
   "Customer onboarding",
   "Support operations",
   "SOP development",
@@ -85,7 +85,7 @@ export function CaseStudies() {
         </Container>
       </Section>
 
-      <Section><Container><div className="rounded-3xl border border-border bg-card p-8"><h2>Explore related services</h2><p className="mt-4 text-muted-foreground">If these examples match what your team is dealing with, compare <Link to="/services" className="font-medium text-foreground underline underline-offset-4">customer success and operations services</Link>, <Link to="/fractional-customer-success-consultant" className="font-medium text-foreground underline underline-offset-4">SaaS customer success consulting</Link>, <Link to="/shopify-operations-support" className="font-medium text-foreground underline underline-offset-4">Shopify operations support</Link>, or a <Link to="/operations-audit" className="font-medium text-foreground underline underline-offset-4">customer success operations audit</Link>. You can also <Link to="/contact" className="font-medium text-foreground underline underline-offset-4">discuss a similar project</Link>.</p></div></Container></Section>
+      <Section><Container><div className="rounded-3xl border border-border bg-card p-8"><h2>Explore related services</h2><p className="mt-4 text-muted-foreground">If these examples match what your team is dealing with, compare <Link to="/services" className="font-medium text-foreground underline underline-offset-4">customer success and operations services</Link>, <Link to="/fractional-customer-success-consultant" className="font-medium text-foreground underline underline-offset-4">SaaS customer success consulting</Link>, <Link to="/shopify-ecommerce-operations-support" className="font-medium text-foreground underline underline-offset-4">Shopify ecommerce operations support</Link>, or a <Link to="/operations-audit" className="font-medium text-foreground underline underline-offset-4">customer success operations audit</Link>. You can also <Link to="/contact" className="font-medium text-foreground underline underline-offset-4">discuss a similar project</Link>.</p></div></Container></Section>
 
       <CtaBanner
         title="Want your onboarding or support workflow to become the next proof page?"

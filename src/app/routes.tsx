@@ -35,7 +35,6 @@ export const router = createBrowserRouter([
       { path: "customer-success-operations-consultant", Component: LandingPage },
       { path: "support-operations-consultant", Component: LandingPage },
       { path: "sop-consultant", Component: LandingPage },
-      { path: "shopify-operations-support", Component: LandingPage },
       { path: "shopify-ecommerce-operations-support", Component: LandingPage },
       { path: "operations-audit", Component: LandingPage },
       { path: "customer-retention-consultant", Component: LandingPage },

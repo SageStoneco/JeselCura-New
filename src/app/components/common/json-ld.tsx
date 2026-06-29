@@ -2,7 +2,7 @@ import { contactInfo } from "../../data/assets";
 import { caseStudies, faqs } from "../../data/site";
 import { SITE_URL } from "../../lib/seo";
 
-type JsonLdVariant = "home" | "services" | "faq" | "contact" | "caseStudies" | "operationsAudit" | "fractionalCs" | "csOps" | "shopifyEcommerceOps" | "shopifyOps";
+type JsonLdVariant = "home" | "services" | "faq" | "contact" | "caseStudies" | "operationsAudit" | "fractionalCs" | "csOps" | "shopifyEcommerceOps";
 
 const personSchema = {
   "@context": "https://schema.org",
@@ -124,28 +124,6 @@ const shopifyEcommerceOpsFaqSchema = {
     ["Can you help with support macros and SOPs?", "Yes. Deliverables can include support categories, macros, escalation notes, refund or return SOPs, order issue workflows, and follow-up routines."],
   ].map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })),
 };
-const shopifyOpsSchema = {
-  "@context": "https://schema.org",
-  "@type": "Service",
-  name: "Shopify Operations Support",
-  url: `${SITE_URL}/shopify-operations-support`,
-  description: "Shopify operations support for ecommerce teams improving support workflows, SOPs, order issue processes, and customer experience.",
-  provider: { "@type": "Person", name: "Jesel Cura", url: SITE_URL },
-  areaServed: "Worldwide",
-  serviceType: "Shopify Operations Support",
-};
-const shopifyOpsFaqSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  mainEntity: [
-    ["What is Shopify operations support?", "Shopify operations support helps ecommerce teams improve the behind-the-scenes workflows that affect orders, support, fulfillment coordination, documentation, and customer experience."],
-    ["Can you help with Shopify customer support workflows?", "Yes. I can help organize support categories, templates, escalation paths, order issue workflows, and documentation so customer questions are easier to handle consistently."],
-    ["Do you write Shopify SOPs?", "Yes. Depending on scope, deliverables may include Shopify SOPs for support, order issue handling, refunds or returns coordination, fulfillment handoffs, and recurring admin tasks."],
-    ["Is this the same as hiring a Shopify developer?", "No. This service focuses on ecommerce operations support, customer experience, workflows, SOPs, and coordination. It can complement development work when operational clarity is needed."],
-    ["How do we start?", "Start by booking a discovery call. We will discuss where support, order operations, customer communication, or documentation is creating friction."],
-  ].map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })),
-};
-
 const operationsAuditSchema = {
   "@context": "https://schema.org",
   "@type": "Service",
@@ -177,6 +155,6 @@ const caseStudiesSchema = {
 const contactPageSchema = { "@context": "https://schema.org", "@type": "ContactPage", name: "Book a Discovery Call | Jesel Cura", url: `${SITE_URL}/contact`, about: professionalServiceSchema };
 
 export function JsonLd({ variant = "home" }: { variant?: JsonLdVariant }) {
-  const schemas = variant === "home" ? [personSchema, professionalServiceSchema, websiteSchema] : variant === "services" ? serviceSchemas : variant === "faq" ? [faqSchema] : variant === "caseStudies" ? [caseStudiesSchema] : variant === "operationsAudit" ? [operationsAuditSchema] : variant === "fractionalCs" ? [fractionalCsSchema, fractionalCsFaqSchema] : variant === "csOps" ? [csOpsSchema, csOpsFaqSchema] : variant === "shopifyEcommerceOps" ? [shopifyEcommerceOpsSchema, shopifyEcommerceOpsFaqSchema] : variant === "shopifyOps" ? [shopifyOpsSchema, shopifyOpsFaqSchema] : [contactPageSchema];
+  const schemas = variant === "home" ? [personSchema, professionalServiceSchema, websiteSchema] : variant === "services" ? serviceSchemas : variant === "faq" ? [faqSchema] : variant === "caseStudies" ? [caseStudiesSchema] : variant === "operationsAudit" ? [operationsAuditSchema] : variant === "fractionalCs" ? [fractionalCsSchema, fractionalCsFaqSchema] : variant === "csOps" ? [csOpsSchema, csOpsFaqSchema] : variant === "shopifyEcommerceOps" ? [shopifyEcommerceOpsSchema, shopifyEcommerceOpsFaqSchema] : [contactPageSchema];
   return <>{schemas.map((schema, i) => <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />)}</>;
 }
