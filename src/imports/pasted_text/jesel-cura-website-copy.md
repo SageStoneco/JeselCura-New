@@ -464,8 +464,8 @@ You can use the form below to share a bit about your business, what kind of supp
 
 ## Homepage
 
-**Meta Title:** Jesel Cura | Operations Consultant, Customer Success & Business Operations Support
-**Meta Description:** Jesel Cura helps founders and growing businesses streamline operations, improve customer experience, optimize workflows, and build scalable systems across customer success, SOPs, e-commerce, and real estate operations.
+**Meta Title:** Fractional Customer Success & Operations Consultant | Jesel Cura
+**Meta Description:** Jesel Cura helps SaaS, Shopify, and ecommerce teams clean up onboarding, support workflows, SOPs, CRM processes, and retention operations.
 
 ## About Page
 
@@ -474,13 +474,13 @@ You can use the form below to share a bit about your business, what kind of supp
 
 ## Services Page
 
-**Meta Title:** Operations Consulting Services | Customer Success, SOPs, Workflow & Business Operations Support
-**Meta Description:** Explore Jesel Cura’s services across business operations, customer success, SOP development, workflow optimization, real estate operations, e-commerce support, CRM systems, and reporting.
+**Meta Title:** Customer Success & Operations Consulting Services | Jesel Cura
+**Meta Description:** Explore Jesel Cura’s customer success and operations consulting services for onboarding workflows, support operations, SOP development, CRM processes, Shopify operations, and retention routines.
 
 ## Experience Page
 
-**Meta Title:** Jesel Cura Experience | Operations, Customer Success, E-commerce & Real Estate Support
-**Meta Description:** Explore Jesel Cura’s experience across operations leadership, customer success, e-commerce operations, process improvement, reporting systems, and real estate operations support.
+**Meta Title:** Customer Success & Operations Experience | Jesel Cura
+**Meta Description:** Explore Jesel Cura’s experience across customer success, onboarding, support workflows, SOPs, Shopify operations, CRM processes, and operational execution.
 
 ## Blog Page
 
@@ -489,8 +489,8 @@ You can use the form below to share a bit about your business, what kind of supp
 
 ## Contact Page
 
-**Meta Title:** Contact Jesel Cura | Operations & Customer Success Support
-**Meta Description:** Get in touch with Jesel Cura to discuss business operations support, customer success workflows, SOP development, process improvement, e-commerce operations, or real estate operational support.
+**Meta Title:** Contact Jesel Cura | Discovery Call
+**Meta Description:** Contact Jesel Cura to discuss customer success consulting, operations support, onboarding workflows, SOPs, Shopify operations, and ecommerce support.
 
 ---
 
