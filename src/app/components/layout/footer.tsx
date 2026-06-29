@@ -37,17 +37,17 @@ export function Footer() {
             <ul className="space-y-2.5">
               <li>
                 <Link to="/fractional-customer-success-consultant" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
-                  Fractional customer success consultant
+                  fractional customer success consulting
                 </Link>
               </li>
               <li>
                 <Link to="/customer-success-operations-consultant" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
-                  Customer success operations consultant
+                  customer success operations consulting
                 </Link>
               </li>
               <li>
                 <Link to="/shopify-ecommerce-operations-support" className="text-sm text-muted-foreground transition-colors hover:text-foreground">
-                  Shopify &amp; ecommerce operations support
+                  Shopify ecommerce operations support
                 </Link>
               </li>
               <li>
