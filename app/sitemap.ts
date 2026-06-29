@@ -2,26 +2,15 @@ const baseUrl = "https://www.jeselcura.me";
 
 const paths = [
   "",
-  "/about",
   "/services",
-  "/experience",
-  "/blog",
-  "/customer-onboarding-consultant",
-  "/support-operations-consultant",
-  "/customer-success-operations-consultant",
-  "/sop-consultant",
-  "/customer-retention-consultant",
-  "/case-studies",
+  "/about",
   "/faq",
   "/contact",
+  "/case-studies",
   "/operations-audit",
   "/fractional-customer-success-consultant",
-  "/shopify-operations-support",
+  "/customer-success-operations-consultant",
   "/shopify-ecommerce-operations-support",
-  "/case-studies/saas-onboarding-workflow-case-study",
-  "/case-studies/shopify-support-operations-case-study",
-  "/blog/improve-saas-customer-onboarding",
-  "/blog/shopify-customer-support-workflow-checklist",
 ];
 
 export default function sitemap() {
