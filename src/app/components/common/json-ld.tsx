@@ -81,11 +81,9 @@ const fractionalCsFaqSchema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
   mainEntity: [
-    ["What does a fractional customer success consultant do?", "A fractional customer success consultant helps SaaS teams improve customer onboarding, customer handoffs, support workflows, SOPs, customer communication, and retention operations without requiring a full-time leadership hire."],
-    ["Is this only for SaaS companies?", "This page is focused on SaaS customer success, but the same operating principles can support lean service and ecommerce teams with recurring customer workflows."],
-    ["Can you help with customer onboarding workflows?", "Yes. I can review the current onboarding path, clarify ownership, improve templates, document handoffs, and create practical onboarding workflows your team can maintain."],
-    ["Do you work inside our existing tools?", "Often, yes. I usually start by improving CRM workflows, documentation, templates, and team habits before recommending new tools."],
-    ["How do we start?", "Start with a discovery call so we can review your current customer success operations and decide whether an audit, sprint, or fractional engagement is the right fit."],
+    ["What does a fractional customer success consultant do?", "A fractional customer success consultant helps teams improve customer onboarding, support operations, customer handoffs, CRM visibility, SOPs, and retention routines without adding a full-time leadership hire."],
+    ["Do you only work with SaaS teams?", "No. SaaS teams are a strong fit, and I also support ecommerce and Shopify teams with customer communication, post-purchase workflows, and operational follow-through."],
+    ["Can you work inside our existing CRM and support tools?", "Yes. I usually start by improving workflows, ownership, views, templates, and documentation in the tools your team already uses."],
   ].map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })),
 };
 const csOpsSchema = {
