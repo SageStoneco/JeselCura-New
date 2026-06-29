@@ -1,4 +1,4 @@
-import { mkdirSync, readFileSync, writeFileSync, copyFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 
 const SITE_URL = 'https://www.jeselcura.me';
@@ -223,5 +223,4 @@ const pageByPath = new Map(pages.map((p) => [p[0], p]));
 const sitemapPages = sitemapPaths.map((path) => pageByPath.get(path)).filter(Boolean);
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapPages.map(p=>`  <url>\n    <loc>${canonical(p[0])}</loc>\n    <changefreq>monthly</changefreq>\n    <priority>${p[0] === '/' ? '1.0' : p[0] === '/services' ? '0.9' : '0.8'}</priority>\n  </url>`).join('\n')}\n</urlset>\n`;
 writeFileSync(join(dist, 'sitemap.xml'), sitemap);
-copyFileSync(join(dist, 'sitemap.xml'), join('public', 'sitemap.xml'));
-console.log(`Prerendered ${pages.length} SEO pages and regenerated sitemap.xml`);
+console.log(`Prerendered ${pages.length} SEO pages and regenerated dist/sitemap.xml`);
