@@ -15,8 +15,8 @@ export function CaseStudyPage() {
   const study = caseStudies.find((s) => s.slug === slug);
 
   useSeo({
-    title: study ? (study.slug === "saas-onboarding-workflow-case-study" ? "SaaS Onboarding Workflow Case Study" : study.slug === "shopify-support-operations-case-study" ? "Shopify Support Operations Case Study" : `${study.title} — Case Study | Jesel Cura`) : "Case study not found | Jesel Cura",
-    description: study?.excerpt ?? "Operations and customer success case studies from Jesel Cura.",
+    title: study ? (study.slug === "saas-onboarding-workflow-case-study" ? "SaaS Onboarding Workflow Case Study" : study.slug === "shopify-support-operations-case-study" ? "Shopify Support Operations Case Study" : study.slug === "service-business-operations" ? "Service Business Operations Case Study | Customer Success & Onboarding Improvements" : `${study.title} — Case Study | Jesel Cura`) : "Case study not found | Jesel Cura",
+    description: study?.slug === "service-business-operations" ? "Service business operations case study highlighting onboarding systems, process documentation, and workflow improvements." : study?.excerpt ?? "Operations and customer success case studies from Jesel Cura.",
     path: study ? `/case-studies/${study.slug}` : undefined,
     image: study?.image,
     noindex: !study,
@@ -41,7 +41,7 @@ export function CaseStudyPage() {
             <span className="h-px w-8 bg-[var(--gold)]" />
             <span className="eyebrow text-[var(--gold)]">{study.category}</span>
           </div>
-          <h1 className="mt-3 text-balance">{study.title}</h1>
+          <h1 className="mt-3 text-balance">{study.slug === "service-business-operations" ? "Service Business Operations — Case Study" : study.title}</h1>
         </Container>
       </section>
 
@@ -57,7 +57,7 @@ export function CaseStudyPage() {
         {/* challenge */}
         <Reveal>
           <div className="mt-12">
-            <h2>The challenge</h2>
+            <h2>{study.slug === "service-business-operations" ? "Challenges" : "The challenge"}</h2>
             <p className="mt-4 text-[1.0625rem] leading-[1.8] text-foreground/85">{study.challenge}</p>
           </div>
         </Reveal>
@@ -70,7 +70,7 @@ export function CaseStudyPage() {
                 <span className="flex size-10 items-center justify-center rounded-xl bg-[var(--secondary)] text-[var(--accent)]">
                   <Wrench className="size-5" />
                 </span>
-                <h3 className="text-xl">Scope of support</h3>
+                <h3 className="text-xl">Approach and solution</h3>
               </div>
               <ul className="space-y-3">
                 {study.scope.map((s) => (
@@ -88,7 +88,7 @@ export function CaseStudyPage() {
                 <span className="flex size-10 items-center justify-center rounded-xl bg-[var(--primary-foreground)]/10 text-[var(--accent)]">
                   <Target className="size-5" />
                 </span>
-                <h3 className="text-xl text-[var(--primary-foreground)]">Operational outcomes</h3>
+                <h3 className="text-xl text-[var(--primary-foreground)]">Results</h3>
               </div>
               <ul className="space-y-3">
                 {study.outcomes.map((o) => (
@@ -104,7 +104,7 @@ export function CaseStudyPage() {
 
         <Reveal>
           <div className="mt-12 rounded-2xl border border-border bg-card p-7">
-            <h2>Detailed case study template</h2>
+            <h2>{study.slug === "service-business-operations" ? "Client & context" : "Detailed case study template"}</h2>
             <div className="mt-6 grid gap-6 md:grid-cols-2">
               <div>
                 <h3>Client context</h3>
@@ -119,7 +119,7 @@ export function CaseStudyPage() {
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Before: [Problem], scattered follow-up, unclear ownership, and inconsistent customer communication. After: clearer statuses, documented next steps, defined owners, and reusable customer-facing templates.</p>
                 <h3 className="mt-5">Results</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Add only verified outcomes here: [Measurable result], [Client quote], approved screenshots, anonymized workflow diagrams, or real examples.</p>
-                <h3 className="mt-5">Related services</h3>
+                <h3 className="mt-5">Lessons</h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Internal links to fractional customer success consulting, Shopify operations support, operations audits, case studies, and contact.</p>
               </div>
             </div>

@@ -99,6 +99,35 @@ export function About() {
         </Container>
       </Section>
 
+
+      {/* Credentials */}
+      <Section>
+        <Container>
+          <Reveal>
+            <SectionHeader
+              align="center"
+              eyebrow="Credentials"
+              title="Recognitions and practical customer operations experience"
+              description="Jesel brings hands-on experience across customer success, ecommerce operations, support workflows, SOP development, CRM processes, and remote team coordination for clients based across the U.S. and remote-first teams."
+            />
+          </Reveal>
+          <div className="mt-10 grid gap-5 md:grid-cols-3">
+            <div className="rounded-2xl border border-border bg-card p-6">
+              <h3>Top 100 Customer Success Strategist</h3>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Recognition to feature alongside approved badge or profile links when available.</p>
+            </div>
+            <div className="rounded-2xl border border-border bg-card p-6">
+              <h3>8+ years in operations and support</h3>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Experience spanning customer success, ecommerce operations, real estate operations, and service delivery systems.</p>
+            </div>
+            <div className="rounded-2xl border border-border bg-card p-6">
+              <h3>Remote and lean-team operating systems</h3>
+              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">Calm, practical workflow support for SaaS, Shopify, ecommerce, service, and remote teams that need clearer ownership.</p>
+            </div>
+          </div>
+        </Container>
+      </Section>
+
       {/* Philosophy */}
       <Section className="bg-[#efeadf]">
         <Container>
