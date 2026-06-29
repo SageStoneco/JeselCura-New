@@ -3,6 +3,19 @@ import { dirname, join } from 'node:path';
 
 const SITE_URL = 'https://www.jeselcura.me';
 
+const sitemapPaths = [
+  '/',
+  '/services',
+  '/about',
+  '/faq',
+  '/contact',
+  '/case-studies',
+  '/operations-audit',
+  '/fractional-customer-success-consultant',
+  '/customer-success-operations-consultant',
+  '/shopify-ecommerce-operations-support',
+];
+
 const pages = [
   ['/', 'Fractional Customer Success & Operations Consultant | Jesel Cura', 'Jesel Cura helps SaaS, Shopify, and ecommerce teams clean up onboarding, support workflows, SOPs, CRM processes, and retention operations.', 'Fractional Customer Success & Operations Consultant', ['Jesel helps lean SaaS, Shopify, and ecommerce teams clean up onboarding, support workflows, SOPs, customer handoffs, and retention operations so founders and operators can scale with less chaos.', 'Support includes operations audits, Shopify operations support, fractional customer success consulting, customer onboarding workflow cleanup, SOP development, CRM workflow improvements, and practical customer retention operations.'], ['Who I help', 'SaaS founders and operators', 'Customer success and support teams', 'Shopify and ecommerce brands', 'Lean teams that need operational support before a full-time hire']],
   ['/about', 'About Jesel Cura | CS & Operations Consultant', 'Learn how Jesel Cura helps SaaS, Shopify, and e-commerce businesses improve customer onboarding, support workflows, SOPs, retention, and operational consistency.', 'About Jesel Cura', ['Jesel Cura is a customer success and operations consultant helping SaaS, Shopify, ecommerce, service, and real estate teams create calmer systems for recurring work.', 'Her work blends customer experience, support operations, onboarding, SOPs, reporting, and cross-functional coordination so small teams can deliver consistently without relying on memory or heroic follow-through.'], ['How I work', 'Practical workflow review', 'Clear ownership and handoffs', 'Useful SOPs and documentation', 'Implementation support that fits lean teams']],
@@ -206,7 +219,9 @@ for (const p of pages) {
   mkdirSync(dirname(out), { recursive: true });
   writeFileSync(out, render(template, p));
 }
-const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map(p=>`  <url>\n    <loc>${canonical(p[0])}</loc>\n    <changefreq>monthly</changefreq>\n    <priority>${p[0] === '/' ? '1.0' : p[0] === '/services' ? '0.9' : p[0].startsWith('/blog/') ? '0.6' : '0.8'}</priority>\n  </url>`).join('\n')}\n</urlset>\n`;
+const pageByPath = new Map(pages.map((p) => [p[0], p]));
+const sitemapPages = sitemapPaths.map((path) => pageByPath.get(path)).filter(Boolean);
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapPages.map(p=>`  <url>\n    <loc>${canonical(p[0])}</loc>\n    <changefreq>monthly</changefreq>\n    <priority>${p[0] === '/' ? '1.0' : p[0] === '/services' ? '0.9' : '0.8'}</priority>\n  </url>`).join('\n')}\n</urlset>\n`;
 writeFileSync(join(dist, 'sitemap.xml'), sitemap);
 copyFileSync(join(dist, 'sitemap.xml'), join('public', 'sitemap.xml'));
 console.log(`Prerendered ${pages.length} SEO pages and regenerated sitemap.xml`);
