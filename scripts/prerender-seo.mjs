@@ -144,10 +144,40 @@ const faqByPath = {
 
 const jsonLdTags = (schemas) => schemas.map((schema) => `<script type="application/ld+json">${JSON.stringify(schema).replaceAll('</script', '<\\/script')}</script>`).join('\n    ');
 
+const dedicatedSeoSections = {
+  '/fractional-customer-success-consultant': {
+    who: ['SaaS founders who need customer success structure before hiring full time', 'Ecommerce and Shopify teams managing repeat customer questions and follow-ups', 'Lean CS or support teams that need workflows, not more meetings'],
+    problems: ['Customer onboarding depends on memory or founder involvement', 'Support, success, and operations handoffs are inconsistent', 'CRM records do not clearly show customer status, owner, or next action'],
+    services: ['Onboarding workflow mapping and cleanup', 'Customer handoff checklists', 'Support operations routines, templates, and escalation paths', 'Retention touchpoint planning and customer follow-up routines'],
+    outcomes: ['A clearer customer journey from signup or purchase through follow-up', 'Less founder dependency for repeatable customer work', 'More consistent customer communication and internal ownership'],
+    process: ['Audit the current customer journey, tools, documentation, and responsibilities', 'Prioritize workflow gaps that create customer or team friction', 'Build practical SOPs, templates, handoffs, CRM views, and routines'],
+  },
+  '/customer-success-operations-consultant': {
+    who: ['Founders and operators building the first version of CS operations', 'Customer success leaders who need process, documentation, and reporting support', 'Teams with handoffs across sales, onboarding, support, and account ownership'],
+    problems: ['CS workflows vary from person to person', 'Documentation exists but is hard to find, trust, or maintain', 'Customer handoffs lose context between teams'],
+    services: ['CS workflow review and operating rhythm design', 'Documentation cleanup, SOPs, and internal knowledge base structure', 'Customer handoff maps and ownership checkpoints', 'Reporting recommendations for customer status, follow-ups, and risks'],
+    outcomes: ['More consistent customer experiences across lifecycle stages', 'Clearer owner, status, and next-step visibility', 'Better handoffs between customer-facing and operations teams'],
+    process: ['Review current CS workflows, customer journey stages, tools, and documentation', 'Identify where ownership, reporting, or lifecycle follow-through breaks down', 'Create workflow maps, SOPs, templates, reporting views, and handoff routines'],
+  },
+  '/shopify-ecommerce-operations-support': {
+    who: ['Shopify founders and ecommerce operators managing growing support volume', 'Brands that need repeatable workflows for order issues and customer communication', 'Small teams preparing to delegate support or operations more confidently'],
+    problems: ['Order and customer questions are handled differently each time', 'Support workflows, tags, macros, and escalations are unclear', 'Customer data is duplicated, outdated, or hard to trust'],
+    services: ['Support workflow cleanup for order, shipping, return, refund, and product questions', 'Customer and order communication templates', 'Shopify, helpdesk, and CRM/customer data hygiene recommendations', 'SOPs for recurring ecommerce support and operations tasks'],
+    outcomes: ['Faster, more consistent customer responses', 'Clearer internal ownership for order and support issues', 'Cleaner customer records and follow-up visibility'],
+    process: ['Review Shopify operations, helpdesk categories, customer messages, SOPs, and data handoffs', 'Identify the highest-friction support, order communication, and follow-up gaps', 'Create practical SOPs, templates, tags, workflows, and data hygiene recommendations'],
+  },
+};
+
+const list = (items) => `<ul>${items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+
 const body = (p) => {
   const faqs = faqByPath[p[0]];
   const faqSection = faqs ? `<section><h2>FAQs</h2>${faqs.map(([q,a]) => `<article><h3>${esc(q)}</h3><p>${esc(a)}</p></article>`).join('')}</section>` : '';
-  return `<main id="seo-content" class="seo-prerender"><section><h1>${esc(p[3])}</h1>${p[4].map(x=>`<p>${esc(x)}</p>`).join('')}</section><section><h2>${esc(p[5][0])}</h2><ul>${p[5].slice(1).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></section><section><h2>Helpful next steps</h2><p>Compare <a href="/services">customer success and operations services</a>, start with an <a href="/operations-audit">operations audit</a>, review <a href="/case-studies">case studies</a>, read the <a href="/faq">FAQ</a>, or <a href="/contact">contact Jesel</a>.</p></section>${faqSection}</main>`;
+  const dedicated = dedicatedSeoSections[p[0]];
+  if (dedicated) {
+    return `<main id="seo-content" class="seo-prerender"><section><h1>${esc(p[3])}</h1>${p[4].map(x=>`<p>${esc(x)}</p>`).join('')}</section><section><h2>Who it helps</h2>${list(dedicated.who)}</section><section><h2>Problems solved</h2>${list(dedicated.problems)}</section><section><h2>Services included</h2>${list(dedicated.services)}</section><section><h2>Outcomes</h2>${list(dedicated.outcomes)}</section><section><h2>Process</h2>${list(dedicated.process)}</section>${faqSection}<section><h2>CTA</h2><p><a href="/contact">Book a discovery call</a> to discuss customer success and operations support.</p></section><section><h2>Helpful next steps</h2><p>Compare <a href="/services">customer success and operations services</a>, start with an <a href="/operations-audit">operations audit</a>, review <a href="/case-studies">case studies</a>, read the <a href="/faq">FAQ</a>, or <a href="/contact">contact Jesel</a>.</p></section></main>`;
+  }
+  return `<main id="seo-content" class="seo-prerender"><section><h1>${esc(p[3])}</h1>${p[4].map(x=>`<p>${esc(x)}</p>`).join('')}</section><section><h2>${esc(p[5][0])}</h2>${list(p[5].slice(1))}</section><section><h2>Helpful next steps</h2><p>Compare <a href="/services">customer success and operations services</a>, start with an <a href="/operations-audit">operations audit</a>, review <a href="/case-studies">case studies</a>, read the <a href="/faq">FAQ</a>, or <a href="/contact">contact Jesel</a>.</p></section>${faqSection}</main>`;
 };
 
 function render(template, p) {
