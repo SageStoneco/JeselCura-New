@@ -53,6 +53,8 @@ Search Console's exact 404 export URLs were not available in the repository. The
 - `/work/shopify-support-operations-case-study/` → `/case-studies/shopify-support-operations-case-study`
 - `/work/saas-onboarding-workflow-case-study` → `/case-studies/saas-onboarding-workflow-case-study`
 - `/work/saas-onboarding-workflow-case-study/` → `/case-studies/saas-onboarding-workflow-case-study`
+- `/work/real-estate-operations-support` → `/case-studies`
+- `/work/real-estate-operations-support/` → `/case-studies`
 
 ## Redirect error fixed
 
