@@ -212,6 +212,16 @@
       "permanent": true
     },
     {
+      "source": "/work/real-estate-operations-support",
+      "destination": "/case-studies",
+      "permanent": true
+    },
+    {
+      "source": "/work/real-estate-operations-support/",
+      "destination": "/case-studies",
+      "permanent": true
+    },
+    {
       "source": "/(.*)",
       "has": [
         {
