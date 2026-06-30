@@ -11,7 +11,7 @@ export function Footer() {
       <div className="mx-auto w-full max-w-7xl px-6 py-16 md:px-10 md:py-20">
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
           <div>
-            <img src={brand.wordmarkHorizontal} alt="Jesel Cura logo" className="h-11 w-auto object-contain" />
+            <img src={brand.wordmarkHorizontal} alt="Jesel Cura logo" width={220} height={44} loading="lazy" decoding="async" className="h-11 w-auto object-contain" />
             <p className="mt-5 max-w-xs text-sm leading-relaxed text-muted-foreground">
               Fractional customer success and operations consulting for SaaS,
               Shopify, and e-commerce teams that need clearer onboarding,

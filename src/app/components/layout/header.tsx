@@ -40,6 +40,11 @@ export function Header() {
           <img
             src={brand.wordmarkHorizontal}
             alt="Jesel Cura logo"
+            width={340}
+            height={64}
+            loading="eager"
+            decoding="async"
+            fetchPriority="high"
             className={cn("w-auto max-w-[300px] rounded-md bg-[var(--cream)] px-2.5 py-1.5 object-contain shadow-md ring-1 ring-[var(--gold)]/35 transition-all duration-300 sm:max-w-[340px]", scrolled ? "h-12" : "h-16")}
           />
         </Link>
@@ -80,7 +85,7 @@ export function Header() {
             <SheetContent side="right" className="w-[300px] bg-card">
               <SheetTitle className="sr-only">Navigation</SheetTitle>
               <div className="flex h-full flex-col">
-                <img src={brand.monogram} alt="Jesel Cura logo" className="mt-2 mb-8 h-20 w-20 rounded-md bg-[var(--cream)] p-2 object-contain shadow-md ring-1 ring-[var(--gold)]/35" />
+                <img src={brand.monogram} alt="Jesel Cura monogram logo" width={80} height={80} loading="lazy" decoding="async" className="mt-2 mb-8 h-20 w-20 rounded-md bg-[var(--cream)] p-2 object-contain shadow-md ring-1 ring-[var(--gold)]/35" />
                 <nav className="flex flex-col gap-1">
                   {navLinks.map((link) => (
                     <NavLink

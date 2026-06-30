@@ -50,7 +50,7 @@ const homeJsonLd = [
     name: "Jesel Cura",
     jobTitle: "Fractional Customer Success & Operations Consultant",
     url: `${SITE_URL}/`,
-    image: `${SITE_URL}/og-image.svg`,
+    image: `${SITE_URL}/assets/og-image.jpg`,
     description:
       "Helps lean SaaS, Shopify, and ecommerce teams clean up onboarding, support workflows, SOPs, CRM workflows, customer handoffs, and retention operations.",
     sameAs: ["https://www.linkedin.com/in/jeselcura"],
@@ -69,7 +69,7 @@ const homeJsonLd = [
     "@type": "ProfessionalService",
     name: "Jesel Cura Customer Success & Operations Consulting",
     url: `${SITE_URL}/`,
-    image: `${SITE_URL}/og-image.svg`,
+    image: `${SITE_URL}/assets/og-image.jpg`,
     description:
       "Fractional customer success and operations consulting for SaaS, Shopify, and ecommerce teams that need clearer onboarding, support workflows, SOPs, CRM workflows, customer handoffs, and retention operations.",
     founder: { "@type": "Person", name: "Jesel Cura", url: `${SITE_URL}/` },

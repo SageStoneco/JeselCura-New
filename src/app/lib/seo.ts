@@ -2,7 +2,7 @@ import { useEffect } from "react";
 
 export const SITE_NAME = "Jesel Cura";
 export const SITE_URL = "https://www.jeselcura.me";
-export const DEFAULT_IMAGE = `${SITE_URL}/og-image.svg`;
+export const DEFAULT_IMAGE = `${SITE_URL}/assets/og-image.jpg`;
 
 type SeoInput = {
   title: string;
