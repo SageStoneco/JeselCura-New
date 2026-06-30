@@ -20,10 +20,10 @@ export function CtaBanner({
       <Container>
         <div className="relative overflow-hidden rounded-3xl bg-[var(--primary)] px-8 py-16 text-center md:px-16 md:py-24">
           <img
-            src={brand.monogram}
+            src={brand.monogramDark}
             alt=""
             aria-hidden="true"
-            className="pointer-events-none absolute -right-10 -top-10 h-56 w-56 object-contain opacity-[0.06] md:h-72 md:w-72"
+            className="pointer-events-none absolute -right-10 -top-10 h-56 w-56 rounded-[2rem] object-contain opacity-15 md:h-72 md:w-72"
           />
           <div className="relative mx-auto max-w-2xl">
             <h2 className="text-balance text-[var(--primary-foreground)]">{title}</h2>

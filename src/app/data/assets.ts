@@ -3,6 +3,7 @@
 // in public/ for crawlers and direct, stable URL requests.
 import wordmarkHorizontal from "../../assets/jesel-cura-wordmark.svg";
 import monogram from "../../assets/jesel-cura-monogram.svg";
+import monogramDark from "../../assets/jesel-cura-monogram-dark.svg";
 import wordmarkStacked from "../../assets/jesel-cura-stacked.svg";
 import portraitProfessional from "../../imports/Jess-Portrait.JPG";
 import portraitCasual from "../../imports/IMG_1983.jpeg";
@@ -10,6 +11,7 @@ import portraitCasual from "../../imports/IMG_1983.jpeg";
 export const brand = {
   wordmarkHorizontal,
   monogram,
+  monogramDark,
   wordmarkStacked,
   portraitProfessional,
   portraitCasual,
