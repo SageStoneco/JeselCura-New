@@ -129,7 +129,11 @@ export function BlogPostPage() {
         <div className="mt-14 flex flex-col items-center gap-5 rounded-2xl border border-border bg-card p-7 text-center sm:flex-row sm:text-left">
           <img
             src={brand.portraitCasual}
-            alt={contactInfo.name}
+            alt="Jesel Cura — Fractional Customer Success Consultant"
+            width={80}
+            height={80}
+            loading="lazy"
+            decoding="async"
             className="size-20 shrink-0 rounded-full border border-border object-cover"
           />
           <div>
