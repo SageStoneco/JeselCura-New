@@ -21,13 +21,13 @@ export const navLinks: NavLink[] = [
 export const seo = {
   home: {
     path: "/",
-    title: "Fractional Customer Success & Operations Consultant for SaaS & Ecommerce | Jesel Cura",
+    title: "Fractional Customer Success Manager for SaaS & Shopify | Jesel Cura",
     description:
-      "Jesel Cura helps SaaS, Shopify, and ecommerce teams clean up onboarding, support workflows, SOPs, CRM processes, and retention operations.",
+      "Jesel Cura is a Fractional Customer Success & Operations Consultant helping SaaS and Shopify brands reduce churn, streamline onboarding, and build scalable CX operations.",
     ogDescription:
-      "Fractional customer success and operations support for SaaS and e-commerce teams that need cleaner onboarding, support workflows, SOPs, and retention operations.",
+      "Jesel Cura helps SaaS and Shopify brands reduce churn, improve onboarding, and scale customer success operations — fractionally.",
     twitterDescription:
-      "Fractional customer success and operations support for SaaS and e-commerce teams that need cleaner onboarding, support workflows, SOPs, and retention operations.",
+      "Jesel Cura helps SaaS and Shopify brands reduce churn, improve onboarding, and scale CX operations — fractionally.",
   },
   about: {
     path: "/about",

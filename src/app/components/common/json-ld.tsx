@@ -9,7 +9,7 @@ const personSchema = {
   "@type": "Person",
   name: "Jesel Cura",
   url: SITE_URL,
-  image: `${SITE_URL}/og-image.svg`,
+  image: `${SITE_URL}/assets/og-image.jpg`,
   jobTitle: "Fractional Customer Success & Operations Consultant",
   description:
     "Jesel Cura helps SaaS, Shopify, and e-commerce teams improve onboarding, support workflows, SOPs, customer handoffs, retention operations, and day-to-day operations.",
@@ -28,7 +28,7 @@ const professionalServiceSchema = {
   "@type": "ProfessionalService",
   name: "Jesel Cura Customer Success & Operations Consulting",
   url: SITE_URL,
-  image: `${SITE_URL}/og-image.svg`,
+  image: `${SITE_URL}/assets/og-image.jpg`,
   description:
     "Fractional customer success and operations consulting for SaaS, Shopify, and e-commerce teams that need clearer onboarding, support workflows, SOPs, retention processes, and operational follow-through.",
   founder: { "@type": "Person", name: "Jesel Cura", url: SITE_URL },

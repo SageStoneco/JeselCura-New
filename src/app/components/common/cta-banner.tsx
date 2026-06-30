@@ -23,7 +23,11 @@ export function CtaBanner({
             src={brand.monogramDark}
             alt=""
             aria-hidden="true"
-            className="pointer-events-none absolute -right-10 -top-10 h-56 w-56 rounded-[2rem] object-contain opacity-15 md:h-72 md:w-72"
+            width={288}
+            height={288}
+            loading="lazy"
+            decoding="async"
+            className="pointer-events-none absolute -right-10 -top-10 h-56 w-56 object-contain opacity-[0.06] md:h-72 md:w-72"
           />
           <div className="relative mx-auto max-w-2xl">
             <h2 className="text-balance text-[var(--primary-foreground)]">{title}</h2>

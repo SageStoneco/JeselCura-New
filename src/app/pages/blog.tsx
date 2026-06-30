@@ -124,7 +124,11 @@ export function Blog() {
             <div className="mx-auto flex max-w-3xl flex-col items-center gap-6 text-center md:flex-row md:text-left">
               <img
                 src={brand.portraitCasual}
-                alt="Portrait of Jesel Cura"
+                alt="Jesel Cura — Fractional Customer Success Consultant"
+                width={96}
+                height={96}
+                loading="lazy"
+                decoding="async"
                 className="size-24 shrink-0 rounded-full border border-border object-cover"
               />
               <div>
