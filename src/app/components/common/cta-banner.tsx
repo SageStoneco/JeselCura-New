@@ -20,7 +20,7 @@ export function CtaBanner({
       <Container>
         <div className="relative overflow-hidden rounded-3xl bg-[var(--primary)] px-8 py-16 text-center md:px-16 md:py-24">
           <img
-            src={brand.monogram}
+            src={brand.monogramDark}
             alt=""
             aria-hidden="true"
             width={288}
