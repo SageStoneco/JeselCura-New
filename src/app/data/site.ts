@@ -23,11 +23,11 @@ export const seo = {
     path: "/",
     title: "Fractional Customer Success Manager for SaaS & Shopify | Jesel Cura",
     description:
-      "Jesel Cura is a Fractional Customer Success & Operations Consultant helping SaaS and Shopify brands reduce churn, streamline onboarding, and build scalable CX operations.",
+      "Fractional customer success manager and operations consultant helping SaaS, Shopify, and service-based teams improve onboarding, support workflows, CRM systems, SOPs, retention, and customer operations.",
     ogDescription:
-      "Jesel Cura helps SaaS and Shopify brands reduce churn, improve onboarding, and scale customer success operations — fractionally.",
+      "Fractional customer success manager and operations consultant helping SaaS, Shopify, and service-based teams improve onboarding, support workflows, CRM systems, SOPs, retention, and customer operations.",
     twitterDescription:
-      "Jesel Cura helps SaaS and Shopify brands reduce churn, improve onboarding, and scale CX operations — fractionally.",
+      "Fractional customer success manager and operations consultant helping SaaS, Shopify, and service-based teams improve onboarding, support workflows, CRM systems, SOPs, retention, and customer operations.",
   },
   about: {
     path: "/about",
