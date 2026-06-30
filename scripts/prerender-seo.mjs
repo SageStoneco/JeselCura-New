@@ -216,8 +216,14 @@ const dist = 'dist';
 const template = readFileSync(join(dist, 'index.html'), 'utf8');
 for (const p of pages) {
   const out = p[0] === '/' ? join(dist, 'index.html') : join(dist, p[0], 'index.html');
+  const cleanUrlOut = p[0] === '/' ? null : join(dist, `${p[0]}.html`);
+  const html = render(template, p);
   mkdirSync(dirname(out), { recursive: true });
-  writeFileSync(out, render(template, p));
+  writeFileSync(out, html);
+  if (cleanUrlOut) {
+    mkdirSync(dirname(cleanUrlOut), { recursive: true });
+    writeFileSync(cleanUrlOut, html);
+  }
 }
 const pageByPath = new Map(pages.map((p) => [p[0], p]));
 const sitemapPages = sitemapPaths.map((path) => pageByPath.get(path)).filter(Boolean);
