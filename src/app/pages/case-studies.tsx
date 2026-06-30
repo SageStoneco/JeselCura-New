@@ -22,7 +22,7 @@ export function CaseStudies() {
   useSeo(seo.caseStudies);
   return (
     <>
-      <JsonLd variant="caseStudies" />
+      <JsonLd variant="caseStudies" breadcrumbs={[{ name: "Case Studies", path: "/case-studies" }]} />
       <PageHero
         eyebrow="Case studies"
         title="Customer Success & Operations Case Studies"

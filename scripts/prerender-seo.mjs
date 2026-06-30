@@ -1,28 +1,16 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-
-const SITE_URL = 'https://www.jeselcura.me';
-
-const sitemapPaths = [
-  '/',
-  '/services',
-  '/about',
-  '/faq',
-  '/contact',
-  '/case-studies',
-  '/operations-audit',
-  '/fractional-customer-success-consultant',
-  '/customer-success-operations-consultant',
-  '/shopify-ecommerce-operations-support',
-];
+import { canonicalRoutes, HOMEPAGE_DESCRIPTION, HOMEPAGE_TITLE, SITE_URL, canonical, sitemapXml } from './seo-routes.mjs';
 
 const pages = [
-  ['/', 'Fractional Customer Success & Operations Consultant | Jesel Cura', 'Jesel Cura helps SaaS, Shopify, and ecommerce teams clean up onboarding, support workflows, SOPs, CRM processes, and retention operations.', 'Fractional Customer Success & Operations Consultant', ['Jesel helps lean SaaS, Shopify, and ecommerce teams clean up onboarding, support workflows, SOPs, customer handoffs, and retention operations so founders and operators can scale with less chaos.', 'Support includes operations audits, Shopify operations support, fractional customer success consulting, customer onboarding workflow cleanup, SOP development, CRM workflow improvements, and practical customer retention operations.'], ['Who I help', 'SaaS founders and operators', 'Customer success and support teams', 'Shopify and ecommerce brands', 'Lean teams that need operational support before a full-time hire']],
+  ['/', HOMEPAGE_TITLE, HOMEPAGE_DESCRIPTION, 'Fractional Customer Success & Operations Consultant', ['Jesel helps lean SaaS, Shopify, and ecommerce teams clean up onboarding, support workflows, SOPs, customer handoffs, and retention operations so founders and operators can scale with less chaos.', 'Support includes operations audits, Shopify operations support, fractional customer success consulting, customer onboarding workflow cleanup, SOP development, CRM workflow improvements, and practical customer retention operations.'], ['Who I help', 'SaaS founders and operators', 'Customer success and support teams', 'Shopify and ecommerce brands', 'Lean teams that need operational support before a full-time hire']],
   ['/about', 'About Jesel Cura | CS & Operations Consultant', 'Learn how Jesel Cura helps SaaS, Shopify, and e-commerce businesses improve customer onboarding, support workflows, SOPs, retention, and operational consistency.', 'About Jesel Cura', ['Jesel Cura is a customer success and operations consultant helping SaaS, Shopify, ecommerce, service, and real estate teams create calmer systems for recurring work.', 'Her work blends customer experience, support operations, onboarding, SOPs, reporting, and cross-functional coordination so small teams can deliver consistently without relying on memory or heroic follow-through.'], ['How I work', 'Practical workflow review', 'Clear ownership and handoffs', 'Useful SOPs and documentation', 'Implementation support that fits lean teams']],
   ['/services', 'Customer Success & Operations Consulting Services | Jesel Cura', 'Explore operations audits, optimization sprints, onboarding support, SOP development, and fractional customer success operations support for SaaS and e-commerce teams.', 'Customer Success and Operations Consulting Services', ['Services are designed for teams that need cleaner customer onboarding, support workflows, Shopify operations, SOPs, CRM processes, retention routines, and day-to-day operational execution with clearer priorities, ownership, communication, and follow-through.', 'Engagements can start with a focused operations audit, continue through an optimization sprint, or become ongoing fractional customer success and operations support.'], ['Core services', 'Customer success operations audits', 'Shopify operations support', 'SOP and process documentation', 'Fractional customer success operations']],
   ['/experience', 'Customer Success & Operations Experience | Jesel Cura', 'Explore Jesel Cura’s experience across customer success, onboarding, support workflows, SOPs, Shopify operations, and operational execution.', 'Customer Success and Operations Experience', ['Jesel Cura brings hands-on experience across operations leadership, customer support, ecommerce operations, onboarding, SOP development, CRM maintenance, and remote team coordination.', 'This background supports SaaS founders, Shopify teams, ecommerce operators, customer success teams, and service businesses that need practical operating systems rather than abstract recommendations.'], ['Experience areas', 'Customer success and support operations', 'Shopify and ecommerce operations', 'SOP and process documentation', 'Remote team coordination']],
   ['/blog', 'CS & Operations Insights | Jesel Cura Blog', 'Practical articles on onboarding, support operations, SOPs, retention workflows, Shopify operations, and customer success for lean teams.', 'Customer Success and Operations Insights', ['Read practical articles on SaaS onboarding, Shopify customer support workflows, SOP development, CRM cleanup, customer retention operations, and founder operations support.', 'Each article is written for lean teams that need clearer workflows and useful implementation guidance.'], ['Topics', 'Customer onboarding workflow support', 'Shopify support operations', 'SOP development', 'Retention operations']],
   ['/customer-onboarding-consultant', 'Customer Onboarding Consultant for SaaS & Service Teams | Jesel Cura', 'Improve onboarding workflows, welcome sequences, customer handoffs, documentation, and activation steps with practical customer onboarding consulting.', 'Customer Onboarding Consultant for Smoother Customer Handoffs', ['Customer onboarding consulting helps teams clarify the steps, owners, templates, and CRM updates that move customers from signup or sale to first value.', 'Jesel helps improve onboarding workflows without adding unnecessary complexity.'], ['Support includes', 'Onboarding workflow review', 'Customer handoff checklists', 'Welcome and follow-up templates', 'SOP documentation']],
+  ['/customer-onboarding-workflow-cleanup', 'Customer Onboarding Workflow Cleanup | Jesel Cura', 'Clean up SaaS onboarding workflows, handoffs, activation checklists, CRM stages, templates, SOPs, and follow-up routines.', 'Customer Onboarding Workflow Cleanup', ['Customer onboarding workflow cleanup clarifies the steps, owners, templates, CRM statuses, and SOPs that move a new customer toward first value.', 'This focused support helps lean SaaS and service teams remove unclear handoffs, duplicated work, and customer communication gaps.'], ['Cleanup includes', 'Current onboarding journey review', 'Customer handoff and owner map', 'Activation checklist recommendations', 'Templates, CRM notes, and SOPs']],
+  ['/support-sops-crm-workflow-improvements', 'Support SOPs & CRM Workflow Improvements | Customer Success Operations', 'Improve support SOPs, CRM workflows, escalation paths, documentation, and retention follow-up routines for lean customer success teams.', 'Support SOPs & CRM Workflow Improvements', ['Support SOPs and CRM workflow improvements help teams make recurring customer work easier to answer, track, hand off, and improve.', 'This support creates searchable SOPs, clearer escalation paths, CRM recommendations, ownership notes, and retention follow-up rhythms.'], ['Improvements include', 'Support SOP cleanup', 'CRM workflow and field recommendations', 'Escalation path documentation', 'Knowledge base structure']],
   ['/support-operations-consultant', 'Support Operations Consultant for SaaS & Ecommerce Teams | Jesel Cura', 'Support operations consulting for cleaner helpdesk workflows, response processes, macros, SOPs, escalation paths, and support quality.', 'Support Operations Consultant for Cleaner Customer Support', ['Support operations consulting improves the systems behind customer support: categories, macros, escalation paths, SOPs, handoffs, and quality routines.', 'The goal is calmer support work and more consistent customer communication.'], ['Support includes', 'Helpdesk workflow cleanup', 'Response templates and macros', 'Escalation paths', 'Support SOPs']],
   ['/customer-success-operations-consultant', 'Customer Success and Operations Consulting | Jesel Cura', 'Customer Success and Operations Consulting for teams improving onboarding, support workflows, CRM processes, SOPs, customer handoffs, and retention routines.', 'Customer Success and Operations Consulting', ['Operational support for teams that want customer success to feel organized, visible, and repeatable from documentation and reporting to lifecycle touchpoints and customer handoffs.', 'Jesel helps lean teams improve CS workflows, customer handoffs, lifecycle touchpoints, operational consistency, and the routines that keep customer work moving.', 'Customer success operations consulting focuses on the workflows, ownership rules, documentation, reporting, and lifecycle routines that allow a team to deliver a consistent customer experience.', 'The work can turn into lifecycle stage definitions, handoff checklists, knowledge base cleanup, CRM field recommendations, recurring reporting views, meeting cadences, and SOPs for common customer moments.'], ['Services included', 'CS workflow review and operating rhythm design', 'Documentation cleanup and SOPs', 'Customer handoff maps and ownership checkpoints', 'Reporting recommendations for status, follow-ups, and risks']],
   ['/sop-consultant', 'SOP Consultant for Customer Success & Operations Teams | Jesel Cura', 'SOP consulting for onboarding, support, customer handoffs, admin workflows, recurring operations, and clearer internal documentation.', 'SOP Consultant for Clearer Operations', ['SOP consulting turns recurring customer success, support, ecommerce, and admin work into practical documentation your team can actually use.', 'Jesel focuses on concise workflows, ownership, handoffs, and process visibility.'], ['Support includes', 'SOP audits', 'Process documentation', 'Knowledge base structure', 'Workflow maintenance routines']],
@@ -41,7 +29,6 @@ const pages = [
 ];
 
 const esc = (s) => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
-const canonical = (path) => `${SITE_URL}${path === '/' ? '/' : path}`;
 
 const homeJsonLd = [
   {
@@ -50,7 +37,7 @@ const homeJsonLd = [
     name: "Jesel Cura",
     jobTitle: "Fractional Customer Success & Operations Consultant",
     url: `${SITE_URL}/`,
-    image: `${SITE_URL}/assets/og-image.jpg`,
+    image: `${SITE_URL}/assets/og-image.svg`,
     description:
       "Helps lean SaaS, Shopify, and ecommerce teams clean up onboarding, support workflows, SOPs, CRM workflows, customer handoffs, and retention operations.",
     sameAs: ["https://www.linkedin.com/in/jeselcura"],
@@ -69,7 +56,7 @@ const homeJsonLd = [
     "@type": "ProfessionalService",
     name: "Jesel Cura Customer Success & Operations Consulting",
     url: `${SITE_URL}/`,
-    image: `${SITE_URL}/assets/og-image.jpg`,
+    image: `${SITE_URL}/assets/og-image.svg`,
     description:
       "Fractional customer success and operations consulting for SaaS, Shopify, and ecommerce teams that need clearer onboarding, support workflows, SOPs, CRM workflows, customer handoffs, and retention operations.",
     founder: { "@type": "Person", name: "Jesel Cura", url: `${SITE_URL}/` },
@@ -157,6 +144,41 @@ const faqByPath = {
 
 const jsonLdTags = (schemas) => schemas.map((schema) => `<script type="application/ld+json">${JSON.stringify(schema).replaceAll('</script', '<\\/script')}</script>`).join('\n    ');
 
+
+const breadcrumbSchema = (path, title) => ({
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+    ...(path.startsWith('/blog/') ? [{ '@type': 'ListItem', position: 2, name: 'Blog', item: `${SITE_URL}/blog` }] : []),
+    ...(path.startsWith('/case-studies/') ? [{ '@type': 'ListItem', position: 2, name: 'Case Studies', item: `${SITE_URL}/case-studies` }] : []),
+    ...(path !== '/' ? [{ '@type': 'ListItem', position: path.startsWith('/blog/') || path.startsWith('/case-studies/') ? 3 : 2, name: title, item: canonical(path) }] : []),
+  ],
+});
+
+const articleSchema = (p) => ({
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: p[3],
+  description: p[2],
+  author: { '@type': 'Person', name: 'Jesel Cura', url: `${SITE_URL}/` },
+  publisher: { '@type': 'Person', name: 'Jesel Cura', url: `${SITE_URL}/` },
+  mainEntityOfPage: { '@type': 'WebPage', '@id': canonical(p[0]) },
+  datePublished: '2026-06-28',
+  dateModified: '2026-06-30',
+  image: `${SITE_URL}/assets/og-image.svg`,
+  url: canonical(p[0]),
+});
+
+const aboutPageSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  name: 'About Jesel Cura',
+  description: 'About Jesel Cura, a fractional customer success manager and operations consultant helping SaaS, Shopify, and service-based teams improve customer operations.',
+  url: `${SITE_URL}/about`,
+  mainEntity: { '@type': 'Person', name: 'Jesel Cura', url: `${SITE_URL}/`, sameAs: ['https://www.linkedin.com/in/jeselcura'], image: `${SITE_URL}/assets/og-image.svg` },
+};
+
 const dedicatedSeoSections = {
   '/fractional-customer-success-consultant': {
     who: ['SaaS founders who need customer success structure before hiring full time', 'Ecommerce and Shopify teams managing repeat customer questions and follow-ups', 'Lean CS or support teams that need workflows, not more meetings'],
@@ -205,7 +227,7 @@ function render(template, p) {
     .replace(/<meta name="twitter:title" content=".*?" \/>/s, `<meta name="twitter:title" content="${esc(p[1])}" />`)
     .replace(/<meta name="twitter:description" content=".*?" \/>/s, `<meta name="twitter:description" content="${esc(p[2])}" />`)
     .replace('<div id="root"></div>', `<div id="root">${body(p)}</div>`);
-  const schemas = p[0] === '/' ? homeJsonLd : [...(serviceJsonLdByPath[p[0]] ?? []), ...(faqByPath[p[0]] ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqByPath[p[0]].map(([name, text]) => ({ '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text } })) }] : [])];
+  const schemas = p[0] === '/' ? homeJsonLd : [...(p[0] === '/about' ? [aboutPageSchema] : []), ...(p[0].startsWith('/blog/') ? [articleSchema(p)] : []), ...(serviceJsonLdByPath[p[0]] ?? []), ...(faqByPath[p[0]] ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faqByPath[p[0]].map(([name, text]) => ({ '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text } })) }] : []), ...(p[0] !== '/' ? [breadcrumbSchema(p[0], p[3])] : [])];
   if (schemas) {
     html = html.replace('</head>', `    ${jsonLdTags(schemas)}\n  </head>`);
   }
@@ -226,7 +248,12 @@ for (const p of pages) {
   }
 }
 const pageByPath = new Map(pages.map((p) => [p[0], p]));
-const sitemapPages = sitemapPaths.map((path) => pageByPath.get(path)).filter(Boolean);
-const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapPages.map(p=>`  <url>\n    <loc>${canonical(p[0])}</loc>\n    <changefreq>monthly</changefreq>\n    <priority>${p[0] === '/' ? '1.0' : p[0] === '/services' ? '0.9' : '0.8'}</priority>\n  </url>`).join('\n')}\n</urlset>\n`;
+const missingSitemapPages = canonicalRoutes.filter((path) => !pageByPath.has(path));
+if (missingSitemapPages.length) {
+  console.warn(`Sitemap-only routes without prerender content: ${missingSitemapPages.join(', ')}`);
+}
+const sitemap = sitemapXml(canonicalRoutes);
 writeFileSync(join(dist, 'sitemap.xml'), sitemap);
+writeFileSync(join('public', 'sitemap.xml'), sitemap);
+writeFileSync('sitemap.xml', sitemap);
 console.log(`Prerendered ${pages.length} SEO pages and regenerated dist/sitemap.xml`);

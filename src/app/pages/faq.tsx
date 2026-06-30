@@ -28,7 +28,7 @@ export function FaqPage() {
 
   return (
     <>
-      <JsonLd variant="faq" />
+      <JsonLd variant="faq" breadcrumbs={[{ name: "FAQ", path: "/faq" }]} />
       <PageHero
         eyebrow="FAQ"
         title="Frequently Asked Questions"

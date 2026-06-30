@@ -3,6 +3,7 @@ import { ArrowRight, Compass, Layers, MessageSquare, Target } from "lucide-react
 import { brand } from "../data/assets";
 import { industries, process, seo } from "../data/site";
 import { useSeo } from "../lib/seo";
+import { JsonLd } from "../components/common/json-ld";
 import { Button } from "../components/ui/button";
 import { Container, Section } from "../components/common/container";
 import { PageHero } from "../components/common/page-hero";
@@ -38,6 +39,7 @@ export function About() {
   useSeo(seo.about);
   return (
     <>
+      <JsonLd variant="about" breadcrumbs={[{ name: "About", path: "/about" }]} />
       <PageHero
         eyebrow="About"
         title="About Jesel Cura"

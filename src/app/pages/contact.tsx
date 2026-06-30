@@ -14,7 +14,7 @@ export function Contact() {
   useSeo(seo.contact);
   return (
     <>
-      <JsonLd variant="contact" />
+      <JsonLd variant="contact" breadcrumbs={[{ name: "Contact", path: "/contact" }]} />
       <PageHero
         eyebrow="Contact"
         title="Contact Jesel Cura"

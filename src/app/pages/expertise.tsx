@@ -32,7 +32,7 @@ export function Expertise() {
   useSeo(seo.expertise);
   return (
     <>
-      <JsonLd variant="services" />
+      <JsonLd variant="services" breadcrumbs={[{ name: "Services", path: "/services" }]} />
       <PageHero eyebrow="Services" title="Customer Success & Operations Services" description="Practical customer success and operations services for SaaS, Shopify, and ecommerce teams that need cleaner onboarding, support workflows, SOPs, CRM processes, and retention operations.">
         <Button asChild size="lg" className="rounded-full px-7"><Link to="/contact">Book a Discovery Call</Link></Button>
       </PageHero>

@@ -1,35 +1,41 @@
 # Jesel Cura
 
-> Fractional Customer Success & Operations Consultant for SaaS and Shopify teams.
+> Fractional customer success manager and operations consultant helping SaaS, Shopify, e-commerce, and service-based teams improve onboarding, support workflows, CRM systems, SOPs, retention, and customer operations.
 
-Jesel Cura helps lean SaaS, Shopify, e-commerce, and service teams improve the customer-facing operations that affect onboarding, support, SOPs, handoffs, CRM workflows, retention follow-through, and day-to-day execution.
+## Key Pages
 
-The site is intended for founders, operators, customer success leads, support managers, and small teams that need practical operational support without keyword-stuffed claims, invented metrics, or unrealistic ranking promises.
+- https://www.jeselcura.me/
+  - Homepage for Jesel Cura's fractional customer success and operations consulting services.
+- https://www.jeselcura.me/services
+  - Overview of services including operations audits, onboarding cleanup, support SOPs, CRM workflows, retention, and Shopify operations support.
+- https://www.jeselcura.me/fractional-customer-success-consultant
+  - Fractional CS consulting for teams that need senior customer operations support before a full-time hire.
+- https://www.jeselcura.me/customer-success-operations-consultant
+  - Customer success operations consulting for lifecycle workflows, handoffs, reporting, documentation, and retention routines.
+- https://www.jeselcura.me/shopify-ecommerce-operations-support
+  - Shopify and ecommerce operations support for post-purchase communication, support workflows, SOPs, and customer data hygiene.
+- https://www.jeselcura.me/operations-audit
+  - Diagnostic operations audit for onboarding, support, SOP, CRM, handoff, and bottleneck issues.
+- https://www.jeselcura.me/customer-onboarding-workflow-cleanup
+  - Focused cleanup for onboarding steps, owners, templates, activation checklists, CRM statuses, and SOPs.
+- https://www.jeselcura.me/support-sops-crm-workflow-improvements
+  - Support SOP and CRM workflow improvements for escalation paths, documentation, records, and follow-up routines.
+- https://www.jeselcura.me/customer-retention-consultant
+  - Retention consulting for customer health workflows, lifecycle touchpoints, follow-up systems, and support consistency.
+- https://www.jeselcura.me/case-studies
+  - Case studies and proof pages for customer onboarding, Shopify support operations, and customer operations improvements.
+- https://www.jeselcura.me/blog
+  - Practical resources on SaaS onboarding, Shopify support workflows, SOPs, CRM cleanup, and operations.
+- https://www.jeselcura.me/contact
+  - Contact page for discovery calls and project inquiries.
 
-## Main services
+## Priority Articles and Case Studies
 
-- Fractional Customer Success Consulting: ongoing customer success and operations support for SaaS teams that need better onboarding, CRM workflows, SOPs, support operations, and retention routines.
-- Shopify Operations Support: practical workflow, SOP, support, order issue, and post-purchase operations support for Shopify and e-commerce teams.
-- Operations Audit: a diagnostic review of onboarding, support workflows, SOPs, customer handoffs, and operational bottlenecks with a prioritized action plan.
-- Customer Onboarding and Support Operations: workflow cleanup, documentation, templates, escalation paths, and implementation support for customer-facing teams.
-
-## Key URLs
-
-- Home: https://www.jeselcura.me/
-- About: https://www.jeselcura.me/about
-- Services: https://www.jeselcura.me/services
-- Case studies: https://www.jeselcura.me/case-studies
-- FAQ: https://www.jeselcura.me/faq
-- Operations audit: https://www.jeselcura.me/operations-audit
-- Fractional customer success consultant: https://www.jeselcura.me/fractional-customer-success-consultant
-- Customer success operations consultant: https://www.jeselcura.me/customer-success-operations-consultant
-- Shopify ecommerce operations support: https://www.jeselcura.me/shopify-ecommerce-operations-support
-- Shopify ecommerce operations support: https://www.jeselcura.me/shopify-ecommerce-operations-support
-- SaaS onboarding workflow case study: https://www.jeselcura.me/case-studies/saas-onboarding-workflow-case-study
-- Shopify ecommerce operations support case study: https://www.jeselcura.me/case-studies/shopify-support-operations-case-study
-- SaaS onboarding article: https://www.jeselcura.me/blog/improve-saas-customer-onboarding
-- Shopify support workflow checklist: https://www.jeselcura.me/blog/shopify-customer-support-workflow-checklist
-
-## Contact
-
-- Contact page: https://www.jeselcura.me/contact
+- https://www.jeselcura.me/blog/improve-saas-customer-onboarding
+  - Guide to improving SaaS onboarding with clearer ownership, activation milestones, CRM stages, templates, and SOPs.
+- https://www.jeselcura.me/blog/shopify-customer-support-workflow-checklist
+  - Checklist for organizing Shopify support categories, order issues, templates, SOPs, and escalation paths.
+- https://www.jeselcura.me/case-studies/saas-onboarding-workflow-case-study
+  - SaaS onboarding case study focused on handoffs, activation steps, CRM workflow cleanup, and SOPs.
+- https://www.jeselcura.me/case-studies/shopify-support-operations-case-study
+  - Shopify support operations case study focused on order issue workflows, SOPs, escalation paths, and customer communication.

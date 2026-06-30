@@ -8,8 +8,9 @@ import { Reveal } from "../components/common/reveal";
 import { BlogCard } from "../components/cards/blog-card";
 import { CtaBanner } from "../components/common/cta-banner";
 import { NotFound } from "./not-found";
-import { useSeo } from "../lib/seo";
+import { SITE_URL, useSeo } from "../lib/seo";
 import { ImageWithFallback } from "../components/figma/ImageWithFallback";
+import { JsonLd } from "../components/common/json-ld";
 
 export function BlogPostPage() {
   const { slug } = useParams();
@@ -33,6 +34,7 @@ export function BlogPostPage() {
 
   return (
     <>
+      <JsonLd variant="article" article={{ headline: post.title, description: post.excerpt, url: `${SITE_URL}/blog/${post.slug}`, image: post.image, datePublished: post.date }} breadcrumbs={[{ name: "Blog", path: "/blog" }, { name: post.title, path: `/blog/${post.slug}` }]} />
       {/* reading progress */}
       <motion.div
         style={{ scaleX: progress }}
@@ -71,6 +73,11 @@ export function BlogPostPage() {
             src={post.image}
             alt={`Blog image for ${post.title}`}
             className="aspect-[16/9] w-full object-cover"
+            width={1400}
+            height={900}
+            loading="eager"
+            decoding="async"
+            fetchPriority="high"
           />
         </div>
 
