@@ -21,13 +21,13 @@ export const navLinks: NavLink[] = [
 export const seo = {
   home: {
     path: "/",
-    title: "Fractional Customer Success Manager for SaaS & Shopify | Jesel Cura",
+    title: "Fractional Customer Success Consultant for SaaS & Shopify | Jesel Cura",
     description:
-      "Fractional customer success manager and operations consultant helping SaaS, Shopify, and service-based teams improve onboarding, support workflows, CRM systems, SOPs, retention, and customer operations.",
+      "Fractional customer success consultant for SaaS, Shopify, and ecommerce teams. Clean up onboarding, support workflows, CRM systems, SOPs, retention, and customer operations.",
     ogDescription:
-      "Fractional customer success manager and operations consultant helping SaaS, Shopify, and service-based teams improve onboarding, support workflows, CRM systems, SOPs, retention, and customer operations.",
+      "Fractional customer success consultant for SaaS, Shopify, and ecommerce teams. Clean up onboarding, support workflows, CRM systems, SOPs, retention, and customer operations.",
     twitterDescription:
-      "Fractional customer success manager and operations consultant helping SaaS, Shopify, and service-based teams improve onboarding, support workflows, CRM systems, SOPs, retention, and customer operations.",
+      "Fractional customer success consultant for SaaS, Shopify, and ecommerce teams. Clean up onboarding, support workflows, CRM systems, SOPs, retention, and customer operations.",
   },
   about: {
     path: "/about",
@@ -77,9 +77,9 @@ export const seo = {
   },
   blog: {
     path: "/blog",
-    title: "CS & Operations Insights | Jesel Cura Blog",
+    title: "Customer Success Operations Blog for SaaS & Ecommerce | Jesel Cura",
     description:
-      "Practical articles on onboarding, support operations, SOPs, retention workflows, Shopify operations, and customer success for lean teams.",
+      "Practical articles on SaaS onboarding, customer success operations, SOPs, Shopify support workflows, CRM cleanup, and retention for lean teams.",
   },
   contact: {
     path: "/contact",
