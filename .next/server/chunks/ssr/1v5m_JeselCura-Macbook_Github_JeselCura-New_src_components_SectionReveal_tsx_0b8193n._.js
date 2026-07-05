@@ -1,3 +1,0 @@
-module.exports=[6674,a=>{"use strict";var b=a.i(9190),c=a.i(13588),d=a.i(3593);a.s(["SectionReveal",0,function({children:a,className:e}){let f=(0,c.useRef)(null);return(0,c.useEffect)(()=>{let a=f.current;if(!a)return;if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return void a.classList.add("is-visible");let b=new IntersectionObserver(([c])=>{c.isIntersecting&&(a.classList.add("is-visible"),b.disconnect())},{threshold:.16});return b.observe(a),()=>b.disconnect()},[]),(0,b.jsx)("div",{ref:f,className:(0,d.cn)("reveal",e),children:a})}])}];
-
-//# sourceMappingURL=1v5m_JeselCura-Macbook_Github_JeselCura-New_src_components_SectionReveal_tsx_0b8193n._.js.map

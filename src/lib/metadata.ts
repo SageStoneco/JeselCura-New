@@ -1,0 +1,45 @@
+import type { Metadata } from "next";
+import { site } from "@/content/site";
+import { absoluteUrl } from "@/lib/utils";
+
+type MetadataInput = {
+  title: string;
+  description: string;
+  path?: string;
+  image?: string;
+  type?: "website" | "article";
+  noindex?: boolean;
+};
+
+export function createMetadata({
+  title,
+  description,
+  path = "/",
+  image = site.defaultImage,
+  type = "website",
+  noindex = false,
+}: MetadataInput): Metadata {
+  const url = absoluteUrl(path);
+  const imageUrl = absoluteUrl(image);
+
+  return {
+    title,
+    description,
+    alternates: { canonical: url },
+    robots: noindex ? { index: false, follow: false } : { index: true, follow: true },
+    openGraph: {
+      title,
+      description,
+      url,
+      siteName: site.name,
+      images: [{ url: imageUrl }],
+      type,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [imageUrl],
+    },
+  };
+}
