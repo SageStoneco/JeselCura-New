@@ -16,7 +16,7 @@ export default function CaseStudiesPage() {
           <p className="eyebrow">Case studies</p>
           <h1 className="mt-4 text-5xl md:text-6xl">Customer Success &amp; Operations Case Studies</h1>
           <p className="mt-5 text-lg leading-8 text-charcoal/70">
-            Proof-focused examples showing how clearer onboarding, support operations, SOPs, CRM workflows, and customer communication can help lean teams reduce friction.
+            Privacy-safe examples showing how clearer onboarding, support operations, SOPs, CRM workflows, and customer communication can help lean teams reduce friction.
           </p>
         </div>
       </section>
@@ -29,6 +29,7 @@ export default function CaseStudiesPage() {
               <p className="mt-4 text-sm leading-7 text-charcoal/68"><strong>Problem:</strong> {study.problem}</p>
               <p className="mt-3 text-sm leading-7 text-charcoal/68"><strong>What changed:</strong> {study.changed[0]}</p>
               <p className="mt-3 text-sm leading-7 text-charcoal/68"><strong>Outcome:</strong> {study.outcome}</p>
+              <p className="mt-3 text-sm leading-7 text-charcoal/68"><strong>Teams can learn:</strong> {study.learnings[0]}</p>
               <Link href={`/case-studies/${study.slug}`} className="button button-secondary mt-6">
                 Read case study
               </Link>

@@ -131,7 +131,7 @@ const appSource = [
   return files;
 }).map((file) => fs.readFileSync(file, "utf8")).join("\n");
 
-assert(!/[—–]/.test(appSource), "New app source contains em dash or en dash characters");
+assert(!/[\u2014\u2013]/.test(appSource), "New app source contains prohibited dash characters");
 assert(!appSource.includes('href="/services/'), "Internal links must not point to nested /services routes");
 assert(!appSource.includes("rounded-full size-"), "CTA must not use a circular button pattern");
 

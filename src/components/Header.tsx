@@ -2,36 +2,22 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { brand, navLinks } from "@/content/site";
-import { cn } from "@/lib/utils";
 
 export function Header() {
-  const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 18);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
   return (
-    <header
-      className={cn(
-        "sticky top-0 z-50 border-b transition-colors duration-300",
-        scrolled ? "border-[var(--border)] bg-ivory/88 backdrop-blur-md" : "border-transparent bg-ivory/72",
-      )}
-    >
-      <div className="container-shell flex h-20 items-center justify-between gap-5">
+    <header className="sticky top-0 z-50 border-b border-[var(--border)] bg-ivory/90 backdrop-blur-md">
+      <div className="container-shell flex h-16 items-center justify-between gap-4">
         <Link href="/" aria-label="Jesel Cura home" className="flex shrink-0 items-center">
-          <Image src={brand.wordmark} alt="Jesel Cura logo" width={226} height={54} priority className="h-11 w-auto object-contain sm:h-12" />
+          <Image src={brand.wordmark} alt="Jesel Cura logo" width={210} height={50} priority className="h-9 w-auto object-contain sm:h-10" />
         </Link>
 
-        <nav className="hidden items-center gap-7 lg:flex" aria-label="Primary navigation">
+        <nav className="hidden items-center gap-5 lg:flex" aria-label="Primary navigation">
           {navLinks.map((link) => (
-            <Link key={link.href} href={link.href} className="text-sm font-semibold text-charcoal/72 transition-colors hover:text-charcoal">
+            <Link key={link.href} href={link.href} className="text-[0.94rem] font-bold text-charcoal/72 transition-colors hover:text-charcoal">
               {link.label}
             </Link>
           ))}
@@ -45,7 +31,7 @@ export function Header() {
           </div>
           <button
             type="button"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-[var(--border)] bg-cream text-charcoal lg:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-[12px] border border-[var(--border)] bg-cream text-charcoal lg:hidden"
             aria-label="Open menu"
             aria-expanded={open}
             onClick={() => setOpen((value) => !value)}
@@ -57,9 +43,9 @@ export function Header() {
 
       {open && (
         <div className="border-t border-[var(--border)] bg-cream lg:hidden">
-          <nav className="container-shell grid gap-1 py-4" aria-label="Mobile navigation">
+          <nav className="container-shell grid gap-1 py-3" aria-label="Mobile navigation">
             {navLinks.map((link) => (
-              <Link key={link.href} href={link.href} onClick={() => setOpen(false)} className="rounded-lg px-3 py-3 text-base font-semibold text-charcoal/80 hover:bg-sage-soft">
+              <Link key={link.href} href={link.href} onClick={() => setOpen(false)} className="rounded-[12px] px-3 py-2.5 text-base font-bold text-charcoal/80 hover:bg-sage-soft">
                 {link.label}
               </Link>
             ))}

@@ -32,14 +32,14 @@ export default function ContactPage() {
           <form className="surface grid gap-5 p-6" action={`mailto:${contactInfo.email}`} method="post" encType="text/plain">
             <input type="text" name="company_hp" tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute left-[-9999px] h-0 w-0 opacity-0" />
             <div className="grid gap-5 sm:grid-cols-2">
-              <label className="grid gap-2 font-semibold">Full name<input name="name" required className="rounded-lg border border-[var(--border)] bg-cream px-4 py-3" placeholder="Your name" /></label>
-              <label className="grid gap-2 font-semibold">Email address<input name="email" type="email" required className="rounded-lg border border-[var(--border)] bg-cream px-4 py-3" placeholder="you@company.com" /></label>
-              <label className="grid gap-2 font-semibold">Company / business<input name="company" className="rounded-lg border border-[var(--border)] bg-cream px-4 py-3" placeholder="Company name" /></label>
-              <label className="grid gap-2 font-semibold">Website<input name="website" className="rounded-lg border border-[var(--border)] bg-cream px-4 py-3" placeholder="https://" /></label>
+              <label className="grid gap-2 font-semibold">Full name<input name="name" required className="rounded-lg border border-[var(--border)] bg-cream px-4 py-3" /></label>
+              <label className="grid gap-2 font-semibold">Email address<input name="email" type="email" required className="rounded-lg border border-[var(--border)] bg-cream px-4 py-3" /></label>
+              <label className="grid gap-2 font-semibold">Company / business<input name="company" className="rounded-lg border border-[var(--border)] bg-cream px-4 py-3" /></label>
+              <label className="grid gap-2 font-semibold">Website<input name="website" className="rounded-lg border border-[var(--border)] bg-cream px-4 py-3" /></label>
               <label className="grid gap-2 font-semibold">What do you need help with?<select name="topic" required className="rounded-lg border border-[var(--border)] bg-cream px-4 py-3"><option value="">Select a focus area</option><option>Operations Management</option><option>Customer Success & Client Experience</option><option>Process Improvement & SOPs</option><option>CRM, Reporting & Workflows</option><option>E-commerce Operations</option><option>Fractional / Ongoing Partnership</option></select></label>
               <label className="grid gap-2 font-semibold">Engagement type<select name="budget" className="rounded-lg border border-[var(--border)] bg-cream px-4 py-3"><option value="">Select engagement type</option><option>Not sure yet</option><option>Project-based</option><option>Monthly retainer</option><option>Fractional partnership</option></select></label>
             </div>
-            <label className="grid gap-2 font-semibold">Message<textarea name="message" required rows={6} className="rounded-lg border border-[var(--border)] bg-cream px-4 py-3" placeholder="Tell me a little about your business and where the friction is..." /></label>
+            <label className="grid gap-2 font-semibold">Message<span className="text-sm font-medium text-charcoal/62">Share the workflow, customer experience, or support issue you want to clean up.</span><textarea name="message" required rows={6} className="rounded-lg border border-[var(--border)] bg-cream px-4 py-3" /></label>
             <button type="submit" className="button button-primary w-full">Send Inquiry</button>
             <p className="text-center text-xs text-charcoal/58">Your details are only used to respond to your inquiry.</p>
           </form>

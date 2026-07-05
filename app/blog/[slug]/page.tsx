@@ -46,9 +46,19 @@ export default async function BlogPostPage({ params }: PageProps) {
               <div className="mt-4 grid gap-4 text-lg leading-8 text-charcoal/76">
                 {block.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
               </div>
-              {block.callout && <blockquote className="surface mt-6 border-l-4 border-l-gold p-5 font-serif text-2xl">{block.callout}</blockquote>}
+              {block.callout && <blockquote className="surface mt-6 border-l-4 border-l-gold p-5 text-2xl font-semibold leading-snug">{block.callout}</blockquote>}
             </section>
           ))}
+          <aside className="surface mt-12 p-6">
+            <h2 className="text-2xl">Related next steps</h2>
+            <div className="mt-5 flex flex-wrap gap-3">
+              {post.relatedLinks.map((link) => (
+                <Link key={link.href} href={link.href} className="button button-secondary">
+                  {link.label}
+                </Link>
+              ))}
+            </div>
+          </aside>
         </div>
       </article>
       <CTA title="Want help applying this to your own workflow?" />
