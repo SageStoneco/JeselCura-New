@@ -23,15 +23,15 @@ export const seo = {
     path: "/",
     title: "Fractional Customer Success Consultant for SaaS & Shopify | Jesel Cura",
     description:
-      "Fractional customer success consultant for SaaS, Shopify, and ecommerce teams. Clean up onboarding, support workflows, CRM systems, SOPs, retention, and customer operations.",
+      "Fractional customer success and operations support for SaaS, Shopify, and ecommerce teams. Improve onboarding, support workflows, SOPs, CRM visibility, and retention systems.",
     ogDescription:
-      "Fractional customer success consultant for SaaS, Shopify, and ecommerce teams. Clean up onboarding, support workflows, CRM systems, SOPs, retention, and customer operations.",
+      "Fractional customer success and operations support for SaaS, Shopify, and ecommerce teams. Improve onboarding, support workflows, SOPs, CRM visibility, and retention systems.",
     twitterDescription:
-      "Fractional customer success consultant for SaaS, Shopify, and ecommerce teams. Clean up onboarding, support workflows, CRM systems, SOPs, retention, and customer operations.",
+      "Fractional customer success and operations support for SaaS, Shopify, and ecommerce teams. Improve onboarding, support workflows, SOPs, CRM visibility, and retention systems.",
   },
   about: {
     path: "/about",
-    title: "About Jesel Cura | Fractional Customer Success & Operations Strategist",
+    title: "About Jesel Cura | Customer Success & Operations Consultant",
     description:
       "Learn how Jesel Cura helps SaaS, Shopify, and e-commerce businesses improve customer onboarding, support workflows, SOPs, retention, and operational consistency.",
     ogDescription:
@@ -40,9 +40,9 @@ export const seo = {
       "Learn about Jesel Cura’s approach to customer success, support operations, onboarding workflows, SOPs, and operational support for SaaS and e-commerce teams.",
   },
   expertise: {
-    title: "Customer Success & Operations Services for SaaS, Shopify & Ecommerce | Jesel Cura",
+    title: "Customer Success & Operations Consulting Services | Jesel Cura",
     description:
-      "Customer success and operations services for SaaS, Shopify, and ecommerce teams: fractional CS, onboarding cleanup, support SOPs, CRM workflows.",
+      "Explore customer success and operations consulting services for SaaS, Shopify, and ecommerce teams, including operations audits, SOPs, onboarding workflows, CRM cleanup, and support operations.",
     path: "/services",
     ogDescription:
       "Operations audits, optimization sprints, onboarding workflow support, SOP development, and fractional CS operations support for SaaS and e-commerce teams.",
@@ -83,7 +83,7 @@ export const seo = {
   },
   contact: {
     path: "/contact",
-    title: "Contact Jesel Cura | Fractional Customer Success & Operations Consultant",
+    title: "Book a Discovery Call | Jesel Cura",
     description:
       "Contact Jesel Cura to discuss fractional customer success, onboarding cleanup, support SOPs, CRM workflows, and ecommerce operations support.",
     ogDescription:
@@ -638,6 +638,70 @@ export const blogCategories = [
 ];
 
 export const blogPosts: BlogPost[] = [
+
+  {
+    slug: "build-sops-that-help-your-team-scale",
+    title: "How to Build SOPs That Help Your Team Scale",
+    category: "SOPs & Process Improvement",
+    date: "July 5, 2026",
+    readTime: "7 min read",
+    excerpt: 'A practical guide to building SOPs for scaling teams without creating documentation nobody uses.',
+    image: img("1497366754035-f200968a6e72", 1400, 900),
+    body: [
+      { heading: 'Start with the workflow', paragraphs: ['SOPs for scaling teams should begin with the recurring work that creates risk, customer friction, or repeated questions. Focus first on onboarding, support escalations, CRM updates, fulfillment handoffs, and recurring admin work.', 'A useful SOP explains the trigger, owner, steps, definition of done, exceptions, and where the completed work should be documented.'] },
+      { heading: 'Make SOPs usable', paragraphs: ['Keep documentation short, searchable, and close to the tools where work happens. Link templates, screenshots, examples, and escalation rules so teammates can act without asking the founder each time.', 'Review SOPs monthly and retire anything stale. Better documentation should help teams delegate, improve consistency, and protect customer experience during growth.'] },
+      { heading: 'Checklist', paragraphs: ['Choose one high-volume workflow, name the owner, map the current steps, remove unnecessary approvals, document the best version, test it with a teammate, and update it after real use.'] },
+      { heading: 'Get help', paragraphs: ['If SOPs are scattered or missing, SOP consulting for small teams can create practical documentation for onboarding, support operations, CRM workflows, and customer handoffs.'] }
+    ],
+  },
+
+  {
+    slug: "operating-rhythms-for-remote-teams",
+    title: "Operating Rhythms for Remote Teams",
+    category: "Remote Team Leadership",
+    date: "July 5, 2026",
+    readTime: "7 min read",
+    excerpt: 'How remote teams can use operating rhythms to clarify ownership, follow-ups, customer work, and weekly priorities.',
+    image: img("1497366754035-f200968a6e72", 1400, 900),
+    body: [
+      { heading: 'Why rhythms matter', paragraphs: ['Remote team operating rhythms reduce ambiguity. They define when priorities are reviewed, where updates live, who owns follow-up, and how customer-facing issues move from discovery to resolution.', 'Without a rhythm, remote teams often replace clarity with more meetings. The goal is not more ceremony; it is reliable visibility.'] },
+      { heading: 'Build a lightweight cadence', paragraphs: ['Start with a weekly priorities review, daily async blockers, a customer issues review, and a documentation cleanup habit. Keep each rhythm tied to a decision or outcome.', 'Use Notion, Airtable, Asana, Trello, ClickUp, Slack, or Google Workspace as the source of truth, but keep the workflow simple enough to maintain.'] },
+      { heading: 'Customer operations examples', paragraphs: ['A customer success team might review onboarding blockers every Tuesday, support escalations daily, CRM hygiene weekly, and retention follow-ups every Friday.'] },
+      { heading: 'Get help', paragraphs: ['If remote handoffs are unclear, an operations audit can identify missing ownership, documentation gaps, and workflows that need clearer follow-through.'] }
+    ],
+  },
+
+  {
+    slug: "real-estate-operations-reduce-friction",
+    title: "How Real Estate Operations Teams Can Reduce Friction",
+    category: "Real Estate Operations",
+    date: "July 5, 2026",
+    readTime: "7 min read",
+    excerpt: 'Privacy-safe operational improvements for real estate teams that need clearer handoffs, vendor coordination, and recurring process documentation.',
+    image: img("1497366754035-f200968a6e72", 1400, 900),
+    body: [
+      { heading: 'Find the friction points', paragraphs: ['Real estate operations support often improves tenant communication, vendor coordination, maintenance workflows, owner updates, leasing administration, and recurring compliance follow-up.', 'Friction usually appears when tasks cross people or systems: a maintenance request moves from tenant to coordinator to vendor to owner update, but nobody owns the next visible step.'] },
+      { heading: 'Create clearer handoffs', paragraphs: ['Document the intake details, owner, escalation rules, communication templates, and closing notes for each recurring workflow. This helps teams reduce manual follow-ups and improve consistency.'] },
+      { heading: 'Operational examples', paragraphs: ['Examples include a maintenance triage SOP, vendor follow-up tracker, leasing document checklist, owner update template, and weekly open-loop review.'] },
+      { heading: 'Get help', paragraphs: ['Review customer success and operations case studies or book a discovery call if your real estate operations need clearer ownership and documentation.'] }
+    ],
+  },
+
+  {
+    slug: "ecommerce-back-office-operations",
+    title: "Ecommerce Back-Office Operations: What to Clean Up Before Scaling",
+    category: "E-commerce Operations",
+    date: "July 5, 2026",
+    readTime: "7 min read",
+    excerpt: 'A checklist for ecommerce back-office operations, including support workflows, customer communication, fulfillment handoffs, SOPs, and CRM/customer data cleanup.',
+    image: img("1497366754035-f200968a6e72", 1400, 900),
+    body: [
+      { heading: 'Clean up before volume increases', paragraphs: ['Ecommerce back-office operations become harder to fix after order volume grows. Before scaling, review support categories, Shopify routines, fulfillment handoffs, refund and return SOPs, customer tags, and open-loop follow-up.'] },
+      { heading: 'Prioritize customer-visible workflows', paragraphs: ['Start with workflows customers feel: order questions, shipping delays, damaged items, returns, refunds, product questions, and post-purchase follow-up. Each should have an owner, template, escalation path, and documentation step.'] },
+      { heading: 'Back-office checklist', paragraphs: ['Audit helpdesk tags, Shopify admin routines, customer records, fulfillment issue notes, refund approvals, macros, SOPs, and reporting views. Remove duplicated fields and clarify the source of truth.'] },
+      { heading: 'Get help', paragraphs: ['Shopify operations support and ecommerce operations consulting can help growing teams document repeatable support and back-office workflows before scaling.'] }
+    ],
+  },
 
   {
     slug: "improve-saas-customer-onboarding",
