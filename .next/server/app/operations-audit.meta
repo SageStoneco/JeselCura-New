@@ -1,0 +1,15 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/operations-audit/layout,_N_T_/operations-audit/page,_N_T_/operations-audit"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/operations-audit/__PAGE__",
+    "/operations-audit",
+    "/_index",
+    "/_head"
+  ]
+}
