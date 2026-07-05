@@ -1,0 +1,138 @@
+import fs from "node:fs";
+import path from "node:path";
+
+const root = process.cwd();
+
+const requiredFiles = [
+  "app/layout.tsx",
+  "app/page.tsx",
+  "app/services/page.tsx",
+  "app/operations-audit/page.tsx",
+  "app/case-studies/page.tsx",
+  "app/case-studies/[slug]/page.tsx",
+  "app/experience/page.tsx",
+  "app/about/page.tsx",
+  "app/faq/page.tsx",
+  "app/contact/page.tsx",
+  "app/blog/page.tsx",
+  "app/blog/[slug]/page.tsx",
+  "app/sitemap.ts",
+  "app/robots.ts",
+  "app/not-found.tsx",
+  "src/components/Header.tsx",
+  "src/components/Footer.tsx",
+  "src/components/Hero.tsx",
+  "src/components/TrustStrip.tsx",
+  "src/components/ServiceCard.tsx",
+  "src/components/SectionReveal.tsx",
+  "src/components/CTA.tsx",
+  "src/components/FAQAccordion.tsx",
+  "src/content/site.ts",
+  "src/content/routes.ts",
+  "src/content/services.ts",
+  "src/content/blog.ts",
+  "src/content/case-studies.ts",
+  "src/lib/metadata.ts",
+  "src/lib/routes.ts",
+  "src/lib/utils.ts",
+];
+
+const canonicalRoutes = [
+  "/",
+  "/services",
+  "/operations-audit",
+  "/case-studies",
+  "/experience",
+  "/about",
+  "/faq",
+  "/contact",
+  "/blog",
+  "/fractional-customer-success-manager",
+  "/shopify-operations-support",
+  "/customer-onboarding-workflows",
+  "/sop-consulting",
+  "/crm-workflow-cleanup",
+  "/support-operations-consulting",
+  "/ecommerce-operations-consultant",
+  "/blog/build-sops-that-help-your-team-scale",
+  "/blog/operating-rhythms-for-remote-teams",
+  "/blog/real-estate-operations-reduce-friction",
+  "/blog/ecommerce-back-office-operations",
+  "/blog/improve-saas-customer-onboarding",
+  "/blog/shopify-customer-support-workflow-checklist",
+  "/case-studies/saas-onboarding-workflow-case-study",
+  "/case-studies/shopify-support-operations-case-study",
+];
+
+const contactFieldNames = [
+  'name="name"',
+  'name="email"',
+  'name="company"',
+  'name="website"',
+  'name="topic"',
+  'name="budget"',
+  'name="message"',
+  'name="company_hp"',
+];
+
+function read(file) {
+  return fs.readFileSync(path.join(root, file), "utf8");
+}
+
+function assert(condition, message) {
+  if (!condition) {
+    throw new Error(message);
+  }
+}
+
+for (const file of requiredFiles) {
+  assert(fs.existsSync(path.join(root, file)), `Missing required file: ${file}`);
+}
+
+const packageJson = JSON.parse(read("package.json"));
+assert(packageJson.scripts?.build === "next build", "package.json build script must run next build");
+assert(packageJson.scripts?.dev === "next dev", "package.json dev script must run next dev");
+assert(packageJson.scripts?.start === "next start", "package.json start script must run next start");
+assert(packageJson.scripts?.lint === "tsc --noEmit", "package.json lint script must run TypeScript");
+
+const routesSource = read("src/content/routes.ts");
+for (const route of canonicalRoutes) {
+  assert(routesSource.includes(`"${route}"`), `Canonical route missing from content routes: ${route}`);
+}
+
+const nextConfig = read("next.config.ts");
+for (const route of canonicalRoutes.filter((route) => route !== "/")) {
+  assert(!nextConfig.includes(`destination: "/services${route}"`), `Internal route points at nested services path: ${route}`);
+}
+assert(nextConfig.includes('source: "/services/:slug"'), "Missing nested /services redirect rule");
+assert(nextConfig.includes("permanent: true"), "Nested services redirect must be permanent");
+
+const contactPage = read("app/contact/page.tsx");
+for (const name of contactFieldNames) {
+  assert(contactPage.includes(name), `Contact form field name changed or missing: ${name}`);
+}
+
+const appSource = [
+  "app",
+  "src/components",
+  "src/content",
+  "src/lib",
+].flatMap((dir) => {
+  const base = path.join(root, dir);
+  const files = [];
+  const walk = (current) => {
+    for (const entry of fs.readdirSync(current, { withFileTypes: true })) {
+      const absolute = path.join(current, entry.name);
+      if (entry.isDirectory()) walk(absolute);
+      if (entry.isFile() && /\.(tsx?|css)$/.test(entry.name)) files.push(absolute);
+    }
+  };
+  walk(base);
+  return files;
+}).map((file) => fs.readFileSync(file, "utf8")).join("\n");
+
+assert(!/[—–]/.test(appSource), "New app source contains em dash or en dash characters");
+assert(!appSource.includes('href="/services/'), "Internal links must not point to nested /services routes");
+assert(!appSource.includes("rounded-full size-"), "CTA must not use a circular button pattern");
+
+console.log(`Next preservation checks passed for ${canonicalRoutes.length} canonical routes.`);
