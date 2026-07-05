@@ -1,0 +1,13 @@
+var R=require("../../chunks/ssr/[turbopack]_runtime.js")("server/app/services/page.js")
+R.c("server/chunks/ssr/[root-of-the-server]__1w76x4t._.js")
+R.c("server/chunks/ssr/0_df_next_dist_esm_build_templates_app-page_0jxi1mk.js")
+R.c("server/chunks/ssr/[root-of-the-server]__0-j0tu-._.js")
+R.c("server/chunks/ssr/[root-of-the-server]__1m7b739._.js")
+R.c("server/chunks/ssr/[root-of-the-server]__20u59x1._.js")
+R.c("server/chunks/ssr/11te_jesscura28_JeselCura-Macbook_Github_JeselCura-New_app_not-found_tsx_1yyihnb._.js")
+R.c("server/chunks/ssr/0_df_next_dist_client_components_0pdd1lq._.js")
+R.c("server/chunks/ssr/0_df_next_dist_client_components_builtin_unauthorized_074rfgn.js")
+R.c("server/chunks/ssr/0_df_next_dist_client_components_builtin_global-error_1hn_pml.js")
+R.c("server/chunks/ssr/11lb_Github_JeselCura-New__next-internal_server_app_services_page_actions_1x8ngyo.js")
+R.m(58031)
+module.exports=R.m(58031).exports
