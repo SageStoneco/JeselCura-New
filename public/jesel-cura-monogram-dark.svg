@@ -1,15 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
-  <title id="title">Jesel Cura official dark monogram</title>
-  <desc id="desc">Official Jesel Cura JC monogram on a dark app-icon background.</desc>
-  <rect width="512" height="512" rx="96" fill="#0f0f0f"/>
-  <radialGradient id="glow" cx="50%" cy="50%" r="54%">
-    <stop offset="0" stop-color="#c7b299" stop-opacity="0.34"/>
-    <stop offset="0.55" stop-color="#111111" stop-opacity="0.42"/>
-    <stop offset="1" stop-color="#111111" stop-opacity="0"/>
-  </radialGradient>
-  <circle cx="256" cy="256" r="210" fill="url(#glow)"/>
-  <path d="M318 130c56 12 103 54 122 109" fill="none" stroke="#c7b299" stroke-width="25" stroke-linecap="butt"/>
-  <path d="M436 303c-18 72-82 126-161 126-60 0-113-33-143-84" fill="none" stroke="#c7b299" stroke-width="25" stroke-linecap="butt"/>
-  <path d="M132 345c-34 54-108 47-139 0" fill="none" stroke="#ffffff" stroke-width="18" stroke-linecap="round"/>
-  <path fill="#ffffff" d="M218 91c0-31-25-47-65-49h174c-40 2-65 18-65 49v232c0 82-49 129-120 129-51 0-96-27-118-69 25 31 58 47 98 47 58 0 96-40 96-112V91Z"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" aria-labelledby="title desc" role="img" viewBox="0 0 512 512"><title id="title">Jesel Cura official dark monogram</title><desc id="desc">Official Jesel Cura JC monogram on a dark app-icon background.</desc><rect width="512" height="512" fill="#0f0f0f" rx="96"/><radialGradient id="glow" cx="50%" cy="50%" r="54%"><stop offset="0" stop-color="#c7b299" stop-opacity=".34"/><stop offset=".55" stop-color="#111" stop-opacity=".42"/><stop offset="1" stop-color="#111" stop-opacity="0"/></radialGradient><circle cx="256" cy="256" r="210" fill="url(#glow)"/><path fill="none" stroke="#c7b299" stroke-linecap="butt" stroke-width="25" d="M318 130c56 12 103 54 122 109"/><path fill="none" stroke="#c7b299" stroke-linecap="butt" stroke-width="25" d="M436 303c-18 72-82 126-161 126-60 0-113-33-143-84"/><path fill="none" stroke="#fff" stroke-linecap="round" stroke-width="18" d="M132 345c-34 54-108 47-139 0"/><path fill="#fff" d="M218 91c0-31-25-47-65-49h174c-40 2-65 18-65 49v232c0 82-49 129-120 129-51 0-96-27-118-69 25 31 58 47 98 47 58 0 96-40 96-112V91Z"/></svg>
