@@ -161,6 +161,81 @@ const dedicatedPages: Record<string, DedicatedPage> = {
   },
 };
 
+const servicePageOverrides: Record<string, Partial<DedicatedPage>> = {
+  "fractional-customer-success-manager": {
+    title: "Fractional Customer Success Manager for Lean SaaS & Ecommerce Teams | Jesel Cura",
+    description: "Ongoing fractional customer success manager support for SaaS, Shopify, and ecommerce teams that need onboarding, support operations, SOPs, CRM visibility, and retention routines without hiring full time.",
+    h1: "Fractional Customer Success Manager for Lean SaaS & Ecommerce Teams",
+    eyebrow: "fractional customer success manager",
+    path: "/fractional-customer-success-manager",
+    hero: "Ongoing customer success operations support without hiring full-time, built for lean teams that need cleaner onboarding, stronger handoffs, reliable follow-up, and visible customer ownership.",
+  },
+  "shopify-operations-support": {
+    title: "Shopify Operations Support for Growing Ecommerce Teams | Jesel Cura",
+    description: "Shopify operations support for support workflows, order and customer handoffs, inbox organization, repeatable support processes, SOPs, and customer experience operations.",
+    h1: "Shopify Operations Support for Growing Ecommerce Teams",
+    eyebrow: "Shopify operations support",
+    path: "/shopify-operations-support",
+    hero: "Support workflows, order and customer handoffs, inbox organization, repeatable support processes, and customer experience operations for growing Shopify teams.",
+  },
+  "customer-onboarding-workflows": {
+    title: "Customer Onboarding Workflow Consulting | Jesel Cura",
+    description: "Customer onboarding workflow consulting for cleaner onboarding steps, handoffs, documentation, checklists, CRM visibility, and customer communication.",
+    h1: "Customer Onboarding Workflow Consulting",
+    eyebrow: "customer onboarding workflow consultant",
+    path: "/customer-onboarding-workflows",
+    hero: "Cleaner onboarding steps, handoffs, documentation, checklists, and visibility so customers understand what happens next and teams know who owns each step.",
+  },
+  "sop-consulting": {
+    title: "SOP Consulting for Small Teams | Jesel Cura",
+    description: "SOP consulting for small teams that need repeatable workflows, documentation, handoff notes, checklists, and process clarity before delegating work.",
+    h1: "SOP Consulting for Small Teams",
+    eyebrow: "SOP consultant for small teams",
+    path: "/sop-consulting",
+    hero: "Documenting repeatable workflows so growing teams can delegate more clearly without burying people in process nobody uses.",
+  },
+  "crm-workflow-cleanup": {
+    title: "CRM Workflow Cleanup for Customer Success and Operations Teams | Jesel Cura",
+    description: "CRM workflow cleanup for cleaner records, better ownership, reliable follow-ups, lifecycle visibility, handoffs, and customer success operations.",
+    h1: "CRM Workflow Cleanup for Customer Success and Operations Teams",
+    eyebrow: "CRM workflow cleanup",
+    path: "/crm-workflow-cleanup",
+    hero: "Cleaner records, better ownership, reliable follow-ups, and lifecycle visibility for teams that need to trust what the CRM says.",
+  },
+  "support-operations-consulting": {
+    title: "Support Operations Consulting for Lean Teams | Jesel Cura",
+    description: "Support operations consulting for inbox flows, ticket routing, escalation paths, response consistency, macros, SOPs, and support documentation.",
+    h1: "Support Operations Consulting for Lean Teams",
+    eyebrow: "support operations consultant",
+    path: "/support-operations-consulting",
+    hero: "Inbox flows, ticket routing, escalation paths, response consistency, and support documentation for teams that want customers to get clearer answers faster.",
+  },
+  "ecommerce-operations-consultant": {
+    title: "Ecommerce Operations Consultant for Growing Teams | Jesel Cura",
+    description: "Ecommerce operations consulting for back-office workflows, support operations, customer communication, fulfillment handoffs, SOPs, and process documentation.",
+    h1: "Ecommerce Operations Consultant for Growing Teams",
+    eyebrow: "ecommerce operations consultant",
+    path: "/ecommerce-operations-consultant",
+    hero: "Back-office workflows, support operations, customer communication, fulfillment handoffs, and process documentation for growing ecommerce teams.",
+  },
+};
+
+const baseForServicePage: Record<string, keyof typeof dedicatedPages> = {
+  "fractional-customer-success-manager": "fractional-customer-success-consultant",
+  "shopify-operations-support": "shopify-ecommerce-operations-support",
+  "customer-onboarding-workflows": "customer-onboarding-workflow-cleanup",
+  "sop-consulting": "support-sops-crm-workflow-improvements",
+  "crm-workflow-cleanup": "support-sops-crm-workflow-improvements",
+  "support-operations-consulting": "support-sops-crm-workflow-improvements",
+  "ecommerce-operations-consultant": "shopify-ecommerce-operations-support",
+};
+
+Object.entries(servicePageOverrides).forEach(([slug, overrides]) => {
+  const base = dedicatedPages[baseForServicePage[slug]];
+  dedicatedPages[slug] = { ...base, ...overrides };
+});
+
+
 const legacyPages = {
   "customer-onboarding-consultant": { title: "Customer Onboarding Consultant for SaaS & Service Teams | Jesel Cura", description: "Improve onboarding workflows, welcome sequences, customer handoffs, documentation, and activation steps with practical customer onboarding consulting.", h1: "Customer Onboarding Consultant for Smoother Customer Handoffs", keyword: "customer onboarding consultant", focus: "Improving onboarding workflows, welcome sequences, customer handoffs, documentation, and activation steps." },
   "support-operations-consultant": { title: "Support Operations Consultant for SaaS & Ecommerce Teams | Jesel Cura", description: "Support operations consulting for cleaner helpdesk workflows, response processes, macros, SOPs, escalation paths, and support quality.", h1: "Support Operations Consultant for Cleaner, Faster Customer Support", keyword: "support operations consultant", focus: "Improving helpdesk workflows, response processes, macros, SOPs, escalation paths, and support quality." },

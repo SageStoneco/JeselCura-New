@@ -1,28 +1,29 @@
 export const SITE_URL = 'https://www.jeselcura.me';
 
-export const HOMEPAGE_TITLE = 'Fractional Customer Success Manager for SaaS & Shopify | Jesel Cura';
-export const HOMEPAGE_DESCRIPTION = 'Fractional customer success manager and operations consultant helping SaaS, Shopify, and service-based teams improve onboarding, support workflows, CRM systems, SOPs, retention, and customer operations.';
+export const HOMEPAGE_TITLE = 'Fractional Customer Success Consultant for SaaS & Shopify | Jesel Cura';
+export const HOMEPAGE_DESCRIPTION = 'Fractional customer success and operations support for SaaS, Shopify, and ecommerce teams. Improve onboarding, support workflows, SOPs, CRM visibility, and retention systems.';
 
 export const canonicalRoutes = [
   '/',
   '/services',
-  '/about',
+  '/operations-audit',
+  '/case-studies',
   '/experience',
+  '/about',
   '/faq',
   '/contact',
-  '/case-studies',
-  '/operations-audit',
   '/blog',
-  '/fractional-customer-success-consultant',
-  '/customer-success-operations-consultant',
-  '/shopify-ecommerce-operations-support',
-  '/customer-onboarding-consultant',
-  '/customer-onboarding-workflow-cleanup',
-  '/support-operations-consultant',
-  '/support-sops-crm-workflow-improvements',
-  '/sop-consultant',
-  '/customer-retention-consultant',
+  '/fractional-customer-success-manager',
   '/shopify-operations-support',
+  '/customer-onboarding-workflows',
+  '/sop-consulting',
+  '/crm-workflow-cleanup',
+  '/support-operations-consulting',
+  '/ecommerce-operations-consultant',
+  '/blog/build-sops-that-help-your-team-scale',
+  '/blog/operating-rhythms-for-remote-teams',
+  '/blog/real-estate-operations-reduce-friction',
+  '/blog/ecommerce-back-office-operations',
   '/blog/improve-saas-customer-onboarding',
   '/blog/shopify-customer-support-workflow-checklist',
   '/case-studies/saas-onboarding-workflow-case-study',
