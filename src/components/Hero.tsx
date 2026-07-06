@@ -19,7 +19,7 @@ export function Hero() {
           <p className="eyebrow max-w-full break-words leading-6 sm:max-w-2xl">
             Fractional customer success consultant for SaaS and ecommerce operations
           </p>
-          <h1 className="mt-5 max-w-full break-words text-[clamp(2.65rem,7vw,6rem)] leading-none tracking-[-0.038em] text-charcoal sm:max-w-4xl">
+          <h1 className="mt-5 max-w-full break-words text-[clamp(2.35rem,5.8vw,4.9rem)] leading-[1.02] tracking-[-0.034em] text-charcoal sm:max-w-4xl">
             Calmer customer operations for lean SaaS, Shopify, and ecommerce teams
           </h1>
           <p className="mt-6 max-w-full break-words text-base leading-7 text-charcoal/74 md:max-w-2xl md:text-lg md:leading-8">
