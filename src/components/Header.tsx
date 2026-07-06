@@ -17,7 +17,7 @@ export function Header() {
 
         <nav className="hidden items-center gap-5 lg:flex" aria-label="Primary navigation">
           {navLinks.map((link) => (
-            <Link key={link.href} href={link.href} className="text-[0.94rem] font-bold text-charcoal/72 transition-colors hover:text-charcoal">
+            <Link key={link.href} href={link.href} className="text-[0.92rem] font-semibold text-charcoal/72 transition-colors hover:text-charcoal">
               {link.label}
             </Link>
           ))}
@@ -45,7 +45,7 @@ export function Header() {
         <div className="border-t border-[var(--border)] bg-cream lg:hidden">
           <nav className="container-shell grid gap-1 py-3" aria-label="Mobile navigation">
             {navLinks.map((link) => (
-              <Link key={link.href} href={link.href} onClick={() => setOpen(false)} className="rounded-[12px] px-3 py-2.5 text-base font-bold text-charcoal/80 hover:bg-sage-soft">
+              <Link key={link.href} href={link.href} onClick={() => setOpen(false)} className="rounded-[12px] px-3 py-2.5 text-base font-semibold text-charcoal/80 hover:bg-sage-soft">
                 {link.label}
               </Link>
             ))}

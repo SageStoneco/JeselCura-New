@@ -14,7 +14,7 @@ export function Footer() {
           </p>
         </div>
         <div>
-          <h2 className="text-base font-extrabold">Explore</h2>
+          <h2 className="text-base font-bold tracking-[-0.02em]">Explore</h2>
           <ul className="mt-4 grid gap-2.5 text-[0.96rem] font-semibold text-charcoal/68">
             {navLinks.map((link) => (
               <li key={link.href}>
@@ -26,7 +26,7 @@ export function Footer() {
           </ul>
         </div>
         <div>
-          <h2 className="text-base font-extrabold">Priority services</h2>
+          <h2 className="text-base font-bold tracking-[-0.02em]">Priority services</h2>
           <ul className="mt-4 grid gap-2.5 text-[0.96rem] font-semibold text-charcoal/68">
             {services.slice(0, 5).map((service) => (
               <li key={service.slug}>
@@ -38,7 +38,7 @@ export function Footer() {
           </ul>
         </div>
         <div>
-          <h2 className="text-base font-extrabold">Get in touch</h2>
+          <h2 className="text-base font-bold tracking-[-0.02em]">Get in touch</h2>
           <ul className="mt-4 grid gap-2.5 text-[0.96rem] font-semibold text-charcoal/68">
             <li>
               <a href={`mailto:${contactInfo.email}`} className="hover:text-charcoal">

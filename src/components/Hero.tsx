@@ -2,15 +2,24 @@ import Image from "next/image";
 import Link from "next/link";
 import { brand } from "@/content/site";
 
+const trustPoints = [
+  "Customer success operations",
+  "Shopify and ecommerce workflows",
+  "SOPs and handoffs",
+  "Support team consistency",
+  "Founder-led operations relief",
+];
+
 export function Hero() {
   return (
-    <section className="overflow-hidden border-b border-[var(--border)] bg-[linear-gradient(135deg,#f7f2e8_0%,#fffaf0_48%,#dfe5d8_100%)]">
-      <div className="container-shell grid min-h-[calc(100dvh-64px)] items-center gap-9 py-10 lg:grid-cols-[1.05fr_0.95fr] lg:py-12">
-        <div className="min-w-0">
+    <section className="relative overflow-hidden border-b border-[var(--border)] bg-[linear-gradient(135deg,#f7f2e8_0%,#fffaf0_46%,#dfe5d8_100%)]">
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-36 bg-[linear-gradient(180deg,rgba(255,250,240,0.88),rgba(255,250,240,0))]" />
+      <div className="container-shell grid min-h-[calc(100dvh-64px)] items-center gap-8 py-9 lg:grid-cols-[1.02fr_0.98fr] lg:py-10">
+        <div className="hero-reveal min-w-0">
           <p className="eyebrow max-w-full break-words leading-6 sm:max-w-2xl">
             Fractional customer success consultant for SaaS and ecommerce operations
           </p>
-          <h1 className="mt-5 max-w-full break-words text-[clamp(2.35rem,10vw,5rem)] leading-[1.02] text-charcoal sm:max-w-4xl">
+          <h1 className="mt-5 max-w-full break-words text-[clamp(2.65rem,7vw,6rem)] leading-none tracking-[-0.038em] text-charcoal sm:max-w-4xl">
             Calmer customer operations for lean SaaS, Shopify, and ecommerce teams
           </h1>
           <p className="mt-6 max-w-full break-words text-base leading-7 text-charcoal/74 md:max-w-2xl md:text-lg md:leading-8">
@@ -24,20 +33,33 @@ export function Hero() {
               Compare Services
             </Link>
           </div>
-        </div>
-        <div className="relative mx-auto w-full max-w-[500px]">
-          <div className="surface overflow-hidden p-3 shadow-[0_34px_100px_rgba(41,43,37,0.16)]">
-            <Image
-              src={brand.portrait}
-              alt="Jesel Cura professional portrait"
-              width={900}
-              height={1125}
-              priority
-              className="aspect-[4/5] w-full rounded-[12px] object-cover object-[50%_34%]"
-            />
+          <div className="hero-reveal-delay-1 mt-7 rounded-[18px] border border-white/70 bg-cream/58 p-3 shadow-[0_22px_70px_rgba(41,43,37,0.08)] backdrop-blur-md">
+            <div className="flex flex-wrap gap-2">
+              {trustPoints.map((point) => (
+                <span key={point} className="rounded-full border border-[var(--border)] bg-white/46 px-3 py-2 text-sm font-semibold leading-none text-charcoal/76">
+                  {point}
+                </span>
+              ))}
+            </div>
           </div>
-          <div className="surface absolute -bottom-5 left-4 max-w-[280px] border-gold/40 p-4 text-sm font-bold leading-6 text-charcoal/78 sm:left-8">
-            Practical customer success and operations support for founder-led teams.
+        </div>
+        <div className="hero-reveal hero-reveal-delay-2 relative mx-auto w-full max-w-[470px] lg:max-w-[520px]">
+          <div className="absolute -left-4 top-8 h-36 w-36 rounded-full bg-sage-soft/70 blur-3xl" />
+          <div className="absolute -right-6 bottom-10 h-40 w-40 rounded-full bg-gold/16 blur-3xl" />
+          <div className="relative rounded-[26px] border border-white/70 bg-cream/62 p-3 shadow-[0_34px_100px_rgba(41,43,37,0.14)] backdrop-blur-md sm:p-4">
+            <div className="rounded-[20px] border border-[var(--border)] bg-white/42 p-2">
+              <Image
+                src={brand.portrait}
+                alt="Jesel Cura professional portrait"
+                width={900}
+                height={1125}
+                priority
+                className="aspect-[4/5] w-full rounded-[16px] object-cover object-[50%_33%]"
+              />
+            </div>
+            <div className="absolute bottom-5 left-5 max-w-[270px] rounded-[16px] border border-white/68 bg-cream/78 p-4 text-sm font-bold leading-6 text-charcoal/78 shadow-[0_18px_50px_rgba(41,43,37,0.12)] backdrop-blur-md sm:bottom-7 sm:left-7">
+              Practical customer success and operations support for founder-led teams.
+            </div>
           </div>
         </div>
       </div>
