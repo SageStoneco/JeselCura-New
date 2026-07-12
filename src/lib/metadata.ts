@@ -27,6 +27,12 @@ export function createMetadata({
     description,
     alternates: { canonical: url },
     robots: noindex ? { index: false, follow: false } : { index: true, follow: true },
+    icons: {
+      icon: [{ url: "/favicon.ico", sizes: "any" }],
+      shortcut: ["/favicon.ico"],
+      apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],
+    },
+    manifest: "/site.webmanifest",
     openGraph: {
       title,
       description,
