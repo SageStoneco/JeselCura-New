@@ -146,7 +146,7 @@ textarea {
 .surface {
   border: 1px solid var(--border);
   border-radius: 14px;
-  background: rgba(255, 250, 240, 0.88);
+  background: rgba(255, 255, 255, 0.88);
   box-shadow: var(--shadow-soft);
 }
 
@@ -172,7 +172,7 @@ textarea {
 }
 
 .button:focus-visible {
-  outline: 3px solid rgba(173, 136, 76, 0.38);
+  outline: 3px solid rgba(79, 124, 134, 0.40);
   outline-offset: 3px;
 }
 
@@ -183,8 +183,8 @@ textarea {
 }
 
 .button-secondary {
-  border-color: rgba(41, 43, 37, 0.2);
-  background: rgba(255, 250, 240, 0.78);
+  border-color: rgba(46, 49, 51, 0.2);
+  background: rgba(255, 255, 255, 0.78);
   color: var(--foreground);
 }
 
@@ -309,7 +309,7 @@ textarea {
   font-weight: 800;
   color: var(--foreground);
   text-decoration-line: underline;
-  text-decoration-color: rgba(143, 155, 122, 0.58);
+  text-decoration-color: rgba(79, 124, 134, 0.58);
   text-decoration-thickness: 2px;
   text-underline-offset: 4px;
 }

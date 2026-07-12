@@ -5,7 +5,7 @@ import { primaryServices } from "@/content/services";
 
 export function Footer() {
   return (
-    <footer className="border-t border-[var(--border)] bg-[#eee8dc]">
+    <footer className="border-t border-[var(--border)] bg-[#eef1f0]">
       <div className="container-shell grid gap-10 py-16 md:grid-cols-2 lg:grid-cols-[1.25fr_0.9fr_1fr_1fr]">
         <div>
           <Image src={brand.wordmark} alt="Jesel Cura logo" width={220} height={52} className="h-10 w-auto object-contain" />

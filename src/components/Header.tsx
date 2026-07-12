@@ -23,7 +23,7 @@ export function Header() {
                 <Link href={link.href} className="font-semibold text-charcoal/74 transition-colors hover:text-charcoal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold">
                   {link.label}
                 </Link>
-                <div className="invisible absolute left-1/2 top-full z-50 mt-4 w-[360px] -translate-x-1/2 rounded-[18px] border border-[var(--border)] bg-cream p-3 opacity-0 shadow-[0_28px_80px_rgba(41,43,37,0.16)] transition group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+                <div className="invisible absolute left-1/2 top-full z-50 mt-4 w-[360px] -translate-x-1/2 rounded-[18px] border border-[var(--border)] bg-cream p-3 opacity-0 shadow-[0_28px_80px_rgba(46,49,51,0.16)] transition group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
                   <div className="grid gap-1">
                     {primaryServices.map((service) => (
                       <Link key={service.slug} href={`/${service.slug}`} className="rounded-[12px] px-3 py-3 hover:bg-sage-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold">
