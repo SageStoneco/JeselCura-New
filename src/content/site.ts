@@ -34,21 +34,21 @@ export const navLinks = [
 export const pageMetadata = {
   home: {
     path: "/",
-    title: "Fractional Customer Success Consultant for SaaS & Shopify | Jesel Cura",
+    title: "Fractional Customer Success Consultant | Jesel Cura",
     description:
-      "Fractional customer success and operations support for SaaS, Shopify, and ecommerce teams. Improve onboarding, support workflows, SOPs, CRM visibility, and retention systems.",
+      "Customer success and operations support for SaaS, Shopify, and ecommerce teams improving onboarding, SOPs, CRM visibility, and retention workflows.",
   },
   services: {
     path: "/services",
-    title: "Customer Success & Operations Consulting Services | Jesel Cura",
+    title: "Customer Success Operations Services | Jesel Cura",
     description:
-      "Explore customer success and operations consulting services for SaaS, Shopify, and ecommerce teams, including operations audits, onboarding workflows, SOPs, CRM cleanup, and support operations.",
+      "Explore operations audits, onboarding workflows, SOP documentation, CRM cleanup, Shopify support workflows, and fractional CS support.",
   },
   operationsAudit: {
     path: "/operations-audit",
-    title: "Customer Success Operations Audit for SaaS & Ecommerce | Jesel Cura",
+    title: "SaaS and Ecommerce Operations Audit | Jesel Cura",
     description:
-      "Identify gaps in customer onboarding, support workflows, SOPs, CRM visibility, escalation paths, ownership, and retention follow-through with a focused operations audit.",
+      "Find gaps in onboarding, support workflows, SOPs, CRM visibility, escalation paths, ownership, and retention follow-through.",
   },
   caseStudies: {
     path: "/case-studies",
@@ -60,13 +60,13 @@ export const pageMetadata = {
     path: "/experience",
     title: "Customer Success & Operations Experience | Jesel Cura",
     description:
-      "Explore Jesel Cura’s experience across customer success, ecommerce operations, onboarding workflows, SOP documentation, CRM organization, and remote team support.",
+      "Explore Jesel Cura's experience in customer success, ecommerce operations, onboarding workflows, SOP documentation, CRM, and remote support.",
   },
   about: {
     path: "/about",
     title: "About Jesel Cura | Customer Success & Operations Consultant",
     description:
-      "Learn about Jesel Cura, a fractional customer success and operations consultant helping SaaS, Shopify, ecommerce, service-based, and real estate teams build clearer workflows.",
+      "Learn about Jesel Cura, a fractional customer success and operations consultant helping SaaS, Shopify, ecommerce, service, and real estate teams.",
   },
   faq: {
     path: "/faq",
@@ -82,11 +82,14 @@ export const pageMetadata = {
   },
   blog: {
     path: "/blog",
-    title: "Customer Success Operations Blog for SaaS & Ecommerce | Jesel Cura",
+    title: "Customer Success Operations Blog | Jesel Cura",
     description:
       "Practical articles on SaaS onboarding, customer success operations, SOPs, Shopify support workflows, CRM cleanup, and retention for lean teams.",
   },
 };
+
+export const homepageAnswer =
+  "Jesel Cura helps lean SaaS, Shopify, and ecommerce teams make customer operations easier to run. The work focuses on onboarding workflows, support handoffs, SOPs, CRM visibility, customer communication, and recurring routines that affect retention and customer experience. Teams usually need this support when founders still own too much customer follow-up, support answers vary by teammate, onboarding depends on memory, or customer status is hard to see inside existing tools. Jesel starts by identifying the bottleneck, mapping how work moves today, and turning repeated tasks into practical systems the team can maintain. That can include cleaner checklists, customer templates, escalation paths, CRM views, support macros, documentation rhythms, owner-ready reporting, and weekly clarity. The result is calmer execution: clearer ownership, better follow-up, cleaner documentation, and customer-facing workflows that can scale without immediately adding another full-time role.";
 
 export const trustPoints = [
   "Customer success operations",

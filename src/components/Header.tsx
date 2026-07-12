@@ -10,8 +10,8 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-[var(--border)] bg-ivory/90 backdrop-blur-md">
-      <div className="container-shell flex h-16 items-center justify-between gap-4">
-        <Link href="/" aria-label="Jesel Cura home" className="flex shrink-0 items-center">
+      <div className="container-shell flex min-h-16 items-center justify-between gap-4 py-2">
+        <Link href="/" aria-label="Jesel Cura home" className="flex min-h-12 shrink-0 items-center">
           <Image src={brand.wordmark} alt="Jesel Cura logo" width={210} height={50} priority className="h-9 w-auto object-contain sm:h-10" />
         </Link>
 
@@ -31,7 +31,7 @@ export function Header() {
           </div>
           <button
             type="button"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-[12px] border border-[var(--border)] bg-cream text-charcoal lg:hidden"
+            className="inline-flex h-12 w-12 items-center justify-center rounded-[14px] border border-[var(--border)] bg-cream text-charcoal lg:hidden"
             aria-label="Open menu"
             aria-expanded={open}
             onClick={() => setOpen((value) => !value)}

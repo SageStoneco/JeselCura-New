@@ -17,8 +17,8 @@ export async function generateMetadata({ params }: PageProps) {
   const post = getPost(slug);
   if (!post) return {};
   return createMetadata({
-    title: `${post.title} | Jesel Cura`,
-    description: post.excerpt,
+    title: post.metadataTitle ?? `${post.title} | Jesel Cura`,
+    description: post.metadataDescription ?? post.excerpt,
     path: `/blog/${post.slug}`,
     type: "article",
   });

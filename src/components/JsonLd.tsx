@@ -14,6 +14,15 @@ type JsonLdProps = {
   breadcrumbs?: Crumb[];
 };
 
+const organization = {
+  "@type": "Organization",
+  "@id": `${site.url}/#organization`,
+  name: site.name,
+  url: `${site.url}/`,
+  email: contactInfo.email,
+  sameAs: [contactInfo.linkedin],
+};
+
 const person = {
   "@type": "Person",
   "@id": `${site.url}/#person`,
@@ -42,7 +51,7 @@ const website = {
   name: site.name,
   url: `${site.url}/`,
   description: site.description,
-  publisher: { "@id": `${site.url}/#person` },
+  publisher: { "@id": `${site.url}/#organization` },
 };
 
 const professionalService = {
@@ -52,9 +61,22 @@ const professionalService = {
   url: `${site.url}/`,
   description: site.description,
   founder: { "@id": `${site.url}/#person` },
+  provider: { "@id": `${site.url}/#organization` },
   areaServed: "Worldwide",
   serviceType: ["Customer Success Operations", "Operations Audit", "Shopify Operations Support", "Fractional Customer Success Consulting"],
 };
+
+function webPageSchema(path: string, title?: string) {
+  return {
+    "@type": "WebPage",
+    "@id": `${absoluteUrl(path)}#webpage`,
+    url: absoluteUrl(path),
+    name: title ?? site.name,
+    isPartOf: { "@id": `${site.url}/#website` },
+    about: { "@id": `${site.url}/#professional-service` },
+    publisher: { "@id": `${site.url}/#organization` },
+  };
+}
 
 function faqSchema(items: FaqItem[]) {
   return {
@@ -79,10 +101,10 @@ function breadcrumbSchema(crumbs: Crumb[]) {
   };
 }
 
-export function JsonLd({ variant = "home", path = "/", title, description, faqItems, breadcrumbs }: JsonLdProps) {
-  const graph: object[] = [];
+export function JsonLd({ variant = "home", path, title, description, faqItems, breadcrumbs }: JsonLdProps) {
+  const pagePath = breadcrumbs?.at(-1)?.path ?? path ?? "/";
+  const graph: object[] = [website, organization, person, professionalService, webPageSchema(pagePath, title)];
 
-  if (variant === "home") graph.push(website, person, professionalService);
   if (variant === "faq") graph.push(faqSchema(faqItems ?? siteFaqItems));
   if (variant === "caseStudies") {
     graph.push({
@@ -100,13 +122,20 @@ export function JsonLd({ variant = "home", path = "/", title, description, faqIt
       },
     });
   }
-  if (variant === "contact") graph.push({ "@type": "ContactPage", name: "Book a Discovery Call | Jesel Cura", url: absoluteUrl(path), about: { "@id": `${site.url}/#professional-service` } });
+  if (variant === "contact") {
+    graph.push({
+      "@type": "ContactPage",
+      name: "Book a Discovery Call | Jesel Cura",
+      url: absoluteUrl(pagePath),
+      about: { "@id": `${site.url}/#professional-service` },
+    });
+  }
   if (variant === "service") {
     graph.push({
       "@type": "Service",
       name: title,
       description,
-      url: absoluteUrl(path),
+      url: absoluteUrl(pagePath),
       provider: { "@id": `${site.url}/#professional-service` },
       areaServed: "Worldwide",
       serviceType: title,

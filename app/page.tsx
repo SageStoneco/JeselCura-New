@@ -6,7 +6,7 @@ import { SectionReveal } from "@/components/SectionReveal";
 import { ServiceCard } from "@/components/ServiceCard";
 import { caseStudies } from "@/content/case-studies";
 import { blogPosts } from "@/content/blog";
-import { audiences, pageMetadata, whyItWorks, workStarts } from "@/content/site";
+import { audiences, homepageAnswer, pageMetadata, whyItWorks, workStarts } from "@/content/site";
 import { services } from "@/content/services";
 import { createMetadata } from "@/lib/metadata";
 
@@ -23,6 +23,7 @@ export default function HomePage() {
           <SectionReveal>
             <p className="eyebrow">Service discovery</p>
             <h2 className="mt-3 max-w-3xl text-[clamp(2rem,4vw,4rem)] leading-none tracking-[-0.04em]">Choose the support path that fits the bottleneck</h2>
+            <p className="mt-6 max-w-3xl text-lg leading-8 text-charcoal/72">{homepageAnswer}</p>
           </SectionReveal>
           <div className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
             {services.slice(0, 4).map((service) => (

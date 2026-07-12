@@ -5,3 +5,5 @@ tsconfig.tsbuildinfo
 .DS_Store
 .env
 .env.*
+.seo-cache/
+seo-audit-output/

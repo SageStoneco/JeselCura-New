@@ -1,7 +1,7 @@
 export const SITE_URL = 'https://www.jeselcura.me';
 
-export const HOMEPAGE_TITLE = 'Fractional Customer Success Consultant for SaaS & Shopify | Jesel Cura';
-export const HOMEPAGE_DESCRIPTION = 'Fractional customer success and operations support for SaaS, Shopify, and ecommerce teams. Improve onboarding, support workflows, SOPs, CRM visibility, and retention systems.';
+export const HOMEPAGE_TITLE = 'Fractional Customer Success Consultant | Jesel Cura';
+export const HOMEPAGE_DESCRIPTION = 'Customer success and operations support for SaaS, Shopify, and ecommerce teams improving onboarding, SOPs, CRM visibility, and retention workflows.';
 
 export const canonicalRoutes = [
   '/',
@@ -33,5 +33,5 @@ export const canonicalRoutes = [
 export const canonical = (path) => `${SITE_URL}${path === '/' ? '/' : path}`;
 
 export function sitemapXml(paths = canonicalRoutes) {
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${paths.map((path) => `  <url>\n    <loc>${canonical(path)}</loc>\n    <changefreq>monthly</changefreq>\n    <priority>${path === '/' ? '1.0' : path === '/services' ? '0.9' : '0.8'}</priority>\n  </url>`).join('\n')}\n</urlset>\n`;
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${paths.map((path) => `  <url>\n    <loc>${canonical(path)}</loc>\n  </url>`).join('\n')}\n</urlset>\n`;
 }

@@ -17,9 +17,9 @@ export const services: ServicePage[] = [
     slug: "fractional-customer-success-manager",
     title: "Fractional Customer Success Manager for Lean SaaS & Ecommerce Teams",
     shortTitle: "Fractional CS Leadership",
-    metadataTitle: "Fractional Customer Success Manager for Lean SaaS & Ecommerce Teams | Jesel Cura",
+    metadataTitle: "Fractional Customer Success Manager | Jesel Cura",
     description:
-      "Ongoing fractional customer success manager support for SaaS, Shopify, and ecommerce teams that need onboarding, support operations, SOPs, CRM visibility, and retention routines without hiring full time.",
+      "Ongoing customer success support for SaaS, Shopify, and ecommerce teams that need onboarding, SOPs, CRM visibility, and retention routines.",
     eyebrow: "Fractional customer success manager",
     bestFor: "Lean teams that need ongoing customer success and operations support without another full-time hire.",
     summary:
@@ -33,9 +33,9 @@ export const services: ServicePage[] = [
     slug: "customer-success-operations-consultant",
     title: "Customer Success Operations Consultant for Workflow and Systems Cleanup",
     shortTitle: "CS Operations Consulting",
-    metadataTitle: "Customer Success Operations Consultant for SaaS & Ecommerce | Jesel Cura",
+    metadataTitle: "Customer Success Operations Consultant | Jesel Cura",
     description:
-      "Customer success operations consulting focused on lifecycle architecture, process mapping, CRM workflows, documentation, escalation design, reporting routines, and customer handoff structure.",
+      "Customer success operations consulting for lifecycle design, process mapping, CRM workflows, SOPs, escalation paths, reporting, and handoffs.",
     eyebrow: "Customer success operations consultant",
     bestFor: "Teams that need better systems, workflows, tooling, ownership, and operational design before customer work can scale.",
     summary:
@@ -48,9 +48,9 @@ export const services: ServicePage[] = [
     slug: "shopify-operations-support",
     title: "Shopify Operations Support for Growing Ecommerce Teams",
     shortTitle: "Shopify Operations Support",
-    metadataTitle: "Shopify Operations Support for Growing Ecommerce Teams | Jesel Cura",
+    metadataTitle: "Shopify Operations Support | Jesel Cura",
     description:
-      "Shopify operations support for support workflows, order and customer handoffs, inbox organization, repeatable support processes, SOPs, and customer experience operations.",
+      "Shopify operations support for order handoffs, inbox organization, repeatable support processes, SOPs, and customer experience operations.",
     eyebrow: "Shopify operations support",
     bestFor: "Shopify and ecommerce teams managing growing support volume and order-related customer questions.",
     summary:
@@ -93,7 +93,7 @@ export const services: ServicePage[] = [
     slug: "crm-workflow-cleanup",
     title: "CRM Workflow Cleanup for Customer Success and Operations Teams",
     shortTitle: "CRM Workflow Cleanup",
-    metadataTitle: "CRM Workflow Cleanup for Customer Success and Operations Teams | Jesel Cura",
+    metadataTitle: "CRM Workflow Cleanup for CS Teams | Jesel Cura",
     description:
       "CRM workflow cleanup for cleaner records, better ownership, reliable follow-ups, lifecycle visibility, handoffs, and customer success operations.",
     eyebrow: "CRM workflow cleanup",
@@ -123,7 +123,7 @@ export const services: ServicePage[] = [
     slug: "ecommerce-operations-consultant",
     title: "Ecommerce Operations Consultant for Growing Teams",
     shortTitle: "Ecommerce Operations Consultant",
-    metadataTitle: "Ecommerce Operations Consultant for Growing Teams | Jesel Cura",
+    metadataTitle: "Ecommerce Operations Consultant | Jesel Cura",
     description:
       "Ecommerce operations consulting for back-office workflows, support operations, customer communication, fulfillment handoffs, SOPs, and process documentation.",
     eyebrow: "Ecommerce operations consultant",
@@ -138,9 +138,9 @@ export const services: ServicePage[] = [
     slug: "operations-audit",
     title: "Customer Success and Operations Audit",
     shortTitle: "Operations Audit",
-    metadataTitle: "Customer Success Operations Audit for SaaS & Ecommerce | Jesel Cura",
+    metadataTitle: "SaaS and Ecommerce Operations Audit | Jesel Cura",
     description:
-      "Identify gaps in customer onboarding, support workflows, SOPs, CRM visibility, escalation paths, ownership, and retention follow-through with a focused operations audit.",
+      "Find gaps in onboarding, support workflows, SOPs, CRM visibility, escalation paths, ownership, and retention follow-through.",
     eyebrow: "Operations audit",
     bestFor: "Teams that know something is slowing down onboarding, support, or internal workflows but need clarity on what to fix first.",
     summary:

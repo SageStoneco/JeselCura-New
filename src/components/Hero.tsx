@@ -14,12 +14,12 @@ export function Hero() {
   return (
     <section className="relative overflow-hidden border-b border-[var(--border)] bg-[linear-gradient(135deg,#f7f2e8_0%,#fffaf0_46%,#dfe5d8_100%)]">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-36 bg-[linear-gradient(180deg,rgba(255,250,240,0.88),rgba(255,250,240,0))]" />
-      <div className="container-shell grid min-h-[calc(100dvh-64px)] items-center gap-8 py-9 lg:grid-cols-[1.02fr_0.98fr] lg:py-10">
+      <div className="container-shell grid items-center gap-8 py-9 sm:py-10 lg:min-h-[calc(100dvh-64px)] lg:grid-cols-[1.02fr_0.98fr] lg:py-10">
         <div className="hero-reveal min-w-0">
           <p className="eyebrow max-w-full break-words leading-6 sm:max-w-2xl">
             Fractional customer success consultant for SaaS and ecommerce operations
           </p>
-          <h1 className="mt-5 max-w-full break-words text-[clamp(2.35rem,5.8vw,4.9rem)] leading-[1.02] tracking-[-0.034em] text-charcoal sm:max-w-4xl">
+          <h1 className="mt-5 max-w-full break-words pb-1 text-[clamp(2.2rem,5.2vw,4.65rem)] leading-[1.05] tracking-normal text-charcoal sm:max-w-4xl lg:leading-[1.02]">
             Calmer customer operations for lean SaaS, Shopify, and ecommerce teams
           </h1>
           <p className="mt-6 max-w-full break-words text-base leading-7 text-charcoal/74 md:max-w-2xl md:text-lg md:leading-8">
@@ -54,6 +54,8 @@ export function Hero() {
                 width={900}
                 height={1125}
                 priority
+                quality={72}
+                sizes="(min-width: 1024px) 38vw, 92vw"
                 className="aspect-[4/5] w-full rounded-[16px] object-cover object-[50%_33%]"
               />
             </div>

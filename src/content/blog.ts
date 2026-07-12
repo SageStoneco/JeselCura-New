@@ -1,6 +1,8 @@
 export type BlogPost = {
   slug: string;
   title: string;
+  metadataTitle?: string;
+  metadataDescription?: string;
   category: string;
   date: string;
   readTime: string;
@@ -118,6 +120,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "real-estate-operations-reduce-friction",
     title: "How Real Estate Operations Teams Can Reduce Friction",
+    metadataTitle: "Reduce Real Estate Operations Friction | Jesel Cura",
     category: "Real estate operations",
     date: "July 5, 2026",
     readTime: "7 min read",
@@ -174,6 +177,7 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "ecommerce-back-office-operations",
     title: "Ecommerce Back-Office Operations: What to Clean Up Before Scaling",
+    metadataTitle: "Ecommerce Back-Office Operations Cleanup | Jesel Cura",
     category: "Ecommerce operations",
     date: "July 5, 2026",
     readTime: "7 min read",
@@ -229,6 +233,9 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "improve-saas-customer-onboarding",
     title: "How to Improve SaaS Customer Onboarding Without Adding More Tools",
+    metadataTitle: "Improve SaaS Customer Onboarding | Jesel Cura",
+    metadataDescription:
+      "Improve SaaS onboarding by clarifying ownership, checklists, customer communication, CRM stages, and activation workflows before adding tools.",
     category: "Customer success",
     date: "June 28, 2026",
     readTime: "9 min read",
@@ -285,6 +292,9 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "shopify-customer-support-workflow-checklist",
     title: "Shopify Customer Support Workflow Checklist for Small Ecommerce Teams",
+    metadataTitle: "Shopify Support Workflow Checklist | Jesel Cura",
+    metadataDescription:
+      "A Shopify support workflow checklist for small ecommerce teams improving SOPs, order issues, escalations, and post-purchase experience.",
     category: "Ecommerce operations",
     date: "June 28, 2026",
     readTime: "9 min read",

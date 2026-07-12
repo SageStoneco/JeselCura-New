@@ -15,7 +15,11 @@ export async function generateMetadata({ params }: PageProps) {
   const { slug } = await params;
   const study = getCaseStudy(slug);
   if (!study) return {};
-  return createMetadata({ title: `${study.title} | Jesel Cura`, description: study.excerpt, path: `/case-studies/${study.slug}` });
+  return createMetadata({
+    title: `${study.title} | Jesel Cura`,
+    description: study.metadataDescription ?? study.excerpt,
+    path: `/case-studies/${study.slug}`,
+  });
 }
 
 export default async function CaseStudyPage({ params }: PageProps) {

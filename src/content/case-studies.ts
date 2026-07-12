@@ -3,6 +3,7 @@ export type CaseStudy = {
   title: string;
   category: string;
   excerpt: string;
+  metadataDescription?: string;
   problem: string;
   changed: string[];
   outcome: string;
@@ -43,6 +44,8 @@ export const caseStudies: CaseStudy[] = [
     category: "Shopify operations support",
     excerpt:
       "A privacy-safe workflow example for a Shopify or ecommerce team improving order issue handling, support SOPs, post-purchase communication, and escalation workflows.",
+    metadataDescription:
+      "A privacy-safe Shopify workflow example for improving order issue handling, support SOPs, post-purchase communication, and escalations.",
     problem:
       "Shopify support operations were handled reactively across order issues, fulfillment questions, returns, payment exceptions, and customer updates.",
     changed: [
