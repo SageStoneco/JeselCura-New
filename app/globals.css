@@ -9,9 +9,8 @@
   --color-sage-soft: #dce6e8;
   --color-charcoal: #2e3133;
   --color-stone: #e7e2d9;
-  --color-gold: #4f7c86;
+  --color-gold: #3d626b;
   --color-sand: #d8c4a8;
-  --color-mist: #7fa3aa;
 }
 
 :root {
@@ -23,9 +22,8 @@
   --border: rgba(46, 49, 51, 0.14);
   --sage: #4f7c86;
   --sage-soft: #dce6e8;
-  --gold: #4f7c86;
+  --gold: #3d626b;
   --sand: #d8c4a8;
-  --mist: #7fa3aa;
   --shadow-soft: 0 22px 65px rgba(46, 49, 51, 0.1);
   --shadow-lift: 0 30px 90px rgba(46, 49, 51, 0.14);
   --text-hero: clamp(2.5rem, calc(1.75rem + 3.2vw), 4.25rem);
