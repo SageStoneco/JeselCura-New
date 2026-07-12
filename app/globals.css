@@ -3,27 +3,29 @@
 @theme {
   --font-sans: Inter, "Plus Jakarta Sans", system-ui, sans-serif;
   --font-heading: Sora, "Plus Jakarta Sans", Inter, system-ui, sans-serif;
-  --color-ivory: #f7f2e8;
-  --color-cream: #fffaf0;
-  --color-sage: #8f9b7a;
-  --color-sage-soft: #dfe5d8;
-  --color-charcoal: #292b25;
-  --color-stone: #cfc3b3;
-  --color-gold: #ad884c;
+  --color-ivory: #f7f5f1;
+  --color-cream: #ffffff;
+  --color-sage: #4f7c86;
+  --color-sage-soft: #dce6e8;
+  --color-charcoal: #2e3133;
+  --color-stone: #e7e2d9;
+  --color-gold: #3d626b;
+  --color-sand: #d8c4a8;
 }
 
 :root {
   color-scheme: light;
-  --background: #f7f2e8;
-  --foreground: #292b25;
-  --card: #fffaf0;
-  --muted: #6d6d62;
-  --border: rgba(41, 43, 37, 0.14);
-  --sage: #8f9b7a;
-  --sage-soft: #dfe5d8;
-  --gold: #ad884c;
-  --shadow-soft: 0 22px 65px rgba(41, 43, 37, 0.1);
-  --shadow-lift: 0 30px 90px rgba(41, 43, 37, 0.14);
+  --background: #f7f5f1;
+  --foreground: #2e3133;
+  --card: #ffffff;
+  --muted: #62655f;
+  --border: rgba(46, 49, 51, 0.14);
+  --sage: #4f7c86;
+  --sage-soft: #dce6e8;
+  --gold: #3d626b;
+  --sand: #d8c4a8;
+  --shadow-soft: 0 22px 65px rgba(46, 49, 51, 0.1);
+  --shadow-lift: 0 30px 90px rgba(46, 49, 51, 0.14);
   --text-hero: clamp(2.5rem, calc(1.75rem + 3.2vw), 4.25rem);
   --text-page-title: clamp(2.15rem, calc(1.5rem + 2.2vw), 3.2rem);
   --text-section-title: clamp(2.15rem, calc(1.45rem + 2.1vw), 3rem);
@@ -142,7 +144,7 @@ textarea {
 .surface {
   border: 1px solid var(--border);
   border-radius: 14px;
-  background: rgba(255, 250, 240, 0.88);
+  background: rgba(255, 255, 255, 0.88);
   box-shadow: var(--shadow-soft);
 }
 
@@ -168,19 +170,19 @@ textarea {
 }
 
 .button:focus-visible {
-  outline: 3px solid rgba(173, 136, 76, 0.38);
+  outline: 3px solid rgba(79, 124, 134, 0.40);
   outline-offset: 3px;
 }
 
 .button-primary {
-  background: var(--foreground);
-  color: var(--background);
-  box-shadow: 0 16px 34px rgba(41, 43, 37, 0.2);
+  background: var(--sage);
+  color: #ffffff;
+  box-shadow: 0 16px 34px rgba(79, 124, 134, 0.28);
 }
 
 .button-secondary {
-  border-color: rgba(41, 43, 37, 0.2);
-  background: rgba(255, 250, 240, 0.78);
+  border-color: rgba(46, 49, 51, 0.2);
+  background: rgba(255, 255, 255, 0.78);
   color: var(--foreground);
 }
 
@@ -189,7 +191,7 @@ textarea {
 }
 
 .section-soft {
-  background: #eee8dc;
+  background: #eef1f0;
 }
 
 .type-hero {
@@ -305,7 +307,7 @@ textarea {
   font-weight: 800;
   color: var(--foreground);
   text-decoration-line: underline;
-  text-decoration-color: rgba(143, 155, 122, 0.58);
+  text-decoration-color: rgba(79, 124, 134, 0.58);
   text-decoration-thickness: 2px;
   text-underline-offset: 4px;
 }

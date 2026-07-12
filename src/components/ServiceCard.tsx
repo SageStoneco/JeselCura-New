@@ -3,7 +3,7 @@ import type { ServicePage } from "@/content/services";
 
 export function ServiceCard({ service }: { service: ServicePage }) {
   return (
-    <article className="surface group flex h-full min-h-[330px] flex-col p-7 transition duration-200 hover:-translate-y-1 hover:border-sage hover:shadow-[0_32px_88px_rgba(41,43,37,0.14)]">
+    <article className="surface group flex h-full min-h-[330px] flex-col p-7 transition duration-200 hover:-translate-y-1 hover:border-sage hover:shadow-[0_32px_88px_rgba(46,49,51,0.14)]">
       <p className="type-fine inline-flex w-fit rounded-[999px] bg-sage-soft px-3 py-1 font-bold text-charcoal/76">{service.eyebrow}</p>
       <h3 className="type-card-title mt-5 text-charcoal">{service.shortTitle}</h3>
       <p className="type-card-body mt-4 flex-1 text-charcoal/72">{service.summary}</p>

@@ -11,7 +11,7 @@ export function CTA({
     <section className="section bg-charcoal text-ivory">
       <div className="container-shell grid gap-8 lg:grid-cols-[1fr_auto] lg:items-center">
         <div>
-          <p className="eyebrow text-gold">Next step</p>
+          <p className="eyebrow text-sand">Next step</p>
           <h2 className="type-section-title-compact mt-3 max-w-3xl">{title}</h2>
           <p className="type-body-lg mt-5 max-w-2xl text-ivory/76">{description}</p>
         </div>

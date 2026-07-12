@@ -13,7 +13,7 @@ export function Header() {
     <header className="sticky top-0 z-50 border-b border-[var(--border)] bg-ivory/90 backdrop-blur-md">
       <div className="container-shell flex min-h-16 items-center justify-between gap-4 py-2">
         <Link href="/" aria-label="Jesel Cura home" className="flex min-h-12 shrink-0 items-center">
-          <Image src={brand.wordmark} alt="Jesel Cura logo" width={210} height={50} priority className="h-9 w-auto object-contain sm:h-10" />
+          <Image src={brand.wordmark} alt="Jesel Cura logo" width={1800} height={480} priority className="h-9 w-auto object-contain sm:h-10" />
         </Link>
 
         <nav className="site-nav hidden items-center gap-5 lg:flex" aria-label="Primary navigation">
@@ -23,7 +23,7 @@ export function Header() {
                 <Link href={link.href} className="font-semibold text-charcoal/74 transition-colors hover:text-charcoal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold">
                   {link.label}
                 </Link>
-                <div className="invisible absolute left-1/2 top-full z-50 mt-4 w-[360px] -translate-x-1/2 rounded-[18px] border border-[var(--border)] bg-cream p-3 opacity-0 shadow-[0_28px_80px_rgba(41,43,37,0.16)] transition group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+                <div className="invisible absolute left-1/2 top-full z-50 mt-4 w-[360px] -translate-x-1/2 rounded-[18px] border border-[var(--border)] bg-cream p-3 opacity-0 shadow-[0_28px_80px_rgba(46,49,51,0.16)] transition group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
                   <div className="grid gap-1">
                     {primaryServices.map((service) => (
                       <Link key={service.slug} href={`/${service.slug}`} className="rounded-[12px] px-3 py-3 hover:bg-sage-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold">

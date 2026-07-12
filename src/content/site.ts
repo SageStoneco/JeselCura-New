@@ -16,8 +16,8 @@ export const contactInfo = {
 };
 
 export const brand = {
-  wordmark: "/jesel-cura-wordmark.svg",
-  monogram: "/jesel-cura-monogram.svg",
+  wordmark: "/brand/jesel-cura-logo-horizontal.png",
+  monogram: "/brand/jesel-cura-icon.png",
   portrait: "/images/jess-portrait.jpg",
   casualPortrait: "/images/jess-casual.jpg",
 };
@@ -141,6 +141,25 @@ export const workStarts = [
   {
     title: "Implement and adjust",
     body: "Create SOPs, templates, checklists, CRM views, and routines your team can maintain in the real workflow.",
+  },
+];
+
+export const calmSystemsFramework = [
+  {
+    title: "Diagnose friction",
+    body: "Find where recurring customer work is breaking down before adding more process or another tool.",
+  },
+  {
+    title: "Map recurring work and workflows",
+    body: "Trace the real onboarding, support, SOP, and handoff work around the systems your team already uses.",
+  },
+  {
+    title: "Prioritize practical systems",
+    body: "Decide which workflows, SOPs, and routines will relieve the most pressure first, without overbuilding.",
+  },
+  {
+    title: "Implement and adjust with the team",
+    body: "Build the systems inside your live workflow, then refine them with the people who run the work day to day.",
   },
 ];
 
