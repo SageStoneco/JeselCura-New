@@ -3,27 +3,31 @@
 @theme {
   --font-sans: Inter, "Plus Jakarta Sans", system-ui, sans-serif;
   --font-heading: Sora, "Plus Jakarta Sans", Inter, system-ui, sans-serif;
-  --color-ivory: #f7f2e8;
-  --color-cream: #fffaf0;
-  --color-sage: #8f9b7a;
-  --color-sage-soft: #dfe5d8;
-  --color-charcoal: #292b25;
-  --color-stone: #cfc3b3;
-  --color-gold: #ad884c;
+  --color-ivory: #f7f5f1;
+  --color-cream: #ffffff;
+  --color-sage: #4f7c86;
+  --color-sage-soft: #dce6e8;
+  --color-charcoal: #2e3133;
+  --color-stone: #e7e2d9;
+  --color-gold: #4f7c86;
+  --color-sand: #d8c4a8;
+  --color-mist: #7fa3aa;
 }
 
 :root {
   color-scheme: light;
-  --background: #f7f2e8;
-  --foreground: #292b25;
-  --card: #fffaf0;
-  --muted: #6d6d62;
-  --border: rgba(41, 43, 37, 0.14);
-  --sage: #8f9b7a;
-  --sage-soft: #dfe5d8;
-  --gold: #ad884c;
-  --shadow-soft: 0 22px 65px rgba(41, 43, 37, 0.1);
-  --shadow-lift: 0 30px 90px rgba(41, 43, 37, 0.14);
+  --background: #f7f5f1;
+  --foreground: #2e3133;
+  --card: #ffffff;
+  --muted: #62655f;
+  --border: rgba(46, 49, 51, 0.14);
+  --sage: #4f7c86;
+  --sage-soft: #dce6e8;
+  --gold: #4f7c86;
+  --sand: #d8c4a8;
+  --mist: #7fa3aa;
+  --shadow-soft: 0 22px 65px rgba(46, 49, 51, 0.1);
+  --shadow-lift: 0 30px 90px rgba(46, 49, 51, 0.14);
   --text-hero: clamp(2.5rem, calc(1.75rem + 3.2vw), 4.25rem);
   --text-page-title: clamp(2.15rem, calc(1.5rem + 2.2vw), 3.2rem);
   --text-section-title: clamp(2.15rem, calc(1.45rem + 2.1vw), 3rem);
@@ -173,9 +177,9 @@ textarea {
 }
 
 .button-primary {
-  background: var(--foreground);
-  color: var(--background);
-  box-shadow: 0 16px 34px rgba(41, 43, 37, 0.2);
+  background: var(--sage);
+  color: #ffffff;
+  box-shadow: 0 16px 34px rgba(79, 124, 134, 0.28);
 }
 
 .button-secondary {
@@ -189,7 +193,7 @@ textarea {
 }
 
 .section-soft {
-  background: #eee8dc;
+  background: #eef1f0;
 }
 
 .type-hero {
