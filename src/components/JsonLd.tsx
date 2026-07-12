@@ -1,68 +1,119 @@
 import { caseStudies } from "@/content/case-studies";
-import { faqItems, site, contactInfo } from "@/content/site";
+import { faqItems as siteFaqItems, site, contactInfo } from "@/content/site";
+import { absoluteUrl } from "@/lib/utils";
 
-export function JsonLd({ variant = "home", path = "/" }: { variant?: "home" | "faq" | "caseStudies" | "contact"; path?: string }) {
-  const person = {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    name: contactInfo.name,
-    url: site.url,
-    jobTitle: contactInfo.role,
-    email: contactInfo.email,
-    sameAs: [contactInfo.linkedin],
-  };
+type FaqItem = { q: string; a: string };
+type Crumb = { name: string; path: string };
 
-  const professionalService = {
-    "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    name: "Jesel Cura Customer Success & Operations Consulting",
-    url: site.url,
-    founder: { "@type": "Person", name: contactInfo.name },
-    areaServed: "Worldwide",
-    serviceType: ["Operations Audit", "Shopify Operations Support", "Fractional Customer Success Consulting"],
-  };
+type JsonLdProps = {
+  variant?: "home" | "faq" | "caseStudies" | "contact" | "service" | "breadcrumb";
+  path?: string;
+  title?: string;
+  description?: string;
+  faqItems?: FaqItem[];
+  breadcrumbs?: Crumb[];
+};
 
-  const faq = {
-    "@context": "https://schema.org",
+const person = {
+  "@type": "Person",
+  "@id": `${site.url}/#person`,
+  name: contactInfo.name,
+  url: `${site.url}/`,
+  jobTitle: contactInfo.role,
+  email: contactInfo.email,
+  sameAs: [contactInfo.linkedin],
+  knowsAbout: [
+    "Customer Success Operations",
+    "Fractional Customer Success",
+    "Shopify Operations",
+    "Ecommerce Operations",
+    "Customer Onboarding",
+    "SOP Documentation",
+    "CRM Workflow Cleanup",
+    "Support Operations",
+    "Customer Retention",
+    "Remote Team Operations",
+  ],
+};
+
+const website = {
+  "@type": "WebSite",
+  "@id": `${site.url}/#website`,
+  name: site.name,
+  url: `${site.url}/`,
+  description: site.description,
+  publisher: { "@id": `${site.url}/#person` },
+};
+
+const professionalService = {
+  "@type": "ProfessionalService",
+  "@id": `${site.url}/#professional-service`,
+  name: "Jesel Cura Customer Success & Operations Consulting",
+  url: `${site.url}/`,
+  description: site.description,
+  founder: { "@id": `${site.url}/#person` },
+  areaServed: "Worldwide",
+  serviceType: ["Customer Success Operations", "Operations Audit", "Shopify Operations Support", "Fractional Customer Success Consulting"],
+};
+
+function faqSchema(items: FaqItem[]) {
+  return {
     "@type": "FAQPage",
-    mainEntity: faqItems.map((item) => ({
+    mainEntity: items.map((item) => ({
       "@type": "Question",
       name: item.q,
       acceptedAnswer: { "@type": "Answer", text: item.a },
     })),
   };
+}
 
-  const collection = {
-    "@context": "https://schema.org",
-    "@type": "CollectionPage",
-    name: "Customer Success & Operations Case Studies",
-    url: `${site.url}/case-studies`,
-    mainEntity: {
-      "@type": "ItemList",
-      itemListElement: caseStudies.map((study, index) => ({
-        "@type": "ListItem",
-        position: index + 1,
-        name: study.title,
-        url: `${site.url}/case-studies/${study.slug}`,
-      })),
-    },
+function breadcrumbSchema(crumbs: Crumb[]) {
+  return {
+    "@type": "BreadcrumbList",
+    itemListElement: crumbs.map((crumb, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: crumb.name,
+      item: absoluteUrl(crumb.path),
+    })),
   };
+}
 
-  const contact = {
-    "@context": "https://schema.org",
-    "@type": "ContactPage",
-    name: "Book a Discovery Call | Jesel Cura",
-    url: `${site.url}${path}`,
-    about: professionalService,
-  };
+export function JsonLd({ variant = "home", path = "/", title, description, faqItems, breadcrumbs }: JsonLdProps) {
+  const graph: object[] = [];
 
-  const schemas = variant === "faq" ? [faq] : variant === "caseStudies" ? [collection] : variant === "contact" ? [contact] : [person, professionalService];
+  if (variant === "home") graph.push(website, person, professionalService);
+  if (variant === "faq") graph.push(faqSchema(faqItems ?? siteFaqItems));
+  if (variant === "caseStudies") {
+    graph.push({
+      "@type": "CollectionPage",
+      name: "Customer Success & Operations Case Studies",
+      url: `${site.url}/case-studies`,
+      mainEntity: {
+        "@type": "ItemList",
+        itemListElement: caseStudies.map((study, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          name: study.title,
+          url: `${site.url}/case-studies/${study.slug}`,
+        })),
+      },
+    });
+  }
+  if (variant === "contact") graph.push({ "@type": "ContactPage", name: "Book a Discovery Call | Jesel Cura", url: absoluteUrl(path), about: { "@id": `${site.url}/#professional-service` } });
+  if (variant === "service") {
+    graph.push({
+      "@type": "Service",
+      name: title,
+      description,
+      url: absoluteUrl(path),
+      provider: { "@id": `${site.url}/#professional-service` },
+      areaServed: "Worldwide",
+      serviceType: title,
+    });
+    if (faqItems?.length) graph.push(faqSchema(faqItems));
+  }
+  if (breadcrumbs?.length) graph.push(breadcrumbSchema(breadcrumbs));
 
-  return (
-    <>
-      {schemas.map((schema, index) => (
-        <script key={index} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-      ))}
-    </>
-  );
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@graph": graph }) }} />;
 }

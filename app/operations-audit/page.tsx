@@ -1,9 +1,49 @@
-import ServiceLandingPage from "../[slug]/page";
+import Link from "next/link";
+import { CTA } from "@/components/CTA";
+import { FAQAccordion } from "@/components/FAQAccordion";
+import { JsonLd } from "@/components/JsonLd";
 import { pageMetadata } from "@/content/site";
 import { createMetadata } from "@/lib/metadata";
 
 export const metadata = createMetadata(pageMetadata.operationsAudit);
 
+const auditFaq = [
+  { q: "What is included in the audit?", a: "The audit reviews onboarding, lifecycle stages, CRM visibility, support routing, escalation paths, handoffs, SOP quality, reporting routines, role ownership, tool gaps, and founder dependency, then turns the findings into prioritized recommendations." },
+  { q: "How long does the audit take?", a: "Most customer success operations audits are scoped as a focused diagnostic engagement. Timing depends on the number of workflows, tools, and stakeholders involved, and is confirmed after discovery." },
+  { q: "What systems can you review?", a: "I can review the systems your team already uses for CRM records, support inboxes, ticket routing, ecommerce operations, documentation, customer communication, reporting, and remote team coordination." },
+  { q: "Do you also implement the recommendations?", a: "Yes. The audit can stand alone as a roadmap, or it can lead into implementation support for SOPs, CRM cleanup, onboarding workflows, templates, reporting routines, and support operations." },
+  { q: "Is the audit suitable for a small team?", a: "Yes. The audit is designed for lean teams that need clearer ownership and repeatable customer operations before adding more headcount or software." },
+  { q: "Can you work with remote teams?", a: "Yes. The review can be completed remotely using shared process notes, workflow walkthroughs, tool access, async input, and focused working sessions across time zones." },
+  { q: "What happens after the audit?", a: "You receive a prioritized roadmap, 30-, 60-, and 90-day action plan, ownership recommendations, and optional implementation support so the team can move from findings to practical improvements." },
+];
+
+const sections = [
+  { title: "Who the audit is for", items: ["Lean SaaS teams that need clearer onboarding and lifecycle ownership.", "Shopify and ecommerce teams handling support, order, fulfillment, and post-purchase workflows reactively.", "Founders who are still the default owner for daily support escalations.", "Customer success teams with unclear ownership across onboarding, support, renewals, and retention follow-up.", "Teams with undocumented workflows or SOPs that are outdated, scattered, or hard to find.", "Businesses using multiple tools without consistent processes or reporting visibility."] },
+  { title: "Signs you may need an audit", items: ["Onboarding depends on manual reminders or personal memory.", "CRM records are incomplete, inconsistent, or hard to trust.", "Support escalations do not have a clear owner or response path.", "SOPs are outdated, missing, or disconnected from the real workflow.", "Customer handoffs vary by team member and lose context.", "Founders remain the default escalation point for routine issues.", "Recurring follow-ups are missed or tracked outside the main system.", "Retention risk is difficult to identify before customers become frustrated."] },
+  { title: "What the audit reviews", items: ["Customer onboarding journey and activation steps.", "Lifecycle stages, customer statuses, and definitions of done.", "CRM fields, views, ownership, and follow-up routines.", "Support inbox or ticket routing, categories, macros, and response paths.", "Escalation paths, customer handoffs, and internal decision points.", "SOP quality, discoverability, maintenance rhythm, and tool fit.", "Follow-up, renewal, reporting, role ownership, process gaps, and founder dependency."] },
+  { title: "What the client receives", items: ["Current-state workflow map showing how customer work moves today.", "Bottleneck summary with the risks slowing onboarding, support, or retention follow-through.", "Risk and priority matrix so the team knows what to fix first.", "SOP gap inventory and ownership recommendations.", "Prioritized implementation roadmap with a 30-, 60-, and 90-day action plan.", "Template, checklist, CRM view, or automation recommendations where they support the workflow.", "Optional implementation support for teams that want help putting the roadmap into practice."] },
+];
+
 export default function OperationsAuditPage() {
-  return <ServiceLandingPage params={Promise.resolve({ slug: "operations-audit" })} />;
+  return (
+    <>
+      <JsonLd variant="service" path="/operations-audit" title="Customer Success Operations Audit for SaaS & Ecommerce" description={pageMetadata.operationsAudit.description} faqItems={auditFaq} breadcrumbs={[{ name: "Home", path: "/" }, { name: "Operations Audit", path: "/operations-audit" }]} />
+      <section className="section section-soft">
+        <div className="container-shell max-w-4xl">
+          <p className="eyebrow">Customer success operations audit</p>
+          <h1 className="mt-4 text-5xl md:text-6xl">Customer Success Operations Audit for SaaS, Shopify &amp; Ecommerce Teams</h1>
+          <p className="mt-5 text-lg leading-8 text-charcoal/70">A focused diagnostic for growing teams whose customer operations evolved quickly but are now difficult to manage, delegate, or measure. The audit clarifies what is happening across onboarding, support, SOPs, CRM visibility, handoffs, retention routines, and founder-dependent follow-up.</p>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <Link href="/contact" className="button button-primary">Book a Customer Success Operations Audit</Link>
+            <Link href="/contact" className="button button-secondary">Discuss Your Current Workflow</Link>
+          </div>
+        </div>
+      </section>
+      <section className="section"><div className="container-shell grid gap-6 md:grid-cols-2">{sections.map((section) => (<article key={section.title} className="surface p-6"><h2 className="text-3xl">{section.title}</h2><ul className="mt-5 grid gap-3 text-sm leading-7 text-charcoal/72">{section.items.map((item) => <li key={item}>• {item}</li>)}</ul></article>))}</div></section>
+      <section className="section section-soft"><div className="container-shell grid gap-8 lg:grid-cols-[0.8fr_1.2fr]"><div><p className="eyebrow">Process</p><h2 className="mt-3 text-4xl">A clear diagnostic sequence</h2><p className="mt-4 text-charcoal/70">The engagement is designed to produce practical decisions, not a generic report. Each step connects what the team says is happening with what the tools, documentation, and customer workflow actually show.</p></div><ol className="grid gap-3 text-sm font-semibold text-charcoal/76 sm:grid-cols-2">{["Discovery", "Workflow and tool review", "Stakeholder or process input", "Findings analysis", "Prioritized recommendations", "Implementation handoff"].map((item, index) => <li key={item} className="surface p-4">{index + 1}. {item}</li>)}</ol></div></section>
+      <section className="section"><div className="container-shell max-w-4xl"><p className="eyebrow">Outcomes</p><h2 className="mt-3 text-4xl">What improves after the audit</h2><p className="mt-4 text-lg leading-8 text-charcoal/72">Teams leave with clearer ownership, fewer missed follow-ups, more consistent onboarding, better CRM visibility, more reliable customer handoffs, less founder dependency, improved support escalation, and clearer next-step priorities. The goal is a customer operations system your team can maintain without adding unnecessary complexity.</p><p className="mt-4 text-charcoal/70">If implementation support is the right next step, the roadmap can become SOP documentation, CRM cleanup, support workflow design, onboarding templates, reporting routines, and team coordination rhythms.</p></div></section>
+      <section className="section section-soft"><div className="container-shell max-w-4xl"><h2 className="text-4xl">Frequently Asked Questions</h2><div className="mt-6"><FAQAccordion items={auditFaq} /></div></div></section>
+      <CTA title="Book a Customer Success Operations Audit" description="Discuss your current workflow and get a practical next step for improving onboarding, support operations, SOPs, CRM visibility, handoffs, and retention follow-through." />
+    </>
+  );
 }

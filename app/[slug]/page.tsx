@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { CTA } from "@/components/CTA";
+import { JsonLd } from "@/components/JsonLd";
 import { FAQAccordion } from "@/components/FAQAccordion";
 import { faqItems } from "@/content/site";
 import { getService, services } from "@/content/services";
@@ -30,13 +31,14 @@ export default async function ServiceLandingPage({ params }: PageProps) {
 
   return (
     <>
+      <JsonLd variant="service" path={`/${service.slug}`} title={service.title} description={service.description} breadcrumbs={[{ name: "Home", path: "/" }, { name: "Services", path: "/services" }, { name: service.shortTitle, path: `/${service.slug}` }]} />
       <section className="section section-soft">
         <div className="container-shell max-w-4xl">
           <p className="eyebrow">{service.eyebrow}</p>
           <h1 className="mt-4 text-5xl md:text-6xl">{service.title}</h1>
           <p className="mt-5 text-lg leading-8 text-charcoal/70">{service.summary}</p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Link href="/contact" className="button button-primary">Book a Call</Link>
+            <Link href="/contact" className="button button-primary">{service.slug === "fractional-customer-success-manager" ? "Discuss Fractional Customer Success Support" : service.slug === "customer-success-operations-consultant" ? "Review Your Customer Success Operations" : service.slug === "shopify-operations-support" ? "Review Your Shopify Support Workflow" : service.slug === "sop-consulting" ? "Discuss Your SOP Documentation" : service.slug === "crm-workflow-cleanup" ? "Review Your CRM Workflow" : service.slug === "customer-onboarding-workflows" ? "Review Your Customer Onboarding Workflow" : service.slug === "support-operations-consulting" ? "Improve Your Support Operations" : service.slug === "ecommerce-operations-consultant" ? "Review Your Ecommerce Operations" : "Book a Call"}</Link>
             <Link href="/services" className="button button-secondary">Compare Services</Link>
           </div>
         </div>
@@ -83,7 +85,7 @@ export default async function ServiceLandingPage({ params }: PageProps) {
           </div>
         </div>
       </section>
-      <CTA title={`Ready to discuss ${service.shortTitle.toLowerCase()}?`} description="Book a call to review your workflow, customer friction, team capacity, and the next practical step." />
+      <CTA title={`Ready to discuss ${service.shortTitle.toLowerCase()}?`} description="Review your workflow, customer friction, team capacity, and the next practical step." />
     </>
   );
 }
