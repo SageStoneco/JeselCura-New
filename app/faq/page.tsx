@@ -13,8 +13,8 @@ export default function FAQPage() {
       <section className="section section-soft">
         <div className="container-shell max-w-4xl text-center">
           <p className="eyebrow">FAQ</p>
-          <h1 className="mt-4 text-5xl md:text-6xl">Frequently Asked Questions</h1>
-          <p className="mt-5 text-lg leading-8 text-charcoal/70">
+          <h1 className="type-page-title mt-4">Frequently Asked Questions</h1>
+          <p className="type-body-lg mt-5 text-charcoal/72">
             Answers about working with Jesel Cura for customer success consulting, onboarding workflows, support operations, Shopify operations, SOPs, and fractional support.
           </p>
         </div>

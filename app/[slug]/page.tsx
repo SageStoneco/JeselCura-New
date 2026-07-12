@@ -35,8 +35,8 @@ export default async function ServiceLandingPage({ params }: PageProps) {
       <section className="section section-soft">
         <div className="container-shell max-w-4xl">
           <p className="eyebrow">{service.eyebrow}</p>
-          <h1 className="mt-4 text-5xl md:text-6xl">{service.title}</h1>
-          <p className="mt-5 text-lg leading-8 text-charcoal/70">{service.summary}</p>
+          <h1 className="type-page-title mt-4">{service.title}</h1>
+          <p className="type-body-lg mt-5 text-charcoal/72">{service.summary}</p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Link href="/contact" className="button button-primary">{service.slug === "fractional-customer-success-manager" ? "Discuss Fractional Customer Success Support" : service.slug === "customer-success-operations-consultant" ? "Review Your Customer Success Operations" : service.slug === "shopify-operations-support" ? "Review Your Shopify Support Workflow" : service.slug === "sop-consulting" ? "Discuss Your SOP Documentation" : service.slug === "crm-workflow-cleanup" ? "Review Your CRM Workflow" : service.slug === "customer-onboarding-workflows" ? "Review Your Customer Onboarding Workflow" : service.slug === "support-operations-consulting" ? "Improve Your Support Operations" : service.slug === "ecommerce-operations-consultant" ? "Review Your Ecommerce Operations" : "Book a Call"}</Link>
             <Link href="/services" className="button button-secondary">Compare Services</Link>
@@ -47,12 +47,12 @@ export default async function ServiceLandingPage({ params }: PageProps) {
         <div className="container-shell grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
           <div className="surface p-6">
             <p className="eyebrow">Best fit</p>
-            <h2 className="mt-3 text-3xl">{service.bestFor}</h2>
-            <p className="mt-5 text-charcoal/70">{service.description}</p>
+            <h2 className="type-subsection-title mt-3">{service.bestFor}</h2>
+            <p className="type-card-body mt-5 text-charcoal/72">{service.description}</p>
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
             {service.problems.map((item) => (
-              <div key={item} className="surface p-5 text-sm font-semibold text-charcoal/75">{item}</div>
+              <div key={item} className="surface type-card-body p-5 font-semibold text-charcoal/78">{item}</div>
             ))}
           </div>
         </div>
@@ -63,7 +63,7 @@ export default async function ServiceLandingPage({ params }: PageProps) {
             <p className="eyebrow">Services included</p>
             <ul className="mt-5 grid gap-3">
               {service.deliverables.map((item) => (
-                <li key={item} className="surface p-4 text-sm font-semibold text-charcoal/76">{item}</li>
+                <li key={item} className="surface type-card-body p-4 font-semibold text-charcoal/78">{item}</li>
               ))}
             </ul>
           </div>
@@ -71,7 +71,7 @@ export default async function ServiceLandingPage({ params }: PageProps) {
             <p className="eyebrow">Outcomes</p>
             <ul className="mt-5 grid gap-3">
               {service.outcomes.map((item) => (
-                <li key={item} className="surface p-4 text-sm font-semibold text-charcoal/76">{item}</li>
+                <li key={item} className="surface type-card-body p-4 font-semibold text-charcoal/78">{item}</li>
               ))}
             </ul>
           </div>

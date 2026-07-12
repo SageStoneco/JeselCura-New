@@ -19,10 +19,10 @@ export function Hero() {
           <p className="eyebrow max-w-full break-words leading-6 sm:max-w-2xl">
             Fractional customer success consultant for SaaS and ecommerce operations
           </p>
-          <h1 className="mt-5 max-w-full break-words pb-1 text-[clamp(2.2rem,5.2vw,4.65rem)] leading-[1.05] tracking-normal text-charcoal sm:max-w-4xl lg:leading-[1.02]">
+          <h1 className="type-hero mt-5 max-w-full break-words pb-1 text-charcoal sm:max-w-4xl">
             Calmer customer operations for lean SaaS, Shopify, and ecommerce teams
           </h1>
-          <p className="mt-6 max-w-full break-words text-base leading-7 text-charcoal/74 md:max-w-2xl md:text-lg md:leading-8">
+          <p className="type-body-lg mt-6 max-w-full break-words text-charcoal/76 md:max-w-2xl">
             Clean up onboarding, support workflows, SOPs, CRM visibility, and customer handoffs before growth gets harder to manage.
           </p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -36,7 +36,7 @@ export function Hero() {
           <div className="hero-reveal-delay-1 mt-7 rounded-[18px] border border-white/70 bg-cream/58 p-3 shadow-[0_22px_70px_rgba(41,43,37,0.08)] backdrop-blur-md">
             <div className="flex flex-wrap gap-2">
               {trustPoints.map((point) => (
-                <span key={point} className="rounded-full border border-[var(--border)] bg-white/46 px-3 py-2 text-sm font-semibold leading-none text-charcoal/76">
+                <span key={point} className="rounded-full border border-[var(--border)] bg-white/46 px-3 py-2 text-[var(--text-fine)] font-semibold leading-none text-charcoal/76">
                   {point}
                 </span>
               ))}
@@ -59,7 +59,7 @@ export function Hero() {
                 className="aspect-[4/5] w-full rounded-[16px] object-cover object-[50%_33%]"
               />
             </div>
-            <div className="absolute bottom-5 left-5 max-w-[270px] rounded-[16px] border border-white/68 bg-cream/78 p-4 text-sm font-bold leading-6 text-charcoal/78 shadow-[0_18px_50px_rgba(41,43,37,0.12)] backdrop-blur-md sm:bottom-7 sm:left-7">
+            <div className="type-fine absolute bottom-5 left-5 max-w-[270px] rounded-[16px] border border-white/68 bg-cream/78 p-4 font-bold text-charcoal/78 shadow-[0_18px_50px_rgba(41,43,37,0.12)] backdrop-blur-md sm:bottom-7 sm:left-7">
               Practical customer success and operations support for founder-led teams.
             </div>
           </div>

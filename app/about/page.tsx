@@ -16,8 +16,8 @@ export default function AboutPage() {
           </div>
           <div>
             <p className="eyebrow">About</p>
-            <h1 className="mt-4 text-5xl md:text-6xl">About Jesel Cura</h1>
-            <div className="mt-6 grid gap-4 text-lg leading-8 text-charcoal/72">
+            <h1 className="type-page-title mt-4">About Jesel Cura</h1>
+            <div className="type-body-lg mt-6 grid gap-4 text-charcoal/74">
               <p>My work sits at the intersection of operations and customer experience. I help businesses bring order to onboarding, internal coordination, documentation, recurring workflows, reporting, and customer-facing processes.</p>
               <p>I am most effective when growth is happening, complexity is increasing, and the business needs more operational clarity without adding unnecessary process.</p>
               <p>Explore my <Link href="/services" className="font-bold underline">customer success and operations services</Link>, review <Link href="/case-studies" className="font-bold underline">case studies</Link>, or <Link href="/contact" className="font-bold underline">book a discovery call</Link>.</p>
@@ -31,8 +31,8 @@ export default function AboutPage() {
           <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
             {workStarts.map((item) => (
               <article key={item.title} className="surface p-6">
-                <h2 className="text-2xl">{item.title}</h2>
-                <p className="mt-3 text-sm leading-7 text-charcoal/68">{item.body}</p>
+                <h2 className="type-card-title">{item.title}</h2>
+                <p className="type-card-body mt-3 text-charcoal/72">{item.body}</p>
               </article>
             ))}
           </div>

@@ -12,8 +12,8 @@ export default function BlogPage() {
       <section className="section section-soft">
         <div className="container-shell max-w-4xl text-center">
           <p className="eyebrow">Resources</p>
-          <h1 className="mt-4 text-5xl md:text-6xl">Operations, Customer Success &amp; Workflow Insights</h1>
-          <p className="mt-5 text-lg leading-8 text-charcoal/70">
+          <h1 className="type-page-title mt-4">Operations, Customer Success &amp; Workflow Insights</h1>
+          <p className="type-body-lg mt-5 text-charcoal/72">
             Practical resources for onboarding, support operations, SOPs, Shopify workflows, CRM cleanup, and retention routines.
           </p>
         </div>
@@ -23,9 +23,9 @@ export default function BlogPage() {
           {blogPosts.map((post) => (
             <article key={post.slug} className="surface flex h-full flex-col p-6">
               <p className="eyebrow">{post.category}</p>
-              <h2 className="mt-3 text-2xl">{post.title}</h2>
-              <p className="mt-3 flex-1 text-sm leading-7 text-charcoal/68">{post.excerpt}</p>
-              <p className="mt-5 text-sm text-charcoal/58">{post.date} · {post.readTime}</p>
+              <h2 className="type-blog-title mt-3">{post.title}</h2>
+              <p className="type-card-body mt-3 flex-1 text-charcoal/70">{post.excerpt}</p>
+              <p className="type-fine mt-5 text-charcoal/60">{post.date} · {post.readTime}</p>
               <Link href={`/blog/${post.slug}`} className="mt-5 inline-flex font-bold text-charcoal hover:text-sage">
                 Read post
               </Link>

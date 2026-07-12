@@ -24,6 +24,21 @@
   --gold: #ad884c;
   --shadow-soft: 0 22px 65px rgba(41, 43, 37, 0.1);
   --shadow-lift: 0 30px 90px rgba(41, 43, 37, 0.14);
+  --text-hero: clamp(2.3rem, 4.4vw, 3.85rem);
+  --text-page-title: clamp(2.1rem, 3.65vw, 3.2rem);
+  --text-section-title: clamp(1.9rem, 3vw, 2.65rem);
+  --text-subsection-title: clamp(1.5rem, 2.25vw, 2.05rem);
+  --text-card-title: clamp(1.18rem, 1.35vw, 1.34rem);
+  --text-case-title: clamp(1.25rem, 1.6vw, 1.5rem);
+  --text-blog-title: clamp(1.12rem, 1.35vw, 1.3rem);
+  --text-body-lg: clamp(1.02rem, 1vw, 1.125rem);
+  --text-body: 1rem;
+  --text-card-body: 0.96rem;
+  --text-nav: 0.92rem;
+  --text-button: 0.92rem;
+  --text-footer: 0.94rem;
+  --text-label: 0.78rem;
+  --text-fine: 0.84rem;
 }
 
 * {
@@ -109,7 +124,7 @@ textarea {
 }
 
 .eyebrow {
-  font-size: 0.78rem;
+  font-size: var(--text-label);
   font-family: var(--font-sans);
   font-weight: 700;
   letter-spacing: 0.01em;
@@ -134,8 +149,9 @@ textarea {
   border: 1px solid transparent;
   padding: 0.82rem 1.28rem;
   font-family: var(--font-heading);
+  font-size: var(--text-button);
   font-weight: 700;
-  letter-spacing: -0.015em;
+  letter-spacing: 0;
   line-height: 1.1;
   transition: transform 180ms ease, background 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
 }
@@ -167,6 +183,67 @@ textarea {
 
 .section-soft {
   background: #eee8dc;
+}
+
+.type-hero {
+  font-size: var(--text-hero);
+  line-height: 1.06;
+  letter-spacing: 0;
+  padding-bottom: 0.08em;
+}
+
+.type-page-title {
+  font-size: var(--text-page-title);
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  padding-bottom: 0.08em;
+}
+
+.type-section-title {
+  font-size: var(--text-section-title);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  padding-bottom: 0.08em;
+}
+
+.type-subsection-title {
+  font-size: var(--text-subsection-title);
+  line-height: 1.14;
+  letter-spacing: -0.01em;
+  padding-bottom: 0.08em;
+}
+
+.type-card-title {
+  font-size: var(--text-card-title);
+  line-height: 1.2;
+  letter-spacing: 0;
+}
+
+.type-case-title {
+  font-size: var(--text-case-title);
+  line-height: 1.18;
+  letter-spacing: 0;
+}
+
+.type-blog-title {
+  font-size: var(--text-blog-title);
+  line-height: 1.2;
+  letter-spacing: 0;
+}
+
+.type-body-lg {
+  font-size: var(--text-body-lg);
+  line-height: 1.75;
+}
+
+.type-card-body {
+  font-size: var(--text-card-body);
+  line-height: 1.7;
+}
+
+.type-fine {
+  font-size: var(--text-fine);
+  line-height: 1.6;
 }
 
 .prose-link {

@@ -17,14 +17,14 @@ export function FAQAccordion({ items }: { items: { q: string; a: string }[] }) {
                 type="button"
                 aria-expanded={isOpen}
                 aria-controls={answerId}
-                className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left font-semibold text-charcoal transition hover:bg-sage-soft/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+                className="type-card-body flex w-full items-center justify-between gap-4 px-5 py-4 text-left font-semibold text-charcoal transition hover:bg-sage-soft/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
                 onClick={() => setOpenItems((current) => ({ ...current, [index]: !isOpen }))}
               >
                 {item.q}
                 <span aria-hidden className="text-xl text-gold">{isOpen ? "−" : "+"}</span>
               </button>
             </h3>
-            <div id={answerId} hidden={!isOpen} className="px-5 pb-5 text-sm leading-7 text-charcoal/68">
+            <div id={answerId} hidden={!isOpen} className="type-card-body px-5 pb-5 text-charcoal/70">
               <p>{item.a}</p>
             </div>
           </article>
