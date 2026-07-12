@@ -1,6 +1,8 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { CTA } from "@/components/CTA";
+import { JsonLd } from "@/components/JsonLd";
+import { site, contactInfo } from "@/content/site";
 import { blogPosts, getPost } from "@/content/blog";
 import { createMetadata } from "@/lib/metadata";
 
@@ -27,8 +29,13 @@ export default async function BlogPostPage({ params }: PageProps) {
   const post = getPost(slug);
   if (!post) notFound();
 
+  const publishedDate = new Date(post.date).toISOString().slice(0, 10);
+  const articleSchema = { "@context": "https://schema.org", "@type": "BlogPosting", headline: post.title, description: post.excerpt, author: { "@type": "Person", name: contactInfo.name, url: `${site.url}/about` }, datePublished: publishedDate, dateModified: publishedDate, image: `${site.url}/assets/og-image.svg`, mainEntityOfPage: `${site.url}/blog/${post.slug}` };
+
   return (
     <>
+      <JsonLd variant="breadcrumb" breadcrumbs={[{ name: "Home", path: "/" }, { name: "Blog", path: "/blog" }, { name: post.title, path: `/blog/${post.slug}` }]} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
       <section className="section section-soft">
         <div className="container-shell max-w-3xl">
           <Link href="/blog" className="text-sm font-bold text-charcoal/70 hover:text-charcoal">All resources</Link>
@@ -59,9 +66,14 @@ export default async function BlogPostPage({ params }: PageProps) {
               ))}
             </div>
           </aside>
+                  <aside className="surface mt-8 p-6 text-sm leading-7 text-charcoal/70">
+            <p><strong>Written by <Link href="/about" className="underline">Jesel Cura</Link></strong></p>
+            <p>Fractional Customer Success &amp; Operations Consultant</p>
+            <p className="mt-3">Articles are based on hands-on experience supporting customer success, ecommerce operations, SOP documentation, CRM organization, and remote team workflows. Examples may be anonymized to protect client confidentiality.</p>
+          </aside>
         </div>
       </article>
-      <CTA title="Want help applying this to your own workflow?" />
+      <CTA title="Get Your Workflow Reviewed" description="Discuss how this article applies to your onboarding, support, SOP, CRM, or customer retention workflow." />
     </>
   );
 }

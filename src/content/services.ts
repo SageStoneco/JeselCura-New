@@ -28,6 +28,22 @@ export const services: ServicePage[] = [
     deliverables: ["CS operating rhythm", "Onboarding and retention workflow support", "Support process improvement", "SOP and CRM cleanup", "Weekly execution and follow-through"],
     outcomes: ["Less founder dependency", "Clearer customer ownership", "More consistent customer communication", "Practical systems the team can maintain"],
   },
+
+  {
+    slug: "customer-success-operations-consultant",
+    title: "Customer Success Operations Consultant for Workflow and Systems Cleanup",
+    shortTitle: "CS Operations Consulting",
+    metadataTitle: "Customer Success Operations Consultant for SaaS & Ecommerce | Jesel Cura",
+    description:
+      "Customer success operations consulting focused on lifecycle architecture, process mapping, CRM workflows, documentation, escalation design, reporting routines, and customer handoff structure.",
+    eyebrow: "Customer success operations consultant",
+    bestFor: "Teams that need better systems, workflows, tooling, ownership, and operational design before customer work can scale.",
+    summary:
+      "Consulting for customer lifecycle architecture, CRM workflows, documentation, escalation paths, reporting routines, and handoff structure.",
+    problems: ["Lifecycle stages are unclear", "CRM workflows do not match the real process", "Escalations and handoffs lose ownership", "Reporting does not show customer risk"],
+    deliverables: ["Lifecycle architecture review", "Process mapping", "CRM workflow recommendations", "Escalation and handoff design", "Reporting routine improvements"],
+    outcomes: ["Clearer operating model", "Stronger workflow visibility", "Better ownership across teams", "More reliable customer follow-through"],
+  },
   {
     slug: "shopify-operations-support",
     title: "Shopify Operations Support for Growing Ecommerce Teams",
@@ -122,9 +138,9 @@ export const services: ServicePage[] = [
     slug: "operations-audit",
     title: "Customer Success and Operations Audit",
     shortTitle: "Operations Audit",
-    metadataTitle: "Operations Audit for SaaS & Ecommerce Teams | Jesel Cura",
+    metadataTitle: "Customer Success Operations Audit for SaaS & Ecommerce | Jesel Cura",
     description:
-      "Audit SaaS or Shopify onboarding, support workflows, SOPs, handoffs, and operations bottlenecks with a prioritized action plan.",
+      "Identify gaps in customer onboarding, support workflows, SOPs, CRM visibility, escalation paths, ownership, and retention follow-through with a focused operations audit.",
     eyebrow: "Operations audit",
     bestFor: "Teams that know something is slowing down onboarding, support, or internal workflows but need clarity on what to fix first.",
     summary:

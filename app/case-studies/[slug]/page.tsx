@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { CTA } from "@/components/CTA";
+import { JsonLd } from "@/components/JsonLd";
 import { caseStudies, getCaseStudy } from "@/content/case-studies";
 import { createMetadata } from "@/lib/metadata";
 
@@ -14,11 +15,7 @@ export async function generateMetadata({ params }: PageProps) {
   const { slug } = await params;
   const study = getCaseStudy(slug);
   if (!study) return {};
-  return createMetadata({
-    title: `${study.title} | Jesel Cura`,
-    description: study.excerpt,
-    path: `/case-studies/${study.slug}`,
-  });
+  return createMetadata({ title: `${study.title} | Jesel Cura`, description: study.excerpt, path: `/case-studies/${study.slug}` });
 }
 
 export default async function CaseStudyPage({ params }: PageProps) {
@@ -28,46 +25,28 @@ export default async function CaseStudyPage({ params }: PageProps) {
 
   return (
     <>
+      <JsonLd variant="breadcrumb" breadcrumbs={[{ name: "Home", path: "/" }, { name: "Case Studies", path: "/case-studies" }, { name: study.title, path: `/case-studies/${study.slug}` }]} />
       <section className="section section-soft">
         <div className="container-shell max-w-4xl">
           <Link href="/case-studies" className="text-sm font-bold text-charcoal/70 hover:text-charcoal">All case studies</Link>
           <p className="eyebrow mt-8">{study.category}</p>
           <h1 className="mt-4 text-5xl md:text-6xl">{study.title}</h1>
           <p className="mt-5 text-lg leading-8 text-charcoal/70">{study.excerpt}</p>
+          <p className="mt-4 text-sm font-semibold text-charcoal/62">Client details and examples may be anonymized to protect confidentiality.</p>
         </div>
       </section>
       <section className="section">
-        <div className="container-shell grid gap-8 lg:grid-cols-[0.85fr_1.15fr]">
-          <article className="surface p-6">
-            <p className="eyebrow">Operational problem</p>
-            <p className="mt-4 text-lg leading-8 text-charcoal/76">{study.problem}</p>
-          </article>
-          <article className="surface p-6">
-            <p className="eyebrow">What changed</p>
-            <ul className="mt-4 grid gap-3 text-sm leading-7 text-charcoal/70">
-              {study.changed.map((item) => <li key={item}>{item}</li>)}
-            </ul>
-          </article>
-          <article className="surface p-6 lg:col-span-2">
-            <p className="eyebrow">Outcome or improvement area</p>
-            <p className="mt-4 text-lg leading-8 text-charcoal/76">{study.outcome}</p>
-          </article>
-          <article className="surface p-6 lg:col-span-2">
-            <p className="eyebrow">What teams can learn</p>
-            <ul className="mt-4 grid gap-3 text-sm leading-7 text-charcoal/70 md:grid-cols-3">
-              {study.learnings.map((item) => <li key={item}>{item}</li>)}
-            </ul>
-            <div className="mt-7 flex flex-wrap gap-3">
-              {study.relatedLinks.map((link) => (
-                <Link key={link.href} href={link.href} className="button button-secondary">
-                  {link.label}
-                </Link>
-              ))}
-            </div>
-          </article>
+        <div className="container-shell grid gap-6 lg:grid-cols-2">
+          <article className="surface p-6"><h2 className="text-3xl">Client context</h2><p className="mt-4 text-charcoal/72">A lean {study.category.toLowerCase()} team needed practical workflow clarity without exposing confidential client details, performance metrics, or internal account data.</p></article>
+          <article className="surface p-6"><h2 className="text-3xl">Operational challenge</h2><p className="mt-4 text-charcoal/72">{study.problem}</p></article>
+          <article className="surface p-6"><h2 className="text-3xl">Gaps identified</h2><ul className="mt-4 grid gap-3 text-sm leading-7 text-charcoal/70">{study.learnings.map((item) => <li key={item}>• {item}</li>)}</ul></article>
+          <article className="surface p-6"><h2 className="text-3xl">What was changed</h2><ul className="mt-4 grid gap-3 text-sm leading-7 text-charcoal/70">{study.changed.map((item) => <li key={item}>• {item}</li>)}</ul></article>
+          <article className="surface p-6"><h2 className="text-3xl">Deliverables</h2><ul className="mt-4 grid gap-3 text-sm leading-7 text-charcoal/70"><li>• End-to-end workflow review</li><li>• Ownership and handoff checkpoints</li><li>• Reusable SOP notes and customer communication templates</li><li>• Practical next-step recommendations tied to the live workflow</li></ul></article>
+          <article className="surface p-6"><h2 className="text-3xl">Outcome</h2><p className="mt-4 text-charcoal/72">{study.outcome}</p></article>
+          <article className="surface p-6 lg:col-span-2"><h2 className="text-3xl">Related service and next step</h2><div className="mt-5 flex flex-wrap gap-3">{study.relatedLinks.map((link) => <Link key={link.href} href={link.href} className="button button-secondary">{link.label}</Link>)}<Link href="/operations-audit" className="button button-secondary">Start with a customer success operations audit</Link></div></article>
         </div>
       </section>
-      <CTA title="Want to clean up a similar workflow?" />
+      <CTA title="Discuss a Similar Workflow Challenge" description="Review a customer onboarding, support operations, SOP, CRM, or handoff problem and identify the most practical next step." />
     </>
   );
 }

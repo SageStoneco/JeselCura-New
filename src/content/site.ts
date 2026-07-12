@@ -8,7 +8,7 @@ export const site = {
 
 export const contactInfo = {
   name: "Jesel Cura",
-  role: "Fractional Customer Success and Operations Consultant",
+  role: "Fractional Customer Success & Operations Consultant",
   email: "hello@jeselcura.me",
   location: "Remote, working across global time zones",
   calendar: "https://cal.com/jeselcura",
@@ -42,43 +42,43 @@ export const pageMetadata = {
     path: "/services",
     title: "Customer Success & Operations Consulting Services | Jesel Cura",
     description:
-      "Explore operations audits, optimization sprints, onboarding support, SOP development, and fractional customer success operations support for SaaS and ecommerce teams.",
+      "Explore customer success and operations consulting services for SaaS, Shopify, and ecommerce teams, including operations audits, onboarding workflows, SOPs, CRM cleanup, and support operations.",
   },
   operationsAudit: {
     path: "/operations-audit",
-    title: "Operations Audit for SaaS & Ecommerce Teams | Jesel Cura",
+    title: "Customer Success Operations Audit for SaaS & Ecommerce | Jesel Cura",
     description:
-      "Audit SaaS or Shopify onboarding, support workflows, SOPs, handoffs, and operations bottlenecks with a prioritized action plan.",
+      "Identify gaps in customer onboarding, support workflows, SOPs, CRM visibility, escalation paths, ownership, and retention follow-through with a focused operations audit.",
   },
   caseStudies: {
     path: "/case-studies",
     title: "Customer Success & Operations Case Studies | Jesel Cura",
     description:
-      "See how Jesel Cura helps SaaS and ecommerce teams improve onboarding, support operations, SOPs, retention workflows, and customer experience.",
+      "Explore practical examples of improved customer onboarding, Shopify support operations, SOPs, CRM workflows, customer handoffs, and retention processes.",
   },
   experience: {
     path: "/experience",
     title: "Customer Success & Operations Experience | Jesel Cura",
     description:
-      "Explore Jesel Cura's experience across customer success, onboarding, support workflows, SOPs, Shopify operations, and operational execution.",
+      "Explore Jesel Cura’s experience across customer success, ecommerce operations, onboarding workflows, SOP documentation, CRM organization, and remote team support.",
   },
   about: {
     path: "/about",
     title: "About Jesel Cura | Customer Success & Operations Consultant",
     description:
-      "Learn how Jesel Cura helps SaaS, Shopify, and ecommerce businesses improve customer onboarding, support workflows, SOPs, retention, and operational consistency.",
+      "Learn about Jesel Cura, a fractional customer success and operations consultant helping SaaS, Shopify, ecommerce, service-based, and real estate teams build clearer workflows.",
   },
   faq: {
     path: "/faq",
     title: "Customer Success Consulting FAQ | Jesel Cura",
     description:
-      "Get answers about working with Jesel Cura for customer success consulting, onboarding workflows, support operations, Shopify operations, SOPs, and fractional support.",
+      "Answers about fractional customer success consulting, operations audits, Shopify support workflows, customer onboarding, SOP documentation, and CRM cleanup.",
   },
   contact: {
     path: "/contact",
     title: "Book a Discovery Call | Jesel Cura",
     description:
-      "Contact Jesel Cura to discuss fractional customer success, onboarding cleanup, support SOPs, CRM workflows, and ecommerce operations support.",
+      "Contact Jesel Cura to discuss fractional customer success support, operations audits, Shopify workflows, onboarding systems, SOP documentation, and CRM cleanup.",
   },
   blog: {
     path: "/blog",
