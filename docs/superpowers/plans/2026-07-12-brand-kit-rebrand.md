@@ -162,6 +162,7 @@ git commit -m "feat: remap color tokens to brand-kit blue-green palette"
 - Modify: `src/components/ServiceCard.tsx:6` (shadow rgba)
 - Modify: `src/components/Header.tsx:26` (shadow rgba)
 - Modify: `src/components/CTA.tsx:14` (eyebrow accent on dark band)
+- Modify: `app/globals.css:149,175,186,187,312` (warm colors encoded as `rgba()` that the Task 2 hex remap did not cover)
 
 **Interfaces:**
 - Consumes: tokens from Task 2.
@@ -194,25 +195,34 @@ In `src/components/Header.tsx` line 26, replace `rgba(41,43,37,0.16)` with `rgba
 
 In `src/components/CTA.tsx` line 14, replace `<p className="eyebrow text-gold">Next step</p>` with `<p className="eyebrow text-sand">Next step</p>` (sand reads well on charcoal; the light-surface eyebrows keep the primary via the `.eyebrow` default).
 
-- [ ] **Step 5: Verify no warm hex remains in live code**
+- [ ] **Step 5: Retint the warm `rgba()` colors in `app/globals.css`**
+
+Task 2's remap only changed hex tokens; these five lines encode old warm colors as `rgba()` and must be updated:
+- Line ~149 `.surface` background: `rgba(255, 250, 240, 0.88)` → `rgba(255, 255, 255, 0.88)`
+- Line ~175 `.button:focus-visible` outline: `rgba(173, 136, 76, 0.38)` → `rgba(79, 124, 134, 0.40)` (primary-based focus ring)
+- Line ~186 `.button-secondary` border-color: `rgba(41, 43, 37, 0.2)` → `rgba(46, 49, 51, 0.2)`
+- Line ~187 `.button-secondary` background: `rgba(255, 250, 240, 0.78)` → `rgba(255, 255, 255, 0.78)`
+- Line ~312 `.prose-link` text-decoration-color: `rgba(143, 155, 122, 0.58)` → `rgba(79, 124, 134, 0.58)` (primary underline)
+
+- [ ] **Step 6: Verify no warm color (hex OR rgba) remains in live code**
 
 Run:
 ```bash
 cd "/Users/jeselcura/IONOS HiDrive/users/jesscura28/JeselCura-Macbook/Github/JeselCura-New"
-grep -rniE "#f7f2e8|#fffaf0|#dfe5d8|#8f9b7a|#ad884c|#292b25|#cfc3b3|#eee8dc|rgba\(41, ?43, ?37" app src/components src/content src/lib
+grep -rniE "#f7f2e8|#fffaf0|#dfe5d8|#8f9b7a|#ad884c|#292b25|#cfc3b3|#eee8dc|247, ?242, ?232|255, ?250, ?240|143, ?155, ?122|173, ?136, ?76|41, ?43, ?37|223, ?229, ?216" app src/components src/content src/lib
 ```
-Expected: **no output** (exit 1).
+Expected: **no output** (exit 1). (`rgba(46, 49, 51, …)` — the new charcoal — is fine and must NOT match.)
 
-- [ ] **Step 6: Verify build**
+- [ ] **Step 7: Verify build**
 
 Run: `pnpm build`
 Expected: succeeds.
 
-- [ ] **Step 7: Commit**
+- [ ] **Step 8: Commit**
 
 ```bash
-git add src/components/Hero.tsx src/components/Footer.tsx src/components/ServiceCard.tsx src/components/Header.tsx src/components/CTA.tsx
-git commit -m "feat: retint hard-coded component colors to brand palette"
+git add src/components/Hero.tsx src/components/Footer.tsx src/components/ServiceCard.tsx src/components/Header.tsx src/components/CTA.tsx app/globals.css
+git commit -m "feat: retint hard-coded component and rgba colors to brand palette"
 ```
 
 ---
@@ -405,7 +415,7 @@ Expected: all pass.
 
 Run:
 ```bash
-grep -rniE "#f7f2e8|#fffaf0|#dfe5d8|#8f9b7a|#ad884c|#292b25|#cfc3b3|#eee8dc|rgba\(41, ?43, ?37" app src/components src/content src/lib
+grep -rniE "#f7f2e8|#fffaf0|#dfe5d8|#8f9b7a|#ad884c|#292b25|#cfc3b3|#eee8dc|247, ?242, ?232|255, ?250, ?240|143, ?155, ?122|173, ?136, ?76|41, ?43, ?37|223, ?229, ?216" app src/components src/content src/lib
 ```
 Expected: no output.
 
