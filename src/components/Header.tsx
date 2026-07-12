@@ -15,9 +15,9 @@ export function Header() {
           <Image src={brand.wordmark} alt="Jesel Cura logo" width={210} height={50} priority className="h-9 w-auto object-contain sm:h-10" />
         </Link>
 
-        <nav className="hidden items-center gap-5 lg:flex" aria-label="Primary navigation">
+        <nav className="site-nav hidden items-center gap-5 lg:flex" aria-label="Primary navigation">
           {navLinks.map((link) => (
-            <Link key={link.href} href={link.href} className="text-[var(--text-nav)] font-semibold text-charcoal/74 transition-colors hover:text-charcoal">
+            <Link key={link.href} href={link.href} className="font-semibold text-charcoal/74 transition-colors hover:text-charcoal">
               {link.label}
             </Link>
           ))}
@@ -43,9 +43,9 @@ export function Header() {
 
       {open && (
         <div className="border-t border-[var(--border)] bg-cream lg:hidden">
-          <nav className="container-shell grid gap-1 py-3" aria-label="Mobile navigation">
+          <nav className="site-nav-mobile container-shell grid gap-1 py-3" aria-label="Mobile navigation">
             {navLinks.map((link) => (
-              <Link key={link.href} href={link.href} onClick={() => setOpen(false)} className="rounded-[12px] px-3 py-2.5 text-[var(--text-body)] font-semibold text-charcoal/80 hover:bg-sage-soft">
+              <Link key={link.href} href={link.href} onClick={() => setOpen(false)} className="rounded-[12px] px-3 py-2.5 font-semibold text-charcoal/80 hover:bg-sage-soft">
                 {link.label}
               </Link>
             ))}

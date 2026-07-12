@@ -41,7 +41,7 @@ export default function HomePage() {
           <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
             {audiences.map((item) => (
               <article key={item.title} className="surface p-7">
-                <h3 className="type-card-title">{item.title}</h3>
+                <h3 className="type-card-title-sm">{item.title}</h3>
                 <p className="type-card-body mt-3 text-charcoal/72">{item.body}</p>
               </article>
             ))}
@@ -72,7 +72,7 @@ export default function HomePage() {
             {workStarts.map((step, index) => (
               <article key={step.title} className="surface p-7">
                 <p className="text-sm font-bold text-gold">Step {index + 1}</p>
-                <h3 className="type-card-title mt-4">{step.title}</h3>
+                <h3 className="type-card-title-sm mt-4">{step.title}</h3>
                 <p className="type-card-body mt-3 text-charcoal/72">{step.body}</p>
               </article>
             ))}

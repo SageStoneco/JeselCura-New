@@ -14,18 +14,18 @@ export function Hero() {
   return (
     <section className="relative overflow-hidden border-b border-[var(--border)] bg-[linear-gradient(135deg,#f7f2e8_0%,#fffaf0_46%,#dfe5d8_100%)]">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-36 bg-[linear-gradient(180deg,rgba(255,250,240,0.88),rgba(255,250,240,0))]" />
-      <div className="container-shell grid items-center gap-8 py-9 sm:py-10 lg:min-h-[calc(100dvh-64px)] lg:grid-cols-[1.02fr_0.98fr] lg:py-10">
+      <div className="hero-shell grid items-center gap-8 py-9 sm:py-10 lg:min-h-[calc(100dvh-64px)] lg:grid-cols-[minmax(0,1.18fr)_minmax(340px,0.82fr)] lg:gap-10 lg:py-10 xl:grid-cols-[minmax(0,1.36fr)_minmax(360px,0.64fr)] xl:gap-12">
         <div className="hero-reveal min-w-0">
-          <p className="eyebrow max-w-full break-words leading-6 sm:max-w-2xl">
+          <p className="eyebrow max-w-full break-words sm:max-w-2xl">
             Fractional customer success consultant for SaaS and ecommerce operations
           </p>
-          <h1 className="type-hero mt-5 max-w-full break-words pb-1 text-charcoal sm:max-w-4xl">
+          <h1 className="type-hero mt-5 max-w-[12.5em] break-words pb-1 text-charcoal">
             Calmer customer operations for lean SaaS, Shopify, and ecommerce teams
           </h1>
-          <p className="type-body-lg mt-6 max-w-full break-words text-charcoal/76 md:max-w-2xl">
+          <p className="type-hero-copy mt-5 max-w-full break-words text-charcoal/76">
             Clean up onboarding, support workflows, SOPs, CRM visibility, and customer handoffs before growth gets harder to manage.
           </p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
             <Link href="/contact" className="button button-primary">
               Book a Call
             </Link>
@@ -33,17 +33,17 @@ export function Hero() {
               Compare Services
             </Link>
           </div>
-          <div className="hero-reveal-delay-1 mt-7 rounded-[18px] border border-white/70 bg-cream/58 p-3 shadow-[0_22px_70px_rgba(41,43,37,0.08)] backdrop-blur-md">
+          <div className="hero-reveal-delay-1 mt-6 rounded-[18px] border border-white/70 bg-cream/58 p-3 shadow-[0_22px_70px_rgba(41,43,37,0.08)] backdrop-blur-md">
             <div className="flex flex-wrap gap-2">
               {trustPoints.map((point) => (
-                <span key={point} className="rounded-full border border-[var(--border)] bg-white/46 px-3 py-2 text-[var(--text-fine)] font-semibold leading-none text-charcoal/76">
+                <span key={point} className="type-fine rounded-full border border-[var(--border)] bg-white/46 px-3 py-2 font-semibold text-charcoal/76">
                   {point}
                 </span>
               ))}
             </div>
           </div>
         </div>
-        <div className="hero-reveal hero-reveal-delay-2 relative mx-auto w-full max-w-[470px] lg:max-w-[520px]">
+        <div className="hero-reveal hero-reveal-delay-2 relative mx-auto w-full max-w-[470px] lg:max-w-[430px] xl:max-w-[470px]">
           <div className="absolute -left-4 top-8 h-36 w-36 rounded-full bg-sage-soft/70 blur-3xl" />
           <div className="absolute -right-6 bottom-10 h-40 w-40 rounded-full bg-gold/16 blur-3xl" />
           <div className="relative rounded-[26px] border border-white/70 bg-cream/62 p-3 shadow-[0_34px_100px_rgba(41,43,37,0.14)] backdrop-blur-md sm:p-4">

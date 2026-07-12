@@ -31,7 +31,7 @@ export default function AboutPage() {
           <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
             {workStarts.map((item) => (
               <article key={item.title} className="surface p-6">
-                <h2 className="type-card-title">{item.title}</h2>
+                <h2 className="type-card-title-sm">{item.title}</h2>
                 <p className="type-card-body mt-3 text-charcoal/72">{item.body}</p>
               </article>
             ))}
