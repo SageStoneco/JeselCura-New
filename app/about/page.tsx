@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { CTA } from "@/components/CTA";
-import { audiences, brand, pageMetadata, workStarts } from "@/content/site";
+import { audiences, brand, calmSystemsFramework, pageMetadata } from "@/content/site";
 import { createMetadata } from "@/lib/metadata";
 
 export const metadata = createMetadata(pageMetadata.about);
@@ -44,7 +44,7 @@ export default function AboutPage() {
           <p className="eyebrow">Calm Systems for Recurring Work</p>
           <h2 className="type-section-title mt-3 max-w-3xl">A practical framework for customer operations that keep repeating</h2>
           <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-            {workStarts.map((item) => (
+            {calmSystemsFramework.map((item) => (
               <article key={item.title} className="surface p-6">
                 <h2 className="type-card-title-sm">{item.title}</h2>
                 <p className="type-card-body mt-3 text-charcoal/72">{item.body}</p>

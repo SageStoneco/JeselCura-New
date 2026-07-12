@@ -144,6 +144,25 @@ export const workStarts = [
   },
 ];
 
+export const calmSystemsFramework = [
+  {
+    title: "Diagnose friction",
+    body: "Find where recurring customer work is breaking down before adding more process or another tool.",
+  },
+  {
+    title: "Map recurring work and workflows",
+    body: "Trace the real onboarding, support, SOP, and handoff work around the systems your team already uses.",
+  },
+  {
+    title: "Prioritize practical systems",
+    body: "Decide which workflows, SOPs, and routines will relieve the most pressure first, without overbuilding.",
+  },
+  {
+    title: "Implement and adjust with the team",
+    body: "Build the systems inside your live workflow, then refine them with the people who run the work day to day.",
+  },
+];
+
 export const faqItems = [
   {
     q: "What does a fractional customer success & operations consultant actually do?",
