@@ -1,14 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { brand } from "@/content/site";
-
-const trustPoints = [
-  "Customer success operations",
-  "Shopify and ecommerce workflows",
-  "SOPs and handoffs",
-  "Support team consistency",
-  "Founder-led operations relief",
-];
+import { brand, trustPoints } from "@/content/site";
 
 export function Hero() {
   return (
@@ -17,30 +9,33 @@ export function Hero() {
       <div className="hero-shell grid items-center gap-8 py-9 sm:py-10 lg:min-h-[calc(100dvh-64px)] lg:grid-cols-[minmax(0,1.18fr)_minmax(340px,0.82fr)] lg:gap-10 lg:py-10 xl:grid-cols-[minmax(0,1.36fr)_minmax(360px,0.64fr)] xl:gap-12">
         <div className="hero-reveal min-w-0">
           <p className="eyebrow max-w-full break-words sm:max-w-2xl">
-            Fractional customer success consultant for SaaS and ecommerce operations
+            Fractional customer success & operations consultant
           </p>
           <h1 className="type-hero mt-5 max-w-[12.5em] break-words pb-1 text-charcoal">
-            Calmer customer operations for lean SaaS, Shopify, and ecommerce teams
+            Fractional customer success & operations for SaaS and Shopify teams.
           </h1>
           <p className="type-hero-copy mt-5 max-w-full break-words text-charcoal/76">
-            Clean up onboarding, support workflows, SOPs, CRM visibility, and customer handoffs before growth gets harder to manage.
+            Build calmer customer operations, clearer ownership, and repeatable systems without hiring another full-time leader.
           </p>
           <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
             <Link href="/contact" className="button button-primary">
-              Book a Call
+              Book a call
             </Link>
             <Link href="/services" className="button button-secondary">
-              Compare Services
+              Explore services
             </Link>
           </div>
-          <div className="hero-reveal-delay-1 mt-6 rounded-[18px] border border-white/70 bg-cream/58 p-3 shadow-[0_22px_70px_rgba(41,43,37,0.08)] backdrop-blur-md">
-            <div className="flex flex-wrap gap-2">
+          <p className="type-fine mt-4 max-w-[58ch] font-semibold text-charcoal/62">
+            We will spend 30 to 45 minutes mapping what is happening in your customer operations and the clearest next step. No pressure and no long-term commitment.
+          </p>
+          <div className="hero-reveal-delay-1 mt-6 rounded-[18px] border border-white/70 bg-cream/58 p-4 shadow-[0_22px_70px_rgba(41,43,37,0.08)] backdrop-blur-md">
+            <ul className="grid gap-2 sm:grid-cols-2">
               {trustPoints.map((point) => (
-                <span key={point} className="type-fine rounded-full border border-[var(--border)] bg-white/46 px-3 py-2 font-semibold text-charcoal/76">
+                <li key={point} className="type-fine rounded-[12px] border border-[var(--border)] bg-white/46 px-3 py-2 font-semibold text-charcoal/76">
                   {point}
-                </span>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         </div>
         <div className="hero-reveal hero-reveal-delay-2 relative mx-auto w-full max-w-[470px] lg:max-w-[430px] xl:max-w-[470px]">
@@ -60,7 +55,7 @@ export function Hero() {
               />
             </div>
             <div className="type-fine absolute bottom-5 left-5 max-w-[270px] rounded-[16px] border border-white/68 bg-cream/78 p-4 font-bold text-charcoal/78 shadow-[0_18px_50px_rgba(41,43,37,0.12)] backdrop-blur-md sm:bottom-7 sm:left-7">
-              Practical customer success and operations support for founder-led teams.
+              Practical customer success and operations support for lean SaaS and Shopify teams.
             </div>
           </div>
         </div>

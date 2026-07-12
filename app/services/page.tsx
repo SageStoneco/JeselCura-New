@@ -3,7 +3,7 @@ import { FAQAccordion } from "@/components/FAQAccordion";
 import { CTA } from "@/components/CTA";
 import { ServiceCard } from "@/components/ServiceCard";
 import { faqItems, pageMetadata } from "@/content/site";
-import { services } from "@/content/services";
+import { primaryServices, services } from "@/content/services";
 import { createMetadata } from "@/lib/metadata";
 
 export const metadata = createMetadata(pageMetadata.services);
@@ -16,7 +16,7 @@ export default function ServicesPage() {
           <p className="eyebrow">Services</p>
           <h1 className="type-page-title mt-4">Customer Success &amp; Operations Services</h1>
           <p className="type-body-lg mt-5 text-charcoal/72">
-            Practical customer success and operations services for SaaS, Shopify, and ecommerce teams that need cleaner onboarding, support workflows, SOPs, CRM processes, and retention operations.
+            Practical support for lean SaaS, Shopify, ecommerce, and service teams that need calmer onboarding, support workflows, SOPs, ownership, and recurring operating rhythms.
           </p>
           <Link href="/contact" className="button button-primary mt-8">
             Book a Call
@@ -24,13 +24,27 @@ export default function ServicesPage() {
         </div>
       </section>
       <section className="section">
-        <div className="container-shell grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {services.map((service) => (
-            <ServiceCard key={service.slug} service={service} />
-          ))}
+        <div className="container-shell">
+          <p className="eyebrow">Primary services</p>
+          <h2 className="type-section-title mt-3 max-w-3xl">Start with the customer operations bottleneck in front of you</h2>
+          <div className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+            {primaryServices.map((service) => (
+              <ServiceCard key={service.slug} service={service} />
+            ))}
+          </div>
         </div>
       </section>
       <section className="section section-soft">
+        <div className="container-shell">
+          <p className="eyebrow">Additional cleanup paths</p>
+          <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {services.filter((service) => !service.priority).map((service) => (
+            <ServiceCard key={service.slug} service={service} />
+          ))}
+          </div>
+        </div>
+      </section>
+      <section className="section">
         <div className="container-shell grid gap-10 lg:grid-cols-[0.85fr_1.15fr]">
           <div>
             <p className="eyebrow">Compare Services</p>

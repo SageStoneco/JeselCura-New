@@ -1,13 +1,14 @@
 import Link from "next/link";
 import { CTA } from "@/components/CTA";
+import { FAQAccordion } from "@/components/FAQAccordion";
 import { Hero } from "@/components/Hero";
 import { JsonLd } from "@/components/JsonLd";
 import { SectionReveal } from "@/components/SectionReveal";
 import { ServiceCard } from "@/components/ServiceCard";
 import { caseStudies } from "@/content/case-studies";
 import { blogPosts } from "@/content/blog";
-import { audiences, homepageAnswer, pageMetadata, whyItWorks, workStarts } from "@/content/site";
-import { services } from "@/content/services";
+import { audiences, faqItems, homepageAnswer, pageMetadata, proofPoints, resourceClusters, whyItWorks, workStarts } from "@/content/site";
+import { primaryServices } from "@/content/services";
 import { createMetadata } from "@/lib/metadata";
 
 export const metadata = createMetadata(pageMetadata.home);
@@ -19,41 +20,11 @@ export default function HomePage() {
       <Hero />
 
       <section className="section">
-        <div className="container-shell">
+        <div className="container-shell grid gap-10 lg:grid-cols-[0.88fr_1.12fr] lg:items-start">
           <SectionReveal>
-            <p className="eyebrow">Service discovery</p>
-            <h2 className="type-section-title mt-3 max-w-3xl">Choose the support path that fits the bottleneck</h2>
-            <p className="type-body-lg mt-6 max-w-3xl text-charcoal/74">{homepageAnswer}</p>
-          </SectionReveal>
-          <div className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
-            {services.slice(0, 4).map((service) => (
-              <SectionReveal key={service.slug}>
-                <ServiceCard service={service} />
-              </SectionReveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section section-soft">
-        <div className="container-shell">
-          <p className="eyebrow">Who this is for</p>
-          <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-            {audiences.map((item) => (
-              <article key={item.title} className="surface p-7">
-                <h3 className="type-card-title-sm">{item.title}</h3>
-                <p className="type-card-body mt-3 text-charcoal/72">{item.body}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="container-shell grid gap-10 lg:grid-cols-[0.9fr_1.1fr]">
-          <SectionReveal>
-            <p className="eyebrow">Why this works</p>
+            <p className="eyebrow">Why this matters</p>
             <h2 className="type-section-title mt-3">The recurring work gets easier to see, own, and improve</h2>
+            <p className="type-body-lg mt-6 max-w-2xl text-charcoal/74">{homepageAnswer}</p>
           </SectionReveal>
           <div className="grid gap-3 sm:grid-cols-2">
             {whyItWorks.map((item) => (
@@ -67,7 +38,54 @@ export default function HomePage() {
 
       <section className="section section-soft">
         <div className="container-shell">
-          <p className="eyebrow">How the work starts</p>
+          <SectionReveal>
+            <p className="eyebrow">Services</p>
+            <h2 className="type-section-title mt-3 max-w-3xl">Choose the support path that fits the operational bottleneck</h2>
+            <p className="type-body-lg mt-6 max-w-3xl text-charcoal/74">
+              Four focused ways to clean up customer-facing systems without overbuilding process or hiring before the team is ready.
+            </p>
+          </SectionReveal>
+          <div className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
+            {primaryServices.map((service) => (
+              <SectionReveal key={service.slug}>
+                <ServiceCard service={service} />
+              </SectionReveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container-shell">
+          <div className="grid gap-10 lg:grid-cols-[0.75fr_1.25fr] lg:items-start">
+            <div>
+              <p className="eyebrow">Proof of fit</p>
+              <h2 className="type-section-title mt-3">Built for lean teams that need calmer customer operations</h2>
+            </div>
+            <div className="grid gap-5 md:grid-cols-3">
+              {proofPoints.map((item) => (
+                <article key={item.title} className="surface p-6">
+                  <h3 className="type-card-title-sm">{item.title}</h3>
+                  <p className="type-card-body mt-3 text-charcoal/72">{item.body}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+          <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+            {audiences.map((item) => (
+              <article key={item.title} className="surface p-6">
+                <h3 className="type-card-title-sm">{item.title}</h3>
+                <p className="type-card-body mt-3 text-charcoal/72">{item.body}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section section-soft">
+        <div className="container-shell">
+          <p className="eyebrow">How it works</p>
+          <h2 className="type-section-title mt-3 max-w-3xl">Simple, practical, and tied to the workflow your team already runs</h2>
           <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
             {workStarts.map((step, index) => (
               <article key={step.title} className="surface p-7">
@@ -84,7 +102,7 @@ export default function HomePage() {
         <div className="container-shell">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="eyebrow">Case study previews</p>
+              <p className="eyebrow">Stories</p>
               <h2 className="type-section-title mt-3">Practical workflow examples for clearer customer operations</h2>
             </div>
             <Link href="/case-studies" className="button button-secondary">
@@ -109,7 +127,23 @@ export default function HomePage() {
 
       <section className="section section-soft">
         <div className="container-shell">
-          <p className="eyebrow">Latest resources</p>
+          <p className="eyebrow">Resources</p>
+          <h2 className="type-section-title mt-3 max-w-3xl">Read by the system you need to improve</h2>
+          <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+            {resourceClusters.map((cluster) => (
+              <article key={cluster.title} className="surface p-6">
+                <h3 className="type-card-title-sm">{cluster.title}</h3>
+                <p className="type-card-body mt-3 text-charcoal/72">{cluster.description}</p>
+                <div className="mt-5 grid gap-2">
+                  {cluster.links.map((link) => (
+                    <Link key={link.href} href={link.href} className="type-fine font-bold text-charcoal underline decoration-sage/45 decoration-2 underline-offset-4 hover:text-sage">
+                      {link.label}
+                    </Link>
+                  ))}
+                </div>
+              </article>
+            ))}
+          </div>
           <div className="mt-8 grid gap-5 md:grid-cols-3">
             {blogPosts.slice(0, 3).map((post) => (
               <article key={post.slug} className="surface p-7">
@@ -122,6 +156,19 @@ export default function HomePage() {
               </article>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container-shell grid gap-10 lg:grid-cols-[0.85fr_1.15fr]">
+          <div>
+            <p className="eyebrow">FAQ</p>
+            <h2 className="type-section-title mt-3">Questions before you book a call</h2>
+            <p className="type-body-lg mt-5 text-charcoal/72">
+              A few practical answers about scope, timing, tools, and what the first 90 days can improve.
+            </p>
+          </div>
+          <FAQAccordion items={faqItems.slice(0, 5)} />
         </div>
       </section>
 

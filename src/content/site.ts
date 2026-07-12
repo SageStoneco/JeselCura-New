@@ -26,15 +26,14 @@ export const navLinks = [
   { label: "Home", href: "/" },
   { label: "Services", href: "/services" },
   { label: "Case Studies", href: "/case-studies" },
-  { label: "About Jesel", href: "/about" },
   { label: "Resources", href: "/blog" },
-  { label: "Contact", href: "/contact" },
+  { label: "About", href: "/about" },
 ] as const;
 
 export const pageMetadata = {
   home: {
     path: "/",
-    title: "Fractional Customer Success Consultant | Jesel Cura",
+    title: "Fractional Customer Success Consultant for SaaS & Shopify | Jesel Cura",
     description:
       "Customer success and operations support for SaaS, Shopify, and ecommerce teams improving onboarding, SOPs, CRM visibility, and retention workflows.",
   },
@@ -89,14 +88,13 @@ export const pageMetadata = {
 };
 
 export const homepageAnswer =
-  "Jesel Cura helps lean SaaS, Shopify, and ecommerce teams make customer operations easier to run. The work focuses on onboarding workflows, support handoffs, SOPs, CRM visibility, customer communication, and recurring routines that affect retention and customer experience. Teams usually need this support when founders still own too much customer follow-up, support answers vary by teammate, onboarding depends on memory, or customer status is hard to see inside existing tools. Jesel starts by identifying the bottleneck, mapping how work moves today, and turning repeated tasks into practical systems the team can maintain. That can include cleaner checklists, customer templates, escalation paths, CRM views, support macros, documentation rhythms, owner-ready reporting, and weekly clarity. The result is calmer execution: clearer ownership, better follow-up, cleaner documentation, and customer-facing workflows that can scale without immediately adding another full-time role.";
+  "For teams where customer work has outgrown founder memory, side-channel updates, and one-off fixes. The work turns recurring onboarding, support, SOP, handoff, and reporting friction into practical systems your team can keep using.";
 
 export const trustPoints = [
-  "Customer success operations",
-  "Shopify and ecommerce workflows",
-  "SOPs and handoffs",
-  "Support team consistency",
-  "Founder-led operations relief",
+  "Cleaner onboarding workflows that stop slipping through the cracks.",
+  "Support queues that feel calmer and more predictable.",
+  "SOPs that match how your team actually works day to day.",
+  "Operating rhythms that keep your team out of constant firefighting.",
 ];
 
 export const audiences = [
@@ -119,57 +117,107 @@ export const audiences = [
 ];
 
 export const whyItWorks = [
-  "Diagnose customer friction before adding more process.",
-  "Clean up workflows around the tools the team already uses.",
-  "Document repeatable systems close to the work.",
-  "Improve handoffs so customer context does not disappear.",
-  "Create customer-facing consistency without removing human judgment.",
-  "Give founders clearer operating visibility.",
+  "Diagnose customer friction before adding more process or another tool.",
+  "Map the real workflow around the systems your team already uses.",
+  "Turn recurring questions into SOPs, templates, checklists, and ownership notes.",
+  "Improve handoffs so customer context does not disappear between people.",
+  "Create calmer customer-facing consistency without removing human judgment.",
+  "Give founders and operators clearer visibility into what needs attention.",
 ];
 
 export const workStarts = [
   {
-    title: "Identify the bottleneck",
-    body: "Review the recurring customer, support, onboarding, CRM, and handoff moments that slow the team down.",
+    title: "Initial call",
+    body: "Spend 30 to 45 minutes mapping what is happening in your customer operations and where the pressure is showing up.",
   },
   {
-    title: "Map the workflow",
+    title: "Audit",
+    body: "Review the recurring onboarding, support, SOP, CRM, and handoff moments that slow the team down.",
+  },
+  {
+    title: "Design and prioritize",
     body: "Name the trigger, owner, next action, tools, and definition of done for the work that repeats.",
   },
   {
-    title: "Prioritize the fixes",
-    body: "Separate urgent friction from nice-to-have cleanup so the team knows what to improve first.",
-  },
-  {
-    title: "Implement practical systems",
-    body: "Create SOPs, templates, checklists, CRM views, and routines people can actually maintain.",
+    title: "Implement and adjust",
+    body: "Create SOPs, templates, checklists, CRM views, and routines your team can maintain in the real workflow.",
   },
 ];
 
 export const faqItems = [
   {
-    q: "What does a fractional customer success consultant do?",
-    a: "A fractional customer success consultant helps improve onboarding, support workflows, customer handoffs, retention processes, documentation, and customer experience without requiring a full-time hire.",
+    q: "What does a fractional customer success & operations consultant actually do?",
+    a: "A fractional customer success and operations consultant helps improve onboarding, support workflows, customer handoffs, SOPs, retention routines, reporting visibility, and recurring customer work without requiring another full-time leader.",
   },
   {
-    q: "Do you work with SaaS startups?",
-    a: "Yes. I support early and lean SaaS teams that need clearer onboarding, customer success workflows, support processes, SOPs, and operational follow-through.",
+    q: "How long does a typical engagement last?",
+    a: "Many projects start with a focused audit or cleanup sprint, then move into implementation support if the team needs help rolling out workflows, SOPs, CRM views, or operating rhythms.",
   },
   {
-    q: "Do you work with Shopify or ecommerce brands?",
-    a: "Yes. I help Shopify and ecommerce teams improve support workflows, backend operations, order-related processes, documentation, and post-purchase customer experience.",
+    q: "Do you work directly with our CS and support team or just leadership?",
+    a: "Both. The best work usually includes leadership context plus practical input from the people handling onboarding, support, customer questions, SOPs, and daily handoffs.",
   },
   {
-    q: "Can you help if our SOPs are outdated or missing?",
-    a: "Yes. I can audit existing documentation, identify missing procedures, clean up outdated SOPs, and create practical documentation your team can actually use.",
+    q: "Can you work across our existing tools like CRM, helpdesk, Shopify, or PMS?",
+    a: "Yes. The work is designed around your existing tools first. That can include CRM views, helpdesk categories, Shopify support workflows, SOP libraries, reporting notes, or property management workflows.",
   },
   {
-    q: "Can you improve our onboarding workflow?",
-    a: "Yes. I help map onboarding steps, clarify ownership, improve customer handoffs, create templates, and document the process so onboarding feels more consistent.",
+    q: "What kind of outcomes should we expect in the first 90 days?",
+    a: "Expect clearer workflow ownership, fewer missed handoffs, more usable SOPs, calmer support routines, cleaner customer status visibility, and a more practical operating rhythm for recurring work.",
   },
   {
     q: "How do we start working together?",
-    a: "Book a discovery call so we can discuss your current workflows, customer experience challenges, team capacity, and the right next step.",
+    a: "Book a call so we can spend 30 to 45 minutes mapping what is happening in your customer operations and the clearest next step. No pressure and no long-term commitment.",
+  },
+];
+
+export const proofPoints = [
+  {
+    title: "Recurring work becomes visible",
+    body: "Customer status, handoffs, blockers, and next actions move out of memory and into lightweight systems the team can trust.",
+  },
+  {
+    title: "Teams stop reinventing the same answer",
+    body: "Support responses, onboarding steps, SOPs, and customer updates become easier to reuse without making the experience feel robotic.",
+  },
+  {
+    title: "Founders get cleaner operating signal",
+    body: "The team can see what is slipping, what needs escalation, and where customer friction keeps repeating.",
+  },
+];
+
+export const resourceClusters = [
+  {
+    title: "Fractional CS",
+    description: "Operating rhythms, customer ownership, retention routines, and founder relief for lean SaaS teams.",
+    links: [
+      { label: "Operating Rhythms for Remote Teams", href: "/blog/operating-rhythms-for-remote-teams" },
+      { label: "Fractional CS support", href: "/fractional-customer-success-manager" },
+    ],
+  },
+  {
+    title: "Shopify operations",
+    description: "Support queues, order issues, fulfillment handoffs, and post-purchase customer workflows.",
+    links: [
+      { label: "Shopify Support Workflow Checklist", href: "/blog/shopify-customer-support-workflow-checklist" },
+      { label: "Shopify operations support", href: "/shopify-operations-support" },
+    ],
+  },
+  {
+    title: "SOP systems",
+    description: "Practical documentation for teams that need repeatable work without process theater.",
+    links: [
+      { label: "How to Build SOPs That Help Your Team Scale", href: "/blog/build-sops-that-help-your-team-scale" },
+      { label: "SOP consulting", href: "/sop-consulting" },
+    ],
+  },
+  {
+    title: "Onboarding workflows",
+    description: "Cleaner activation paths, handoffs, CRM stages, customer updates, and follow-up routines.",
+    links: [
+      { label: "Improve SaaS Customer Onboarding", href: "/blog/improve-saas-customer-onboarding" },
+      { label: "Onboarding workflow cleanup", href: "/customer-onboarding-workflows" },
+    ],
   },
 ];
 

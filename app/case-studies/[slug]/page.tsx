@@ -41,9 +41,17 @@ export default async function CaseStudyPage({ params }: PageProps) {
       </section>
       <section className="section">
         <div className="container-shell grid gap-6 lg:grid-cols-2">
-          <article className="surface p-6"><h2 className="type-card-title">Client context</h2><p className="type-card-body mt-4 text-charcoal/72">A lean {study.category.toLowerCase()} team needed practical workflow clarity without exposing confidential client details, performance metrics, or internal account data.</p></article>
+          <article className="surface border-gold/45 bg-sage-soft/45 p-6 lg:col-span-2">
+            <p className="eyebrow">Results Snapshot</p>
+            <ul className="mt-5 grid gap-3 md:grid-cols-3">
+              {study.resultSnapshot.map((item) => (
+                <li key={item} className="surface type-card-body bg-cream/78 p-4 font-semibold text-charcoal/78">{item}</li>
+              ))}
+            </ul>
+          </article>
+          <article className="surface p-6"><h2 className="type-card-title">Context</h2><p className="type-card-body mt-4 text-charcoal/72">{study.context}</p></article>
           <article className="surface p-6"><h2 className="type-card-title">Operational challenge</h2><p className="type-card-body mt-4 text-charcoal/72">{study.problem}</p></article>
-          <article className="surface p-6"><h2 className="type-card-title">Gaps identified</h2><ul className="type-card-body mt-4 grid gap-3 text-charcoal/72">{study.learnings.map((item) => <li key={item}>• {item}</li>)}</ul></article>
+          <article className="surface p-6"><h2 className="type-card-title">Lessons for similar teams</h2><ul className="type-card-body mt-4 grid gap-3 text-charcoal/72">{study.learnings.map((item) => <li key={item}>• {item}</li>)}</ul></article>
           <article className="surface p-6"><h2 className="type-card-title">What was changed</h2><ul className="type-card-body mt-4 grid gap-3 text-charcoal/72">{study.changed.map((item) => <li key={item}>• {item}</li>)}</ul></article>
           <article className="surface p-6"><h2 className="type-card-title">Deliverables</h2><ul className="type-card-body mt-4 grid gap-3 text-charcoal/72"><li>• End-to-end workflow review</li><li>• Ownership and handoff checkpoints</li><li>• Reusable SOP notes and customer communication templates</li><li>• Practical next-step recommendations tied to the live workflow</li></ul></article>
           <article className="surface p-6"><h2 className="type-card-title">Outcome</h2><p className="type-card-body mt-4 text-charcoal/72">{study.outcome}</p></article>

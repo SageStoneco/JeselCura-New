@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { CTA } from "@/components/CTA";
 import { blogPosts } from "@/content/blog";
-import { pageMetadata } from "@/content/site";
+import { pageMetadata, resourceClusters } from "@/content/site";
 import { createMetadata } from "@/lib/metadata";
 
 export const metadata = createMetadata(pageMetadata.blog);
@@ -16,6 +16,27 @@ export default function BlogPage() {
           <p className="type-body-lg mt-5 text-charcoal/72">
             Practical resources for onboarding, support operations, SOPs, Shopify workflows, CRM cleanup, and retention routines.
           </p>
+        </div>
+      </section>
+      <section className="section">
+        <div className="container-shell">
+          <p className="eyebrow">Content clusters</p>
+          <h2 className="type-section-title mt-3 max-w-3xl">Find the resources closest to the workflow you need to fix</h2>
+          <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+            {resourceClusters.map((cluster) => (
+              <article key={cluster.title} className="surface p-6">
+                <h2 className="type-card-title-sm">{cluster.title}</h2>
+                <p className="type-card-body mt-3 text-charcoal/72">{cluster.description}</p>
+                <div className="mt-5 grid gap-2">
+                  {cluster.links.map((link) => (
+                    <Link key={link.href} href={link.href} className="type-fine font-bold text-charcoal underline decoration-sage/45 decoration-2 underline-offset-4 hover:text-sage">
+                      {link.label}
+                    </Link>
+                  ))}
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
       <section className="section">

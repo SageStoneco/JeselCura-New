@@ -7,6 +7,11 @@ export type ServicePage = {
   eyebrow: string;
   bestFor: string;
   summary: string;
+  priority?: boolean;
+  heroSubtitle?: string;
+  microcopy?: string;
+  whoFor?: string[];
+  workOn?: string[];
   problems: string[];
   deliverables: string[];
   outcomes: string[];
@@ -15,15 +20,27 @@ export type ServicePage = {
 export const services: ServicePage[] = [
   {
     slug: "fractional-customer-success-manager",
-    title: "Fractional Customer Success Manager for Lean SaaS & Ecommerce Teams",
-    shortTitle: "Fractional CS Leadership",
-    metadataTitle: "Fractional Customer Success Manager | Jesel Cura",
+    title: "Fractional customer success & operations for lean SaaS teams.",
+    shortTitle: "Fractional Customer Success & Operations",
+    metadataTitle: "Fractional Customer Success & Operations | Jesel Cura",
     description:
-      "Ongoing customer success support for SaaS, Shopify, and ecommerce teams that need onboarding, SOPs, CRM visibility, and retention routines.",
-    eyebrow: "Fractional customer success manager",
-    bestFor: "Lean teams that need ongoing customer success and operations support without another full-time hire.",
+      "Senior-level customer success and operations support focused on onboarding workflows, SOPs, ownership, handoffs, and operating rhythms.",
+    eyebrow: "Fractional customer success & operations",
+    bestFor: "For SaaS teams who need senior customer success and operations support but are not ready for another full-time leader.",
     summary:
-      "Ongoing support for cleaner onboarding, stronger customer handoffs, reliable follow-up, CRM visibility, and customer success routines.",
+      "For SaaS teams who need senior customer success and operations support but are not ready for another full-time leader. We work on recurring workflows, ownership, handoffs, and rhythms so your team can stop running on adrenaline.",
+    priority: true,
+    heroSubtitle:
+      "Get senior-level customer success and operations support focused on workflows, SOPs, and recurring work without hiring another full-time leader.",
+    microcopy:
+      "We will spend 30 to 45 minutes mapping what is happening in your customer operations and the clearest next step. No pressure and no long-term commitment.",
+    whoFor: [
+      "Founder-led SaaS teams where customer follow-up still depends too much on the founder.",
+      "Lean CS or support teams that need clearer ownership, handoffs, and recurring rhythms.",
+      "Teams preparing for growth but not ready for another full-time customer success leader.",
+      "Operators who need practical execution support across onboarding, retention, and customer communication.",
+    ],
+    workOn: ["Customer onboarding workflows", "Support queues and escalation paths", "SOPs and customer communication templates", "Customer ownership and handoffs", "Operating rhythms and visibility routines"],
     problems: ["Founder still owns repeat customer work", "Customer status is hard to see", "Support and onboarding handoffs vary", "Retention follow-up happens reactively"],
     deliverables: ["CS operating rhythm", "Onboarding and retention workflow support", "Support process improvement", "SOP and CRM cleanup", "Weekly execution and follow-through"],
     outcomes: ["Less founder dependency", "Clearer customer ownership", "More consistent customer communication", "Practical systems the team can maintain"],
@@ -47,14 +64,26 @@ export const services: ServicePage[] = [
   {
     slug: "shopify-operations-support",
     title: "Shopify Operations Support for Growing Ecommerce Teams",
-    shortTitle: "Shopify Operations Support",
+    shortTitle: "Shopify & Ecommerce Operations Support",
     metadataTitle: "Shopify Operations Support | Jesel Cura",
     description:
       "Shopify operations support for order handoffs, inbox organization, repeatable support processes, SOPs, and customer experience operations.",
-    eyebrow: "Shopify operations support",
+    eyebrow: "Shopify & ecommerce operations support",
     bestFor: "Shopify and ecommerce teams managing growing support volume and order-related customer questions.",
     summary:
-      "Support workflows, order and customer handoffs, inbox organization, repeatable support processes, and customer experience operations.",
+      "For Shopify and ecommerce operators whose support and fulfillment workflows are growing faster than their systems. We help you clean up queues, SOPs, and handoffs so your team delivers consistent, calm customer experiences at scale.",
+    priority: true,
+    heroSubtitle:
+      "Clean up support queues, fulfillment handoffs, SOPs, and customer communication so growing order volume does not turn into daily firefighting.",
+    microcopy:
+      "We will spend 30 to 45 minutes mapping your Shopify support and operations workflow, then identify the clearest next step.",
+    whoFor: [
+      "Shopify brands whose support queue is growing faster than their current process.",
+      "Ecommerce teams handling order issues, returns, fulfillment questions, and post-purchase updates reactively.",
+      "Operators who need SOPs, templates, and clearer handoffs between support and fulfillment.",
+      "Lean teams that want calmer customer experiences without adding unnecessary complexity.",
+    ],
+    workOn: ["Support queue triage", "Order issue workflows", "Refund, return, and fulfillment handoffs", "Support macros and SOPs", "Post-purchase customer communication"],
     problems: ["Order questions are handled differently each time", "Support macros and escalations are unclear", "Refund and return SOPs are missing", "Post-purchase follow-up depends on memory"],
     deliverables: ["Shopify support workflow review", "Order issue process cleanup", "Support macros and SOPs", "Escalation path documentation", "Retention-focused customer communication"],
     outcomes: ["Faster, more consistent customer responses", "Clearer order issue ownership", "Cleaner support documentation", "Better post-purchase customer experience"],
@@ -69,7 +98,19 @@ export const services: ServicePage[] = [
     eyebrow: "Customer onboarding workflow consultant",
     bestFor: "Teams whose onboarding depends on manual reminders, unclear ownership, or inconsistent customer handoffs.",
     summary:
-      "Cleaner onboarding steps, handoffs, documentation, checklists, and visibility so customers understand what happens next.",
+      "For SaaS and service teams where onboarding is spread across docs, emails, and manual reminders. We clarify ownership, standardize steps, and build practical workflows in your CRM and tools so more customers reach outcomes without chasing.",
+    priority: true,
+    heroSubtitle:
+      "Clarify ownership, standardize onboarding steps, and create practical workflows inside your CRM and tools so customers reach outcomes without chasing.",
+    microcopy:
+      "We will spend 30 to 45 minutes mapping your onboarding workflow and identifying the clearest next step.",
+    whoFor: [
+      "SaaS and service teams where onboarding lives across docs, email, meetings, and manual reminders.",
+      "Teams with inconsistent customer handoffs after signup, sale, or kickoff.",
+      "Operators who need clearer activation steps, customer updates, and CRM visibility.",
+      "Lean teams that want more customers reaching outcomes without adding more tools first.",
+    ],
+    workOn: ["Kickoff and handoff workflows", "Activation checklists", "CRM stages and next actions", "Customer update templates", "Blocker visibility and escalation notes"],
     problems: ["Onboarding varies by teammate", "Customers are unsure what happens next", "CRM stages do not show true status", "Sales or support handoffs lose context"],
     deliverables: ["Journey map", "Onboarding checklist", "CRM stage recommendations", "Customer communication templates", "Activation and handoff notes"],
     outcomes: ["Clearer path to first value", "Less manual chasing", "More consistent customer communication", "Better blocker visibility"],
@@ -84,7 +125,19 @@ export const services: ServicePage[] = [
     eyebrow: "SOP consultant for small teams",
     bestFor: "Growing teams that keep reinventing the same work and need durable documentation.",
     summary:
-      "Document repeatable workflows so growing teams can delegate more clearly without burying people in process nobody uses.",
+      "For lean teams that keep reinventing the same work. We co-create SOPs that match how your team actually operates, reduce friction, and make recurring tasks easier to hand off and improve over time.",
+    priority: true,
+    heroSubtitle:
+      "Create practical SOPs that match how your team actually works, reduce repeated questions, and make recurring tasks easier to hand off.",
+    microcopy:
+      "We will spend 30 to 45 minutes mapping the recurring work that needs documentation and the clearest next step.",
+    whoFor: [
+      "Lean teams that keep answering the same operational questions.",
+      "Founders or managers who need to delegate recurring work more clearly.",
+      "Teams with scattered documentation, stale SOPs, or process notes nobody uses.",
+      "Operators who want practical documentation close to the work, not a heavy policy library.",
+    ],
+    workOn: ["Workflow documentation", "Handoff checklists", "Customer and internal templates", "Knowledge base structure", "SOP maintenance rhythms"],
     problems: ["SOPs are scattered or missing", "Work depends on memory", "New team members ramp slowly", "Handoffs do not have a source of truth"],
     deliverables: ["SOP audit", "Workflow documentation", "Handoff checklists", "Knowledge base structure", "Monthly maintenance rhythm"],
     outcomes: ["Reusable documentation", "Clearer delegation", "Less repeated explanation", "More consistent execution"],
@@ -154,3 +207,5 @@ export const services: ServicePage[] = [
 export function getService(slug: string) {
   return services.find((service) => service.slug === slug);
 }
+
+export const primaryServices = services.filter((service) => service.priority);

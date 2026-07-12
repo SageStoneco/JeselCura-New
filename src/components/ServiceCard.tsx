@@ -9,7 +9,7 @@ export function ServiceCard({ service }: { service: ServicePage }) {
       <p className="type-card-body mt-4 flex-1 text-charcoal/72">{service.summary}</p>
       <p className="type-fine mt-5 font-bold text-charcoal/80">{service.bestFor}</p>
       <Link href={`/${service.slug}`} className="mt-7 inline-flex font-bold text-charcoal underline decoration-sage/45 decoration-2 underline-offset-4 group-hover:text-sage">
-        View service
+        View service →
       </Link>
     </article>
   );

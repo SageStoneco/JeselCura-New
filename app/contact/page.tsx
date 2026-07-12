@@ -12,17 +12,27 @@ export default function ContactPage() {
       <section className="section section-soft">
         <div className="container-shell max-w-4xl text-center">
           <p className="eyebrow">Contact</p>
-          <h1 className="type-page-title mt-4">Contact Jesel Cura</h1>
+          <h1 className="type-page-title mt-4">Book a call with Jesel Cura</h1>
           <p className="type-body-lg mt-5 text-charcoal/72">
-            Tell me what is happening with your onboarding, support workflows, SOPs, CRM processes, or retention operations. I will reply with the clearest next step.
+            This call is for lean SaaS, Shopify, ecommerce, service, and operations teams that need clearer customer onboarding, support workflows, SOPs, CRM visibility, or recurring work systems.
+          </p>
+          <Link href={contactInfo.calendar} className="button button-primary mt-8">
+            Book a call
+          </Link>
+          <p className="type-fine mx-auto mt-4 max-w-2xl font-semibold text-charcoal/62">
+            We will spend 30 to 45 minutes mapping what is happening, where customer work is slipping, and the clearest next step. No pressure and no long-term commitment.
           </p>
         </div>
       </section>
       <section className="section">
         <div className="container-shell grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
           <aside className="surface p-6">
-            <h2 className="type-subsection-title">A few ways to reach me</h2>
+            <h2 className="type-subsection-title">What happens next</h2>
             <div className="type-card-body mt-6 grid gap-4 text-charcoal/72">
+              <p><strong>Who it is for:</strong> Teams with customer-facing workflows that feel reactive, unclear, or too founder-dependent.</p>
+              <p><strong>What we cover:</strong> Current tools, team capacity, recurring friction, missed handoffs, and the practical next step.</p>
+              <p><strong>Response time:</strong> If you use the form, I usually reply within 1 to 2 business days.</p>
+              <p><strong>Privacy:</strong> Share only what is safe to include. Client and workflow details can stay anonymized until we agree on scope.</p>
               <p><strong>Email:</strong> <a href={`mailto:${contactInfo.email}`}>{contactInfo.email}</a></p>
               <p><strong>Book a call:</strong> <a href={contactInfo.calendar}>Schedule a 30-minute intro</a></p>
               <p><strong>LinkedIn:</strong> <a href={contactInfo.linkedin}>Connect with me</a></p>

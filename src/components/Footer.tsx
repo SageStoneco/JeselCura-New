@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { brand, contactInfo, navLinks } from "@/content/site";
-import { services } from "@/content/services";
+import { primaryServices } from "@/content/services";
 
 export function Footer() {
   return (
@@ -28,7 +28,7 @@ export function Footer() {
         <div>
           <h2 className="footer-text font-bold tracking-normal">Priority services</h2>
           <ul className="footer-text mt-4 grid gap-2.5 font-semibold text-charcoal/70">
-            {services.slice(0, 5).map((service) => (
+            {primaryServices.map((service) => (
               <li key={service.slug}>
                 <Link href={`/${service.slug}`} className="hover:text-charcoal">
                   {service.shortTitle}
