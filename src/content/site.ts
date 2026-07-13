@@ -1,7 +1,7 @@
 export const site = {
   name: "Jesel Cura",
   url: "https://www.jeselcura.me",
-  defaultImage: "/assets/og-image.svg",
+  defaultImage: "/assets/og-image.png",
   description:
     "Fractional customer success and operations consulting for SaaS, Shopify, and ecommerce teams.",
 };
@@ -16,7 +16,8 @@ export const contactInfo = {
 };
 
 export const brand = {
-  wordmark: "/brand/jesel-cura-logo-horizontal.png",
+  wordmark: "/brand/jesel-cura-logo-horizontal-no-tagline.png",
+  wordmarkTagline: "/brand/jesel-cura-logo-horizontal.png",
   monogram: "/brand/jesel-cura-icon.png",
   portrait: "/images/jess-portrait.jpg",
   casualPortrait: "/images/jess-casual.jpg",
