@@ -132,8 +132,8 @@ schema + AI answers), and internal links per §2.
 
 ## Quick-win checklist (do first)
 
-- [ ] Compress `jess-portrait.jpg` / `jess-casual.jpg` to ≤250KB (or WebP).
-- [x] Add `/experience` + `/faq` to footer (de-orphan) — done in audit branch.
-- [ ] Add credibility trust strip (honest industries/tools).
-- [ ] Collect + add 3–6 real testimonials.
+- [x] Compress `jess-portrait.jpg` / `jess-casual.jpg` — done (~880KB→133KB, ~834KB→183KB).
+- [x] Add `/experience` + `/faq` to footer (de-orphan) — done.
+- [x] Add credibility trust strip (honest industries/tools) — done.
+- [ ] Collect + add 3–6 real testimonials (awaiting your quotes).
 - [ ] Publish first 2 cluster articles.

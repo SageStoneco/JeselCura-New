@@ -98,6 +98,22 @@ export const trustPoints = [
   "Operating rhythms that keep your team out of constant firefighting.",
 ];
 
+export const credibility = {
+  industriesLead: "Operations & customer success experience across",
+  industries: ["SaaS", "Ecommerce & Shopify", "Real estate operations", "Service teams"],
+  toolsLead: "Built to work inside your tools",
+  tools: ["CRM", "Helpdesk", "Shopify", "PMS", "SOP libraries"],
+};
+
+export const whyWorkWithMe = [
+  { title: "Diagnose before adding", body: "We find the real customer friction before adding more process or another tool." },
+  { title: "Map the real workflow", body: "Systems are built around the tools and steps your team already uses day to day." },
+  { title: "Turn repeats into SOPs", body: "Recurring questions become SOPs, templates, checklists, and clear ownership notes." },
+  { title: "Protect the handoffs", body: "Customer context stops disappearing between people, tools, and teams." },
+  { title: "Calm, not robotic", body: "More consistent customer-facing work without removing human judgment." },
+  { title: "Clear operating signal", body: "Founders and operators get visibility into what actually needs attention." },
+];
+
 export const audiences = [
   {
     title: "Founder-led teams",
