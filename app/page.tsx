@@ -5,9 +5,10 @@ import { Hero } from "@/components/Hero";
 import { JsonLd } from "@/components/JsonLd";
 import { SectionReveal } from "@/components/SectionReveal";
 import { ServiceCard } from "@/components/ServiceCard";
+import { TrustStrip } from "@/components/TrustStrip";
 import { caseStudies } from "@/content/case-studies";
 import { blogPosts } from "@/content/blog";
-import { audiences, faqItems, homepageAnswer, pageMetadata, proofPoints, resourceClusters, whyItWorks, workStarts } from "@/content/site";
+import { audiences, faqItems, homepageAnswer, pageMetadata, proofPoints, resourceClusters, whyWorkWithMe, workStarts } from "@/content/site";
 import { primaryServices } from "@/content/services";
 import { createMetadata } from "@/lib/metadata";
 
@@ -18,6 +19,7 @@ export default function HomePage() {
     <>
       <JsonLd />
       <Hero />
+      <TrustStrip />
 
       <section className="section">
         <div className="container-shell grid gap-10 lg:grid-cols-[0.88fr_1.12fr] lg:items-start">
@@ -27,9 +29,10 @@ export default function HomePage() {
             <p className="type-body-lg mt-6 max-w-2xl text-charcoal/74">{homepageAnswer}</p>
           </SectionReveal>
           <div className="grid gap-3 sm:grid-cols-2">
-            {whyItWorks.map((item) => (
-              <div key={item} className="surface type-card-body p-5 font-bold text-charcoal/80">
-                {item}
+            {whyWorkWithMe.map((item) => (
+              <div key={item.title} className="surface p-5">
+                <h3 className="type-card-title-sm">{item.title}</h3>
+                <p className="type-card-body mt-2 text-charcoal/72">{item.body}</p>
               </div>
             ))}
           </div>

@@ -8,7 +8,7 @@ export function Footer() {
     <footer className="border-t border-[var(--border)] bg-[#eef1f0]">
       <div className="container-shell grid gap-10 py-16 md:grid-cols-2 lg:grid-cols-[1.25fr_0.9fr_1fr_1fr]">
         <div>
-          <Image src={brand.wordmark} alt="Jesel Cura logo" width={1800} height={480} className="h-10 w-auto object-contain" />
+          <Image src={brand.wordmark} alt="Jesel Cura logo" width={1800} height={480} className="h-11 w-auto object-contain" />
           <p className="footer-text mt-5 max-w-sm text-charcoal/72">
             Fractional customer success and operations consulting for SaaS, Shopify, and ecommerce teams that need clearer onboarding, support workflows, SOPs, and handoffs.
           </p>
@@ -23,6 +23,16 @@ export function Footer() {
                 </Link>
               </li>
             ))}
+            <li>
+              <Link href="/experience" className="hover:text-charcoal">
+                Experience
+              </Link>
+            </li>
+            <li>
+              <Link href="/faq" className="hover:text-charcoal">
+                FAQ
+              </Link>
+            </li>
           </ul>
         </div>
         <div>
