@@ -23,6 +23,16 @@ export function Footer() {
                 </Link>
               </li>
             ))}
+            <li>
+              <Link href="/experience" className="hover:text-charcoal">
+                Experience
+              </Link>
+            </li>
+            <li>
+              <Link href="/faq" className="hover:text-charcoal">
+                FAQ
+              </Link>
+            </li>
           </ul>
         </div>
         <div>
