@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Eyebrow } from "@/components/Eyebrow";
 import { brand, trustPoints } from "@/content/site";
 
 export function Hero() {
@@ -7,9 +8,9 @@ export function Hero() {
     <section className="relative overflow-hidden border-b border-[var(--border)] bg-cloud">
       <div className="hero-shell grid items-center gap-8 py-9 sm:py-10 lg:min-h-[calc(100dvh-64px)] lg:grid-cols-[minmax(0,1.18fr)_minmax(340px,0.82fr)] lg:gap-10 lg:py-10 xl:grid-cols-[minmax(0,1.36fr)_minmax(360px,0.64fr)] xl:gap-12">
         <div className="hero-reveal min-w-0">
-          <p className="eyebrow max-w-full break-words sm:max-w-2xl">
+          <Eyebrow className="max-w-full sm:max-w-2xl">
             Fractional Customer Success &amp; Operations
-          </p>
+          </Eyebrow>
           <h1 className="type-hero mt-5 max-w-[12.5em] break-words pb-1 text-plum">
             Turning customer signal into <span className="text-coral">systems that scale</span>.
           </h1>

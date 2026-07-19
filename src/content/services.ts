@@ -28,7 +28,7 @@ export const services: ServicePage[] = [
     eyebrow: "Fractional customer success & operations",
     bestFor: "For SaaS teams who need senior customer success and operations support but are not ready for another full-time leader.",
     summary:
-      "For SaaS teams who need senior customer success and operations support but are not ready for another full-time leader. We work on recurring workflows, ownership, handoffs, and rhythms so your team can stop running on adrenaline.",
+      "We work on recurring workflows, ownership, handoffs, and rhythms so your team can stop running on adrenaline — senior support without another full-time hire.",
     priority: true,
     heroSubtitle:
       "Get senior-level customer success and operations support focused on workflows, SOPs, and recurring work without hiring another full-time leader.",

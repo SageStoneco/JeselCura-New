@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Eyebrow } from "@/components/Eyebrow";
 
 export function CTA({
   title = "Ready to make your customer operations easier to run?",
@@ -11,7 +12,7 @@ export function CTA({
     <section className="section bg-charcoal text-ivory">
       <div className="container-shell grid gap-8 lg:grid-cols-[1fr_auto] lg:items-center">
         <div>
-          <p className="eyebrow text-sand">Next step</p>
+          <Eyebrow className="text-sand">Next step</Eyebrow>
           <h2 className="type-section-title-compact mt-3 max-w-3xl">{title}</h2>
           <p className="type-body-lg mt-5 max-w-2xl text-ivory/76">{description}</p>
         </div>
