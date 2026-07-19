@@ -1,0 +1,193 @@
+---
+name: JeselCura
+description: Bold, warm, colorful brand for a fractional Customer Success & Operations consultant — energetic, clear, never chaotic.
+colors:
+  ink-plum: "#1f1033"
+  signal-coral: "#ff5d73"
+  golden-pulse: "#ffb627"
+  teal-clarity: "#00b8a9"
+  cloud-white: "#fbf9ff"
+  soft-lavender: "#e8e1f5"
+  lavender-gray: "#e3deec"
+  muted-plum: "#574f63"
+typography:
+  hero:
+    fontFamily: "Fraunces, Georgia, serif"
+    fontSize: "clamp(2.5rem, calc(1.75rem + 3.2vw), 4.25rem)"
+    fontWeight: 700
+    lineHeight: 0.98
+    letterSpacing: "-0.045em"
+  section-title:
+    fontFamily: "Fraunces, Georgia, serif"
+    fontSize: "clamp(2.15rem, calc(1.45rem + 2.1vw), 3rem)"
+    fontWeight: 700
+    lineHeight: 1.02
+    letterSpacing: "-0.04em"
+  card-title:
+    fontFamily: "Fraunces, Georgia, serif"
+    fontSize: "clamp(1.125rem, calc(1rem + 0.35vw), 1.375rem)"
+    fontWeight: 600
+    lineHeight: 1.12
+    letterSpacing: "-0.025em"
+  body:
+    fontFamily: "Inter, system-ui, sans-serif"
+    fontSize: "16px"
+    fontWeight: 400
+    lineHeight: 1.65
+    letterSpacing: "0"
+  label:
+    fontFamily: "IBM Plex Mono, ui-monospace, monospace"
+    fontSize: "0.72rem"
+    fontWeight: 600
+    lineHeight: 1.2
+    letterSpacing: "0.14em"
+rounded:
+  sm: "12px"
+  md: "14px"
+  lg: "16px"
+  xl: "18px"
+  card: "26px"
+  pill: "999px"
+components:
+  button-primary:
+    backgroundColor: "{colors.signal-coral}"
+    textColor: "{colors.cloud-white}"
+    rounded: "{rounded.pill}"
+    padding: "0.82rem 1.28rem"
+  button-secondary:
+    backgroundColor: "{colors.cloud-white}"
+    textColor: "{colors.ink-plum}"
+    rounded: "{rounded.pill}"
+  surface-card:
+    backgroundColor: "{colors.cloud-white}"
+    textColor: "{colors.ink-plum}"
+    rounded: "{rounded.md}"
+    padding: "1.75rem"
+  plum-band-card:
+    backgroundColor: "{colors.ink-plum}"
+    textColor: "{colors.cloud-white}"
+    rounded: "{rounded.lg}"
+    padding: "1.75rem"
+  eyebrow:
+    textColor: "{colors.ink-plum}"
+    typography: "{typography.label}"
+---
+
+# Design System: JeselCura
+
+## 1. Overview
+
+**Creative North Star: "The Signal Ring"**
+
+JeselCura is the brand of a fractional Customer Success & Operations consultant, and it works the way she does: it reads the room and reads the health score at the same time. The whole system points at one motif — a partial ring in three brand colors (coral → gold → teal, always in that order), deliberately left open because the work of customer success is never "100% done." That mark is the North Star: warm enough to be trusted, sharp enough to be believed.
+
+The register is **bold, warm, and colorful — but never chaotic, never gushing.** Think a well-run onboarding call: energetic, clear, and always moving toward an outcome. Confidence without corporate flatness. Depth and energy come from committed color (Ink Plum grounds, Signal Coral action, Golden Pulse and Teal Clarity as signals) and from a true three-role type system — a warm serif display, a clean working sans, and a precise monospace "data voice" — never from decorative glass or noise. The palette and the ring carry the enthusiasm so the words, and the metrics, can stay precise.
+
+This system explicitly rejects four things, carried straight from the brand's anti-references: the blue-gradient, buzzword **generic-SaaS/corporate** template; the thrown-together **cheap-freelancer/gig** look; the neon hard-sell **loud-agency** aesthetic (bold is not the same as gushing); and the sterile, dense **cold/clinical-enterprise** dashboard.
+
+**Key Characteristics:**
+- Cloud White primary ground with Ink Plum anchor bands (hero portrait panel, "How it works", footer, CTA)
+- Signal Coral as the single primary action color — CTAs, links, ring lead
+- Golden Pulse and Teal Clarity as deliberate signal accents (tags, hover, data, success)
+- Three type roles never mixed in one line: Fraunces display, Inter body, IBM Plex Mono utility
+- The Signal Ring motif as monogram, favicon, and section accent
+- Bold, committed color held in order — energetic, not loud
+
+## 2. Colors
+
+Six colors, each with a job. Ink Plum and Cloud White carry the page; Coral, Gold, and Teal do the signaling; Lavender softens the transitions.
+
+### Primary
+- **Ink Plum** (#1F1033): The dark ground, all headlines, and the footer. Anchors the page and stands in for black without its coldness. Used as full-bleed "drenched" bands for punch.
+- **Signal Coral** (#FF5D73): The one primary accent — CTAs, links, the ring's lead color, focus rings, in-heading emphasis. This is the brand's action color.
+
+### Secondary
+- **Golden Pulse** (#FFB627): Highlights, tags, hover states, and mono step-numbers on dark bands. High-energy but reserved for accent, never body.
+- **Teal Clarity** (#00B8A9): The supporting accent — data points, success states, the ring's third arc.
+
+### Neutral
+- **Cloud White** (#FBF9FF): The primary light background — the paper the system is printed on.
+- **Soft Lavender** (#E8E1F5): Section tinting, card surfaces, and secondary text on dark grounds.
+- **Lavender-Gray** (#E3DEEC) / **Muted Plum** (#574F63): Borders and muted body text. Muted Plum holds ≥4.5:1 on Cloud White — use it instead of low-opacity gray.
+
+### Named Rules
+**The Continuous Signal Rule.** The ring's three colors always appear in the same order — coral, gold, teal — so it reads as one continuous signal, not three separate accents. Never reorder or recolor the arcs.
+
+**The One Action Color Rule.** Signal Coral is the only color that means "act." CTAs and links are coral; nothing decorative borrows it. Gold and teal signal and highlight, they never call to action.
+
+**The Warm-Muted Rule.** Muted text is Muted Plum (#574F63), never low-opacity gray on white. Opacity-muting light neutrals is the fastest way to fail contrast.
+
+## 3. Typography
+
+**Display Font:** Fraunces (with Georgia fallback)
+**Body Font:** Inter (with system-ui fallback)
+**Utility Font:** IBM Plex Mono (with ui-monospace fallback)
+
+**Character:** A warm display face, a clear working face, and a precise data face. Fraunces carries the editorial voice, headlines, and name treatment; Inter keeps reading calm and modern; IBM Plex Mono is the measured "data voice" for metrics, tags, and labels. Three roles, **never mixed within a single line of text.**
+
+### Hierarchy
+- **Hero** (Fraunces, 700, clamp 2.5–4.25rem, tracking -0.045em): the one page-defining headline. Coral used for the emphasized phrase.
+- **Section Title** (Fraunces, 700, clamp 2.15–3rem, tracking -0.04em): section headers.
+- **Card / Case / Blog Title** (Fraunces, 600, ~1.1–1.5rem): titles inside cards.
+- **Body** (Inter, 400, 16px, line-height 1.65): reading text, nav, UI labels. Cap measure at 65–75ch.
+- **Label / Eyebrow** (IBM Plex Mono, 600, ~0.72rem, tracking 0.14em, uppercase): eyebrows, metrics, tags, step-numbers. The data voice.
+
+### Named Rules
+**The Three-Role Rule.** Fraunces for display, Inter for body, IBM Plex Mono for data/labels — and never two of them mixed in one line. The whole hierarchy depends on keeping the roles distinct.
+
+**The Data-Voice Rule.** Anything that reads as a number, metric, tag, or eyebrow label goes in IBM Plex Mono, weights 400–600. It should always feel measured, never decorative. This is what turns a section kicker from an AI tell into deliberate brand voice.
+
+## 4. Elevation
+
+The system is mostly flat, with depth from **tonal layering of committed color** — Cloud White ground, Soft Lavender tints, Ink Plum drenched bands — rather than shadow chrome. Shadows are soft, wide, and plum-tinted, used sparingly for the hero portrait panel and floating captions. Decorative glassmorphism is banned.
+
+### Shadow Vocabulary
+- **Soft** (`box-shadow: 0 22px 65px rgba(31, 16, 51, 0.1)`): resting elevation for raised surfaces.
+- **Lift** (`box-shadow: 0 30px 90px rgba(31, 16, 51, 0.14)`): emphasis / hover state.
+- **Panel** (`box-shadow: 0 34px 100px rgba(31, 16, 51, 0.22)`): the hero Ink Plum portrait panel only.
+
+### Named Rules
+**The No-Glass Rule.** No backdrop-filter blur cards, no glass surfaces, no blurred color blobs. Depth comes from solid color layers and one soft plum-tinted shadow, never from decorative blur.
+
+## 5. Components
+
+### Buttons
+- **Shape:** Pill (999px).
+- **Primary:** Signal Coral fill, Cloud White text, soft coral shadow. Font is Inter (body role), not display.
+- **Hover / Focus:** lifts `translateY(-2px)` on hover; 3px coral focus ring.
+- **Secondary:** Cloud White fill, plum text, hairline plum border. **On Ink Plum bands:** a Cloud White button on the dark ground.
+
+### Cards / Surfaces
+- **Light surface:** Cloud White (or white) at 14px radius, hairline plum-tinted border, soft shadow.
+- **Plum-band card:** on Ink Plum sections, `white/4%` fill with a `white/12` hairline, mono gold step-number, Fraunces title in Cloud White, Soft Lavender body.
+- **No colored side-stripe accents; no nested cards.**
+
+### Inputs / Fields
+- **Style:** recessed light fill, hairline border, ~14px radius.
+- **Focus:** Signal Coral ring — the same accent as buttons, keeping the interaction language consistent.
+
+### Signature: The Signal Ring
+The three-arc open ring (coral → gold → teal, tilted -20°) appears as the JC monogram, the favicon, and a section/hero accent. It is the brand's load-bearing motif; use it to carry energy where a page would otherwise reach for decoration.
+
+### Navigation & Sticky CTA
+- Header: Signal Ring + JeselCura wordmark on Cloud White; Inter nav links; coral "Book a Call".
+- A persistent bottom "Book a call" bar on mobile keeps the primary action a thumb away.
+
+## 6. Do's and Don'ts
+
+### Do:
+- **Do** ground the page in Cloud White with Ink Plum anchor bands (hero panel, "How it works", footer, CTA).
+- **Do** keep Signal Coral as the only action color; links and CTAs are coral.
+- **Do** put every metric, tag, and eyebrow in IBM Plex Mono, and pair a number with the one-line story behind it.
+- **Do** keep the ring's arcs in coral → gold → teal order, always.
+- **Do** use Muted Plum (#574F63) for muted text; verify ≥4.5:1 on Cloud White.
+- **Do** let the palette and ring carry the energy so copy stays plain, active, and specific.
+
+### Don't:
+- **Don't** drift into **generic-SaaS/corporate** (blue gradients, buzzwords) or **cheap-freelancer/gig** template looks.
+- **Don't** go **loud-agency/salesy** — bold is not gushing; keep enthusiasm tied to outcomes, not adjectives.
+- **Don't** turn **cold/clinical-enterprise** — no sterile grays or dense dashboard chrome.
+- **Don't** use glassmorphism: no backdrop-blur cards, no blurred color blobs.
+- **Don't** mix two of the three type roles within a single line.
+- **Don't** mute text with low opacity on light backgrounds; use Muted Plum.
+- **Don't** use a colored `border-left`/`border-right` stripe as a card accent.

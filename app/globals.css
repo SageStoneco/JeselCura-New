@@ -1,31 +1,48 @@
 @import "tailwindcss";
 
 @theme {
+  /* JeselCura brand kit — Fraunces display, Inter body, IBM Plex Mono utility */
   --font-sans: Inter, "Plus Jakarta Sans", system-ui, sans-serif;
-  --font-heading: Sora, "Plus Jakarta Sans", Inter, system-ui, sans-serif;
-  --color-ivory: #f7f5f1;
-  --color-cream: #ffffff;
-  --color-sage: #4f7c86;
-  --color-sage-soft: #dce6e8;
-  --color-charcoal: #2e3133;
-  --color-stone: #e7e2d9;
-  --color-gold: #3d626b;
-  --color-sand: #d8c4a8;
+  --font-heading: Fraunces, Georgia, "Times New Roman", serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Brand palette — six colors, each with a job */
+  --color-plum: #1f1033;      /* Ink Plum — dark ground, headlines, footer */
+  --color-coral: #ff5d73;     /* Signal Coral — CTAs, links, ring lead */
+  --color-gold: #ffb627;      /* Golden Pulse — highlights, tags, hover */
+  --color-teal: #00b8a9;      /* Teal Clarity — data points, success */
+  --color-cloud: #fbf9ff;     /* Cloud White — light ground */
+  --color-lavender: #e8e1f5;  /* Soft Lavender — section tint, card surface */
+  --color-muted: #574f63;     /* plum-tinted muted text, AA on Cloud White */
+
+  /* Legacy token names remapped to the brand palette so existing utilities reskin */
+  --color-ivory: #fbf9ff;     /* → Cloud White */
+  --color-cream: #ffffff;     /* card white */
+  --color-sage: #ff5d73;      /* → Signal Coral (primary accent) */
+  --color-sage-soft: #e8e1f5; /* → Soft Lavender */
+  --color-charcoal: #1f1033;  /* → Ink Plum */
+  --color-stone: #e3deec;     /* lavender-gray neutral */
+  --color-sand: #ffb627;      /* → Golden Pulse */
 }
 
 :root {
   color-scheme: light;
-  --background: #f7f5f1;
-  --foreground: #2e3133;
+  --background: #fbf9ff;
+  --foreground: #1f1033;
   --card: #ffffff;
-  --muted: #62655f;
-  --border: rgba(46, 49, 51, 0.14);
-  --sage: #4f7c86;
-  --sage-soft: #dce6e8;
-  --gold: #3d626b;
-  --sand: #d8c4a8;
-  --shadow-soft: 0 22px 65px rgba(46, 49, 51, 0.1);
-  --shadow-lift: 0 30px 90px rgba(46, 49, 51, 0.14);
+  --muted: #574f63;
+  --border: rgba(31, 16, 51, 0.14);
+  --plum: #1f1033;
+  --coral: #ff5d73;
+  --teal: #00b8a9;
+  --lavender: #e8e1f5;
+  --cloud: #fbf9ff;
+  --sage: #ff5d73;
+  --sage-soft: #e8e1f5;
+  --gold: #ffb627;
+  --sand: #ffb627;
+  --shadow-soft: 0 22px 65px rgba(31, 16, 51, 0.1);
+  --shadow-lift: 0 30px 90px rgba(31, 16, 51, 0.14);
   --text-hero: clamp(2.5rem, calc(1.75rem + 3.2vw), 4.25rem);
   --text-page-title: clamp(2.15rem, calc(1.5rem + 2.2vw), 3.2rem);
   --text-section-title: clamp(2.15rem, calc(1.45rem + 2.1vw), 3rem);
@@ -132,13 +149,28 @@ textarea {
 }
 
 .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
   font-size: var(--text-label);
-  font-family: var(--font-sans);
+  font-family: var(--font-mono);
   font-weight: 600;
   line-height: 1.2;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--plum);
+}
+
+/* Signal Ring glyph before every eyebrow (coral -> gold -> teal, always in order) */
+.eyebrow::before {
+  content: "";
+  flex: none;
+  width: 1em;
+  height: 1em;
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20200%20200'%3E%3Cg%20transform='rotate(-20%20100%20100)'%3E%3Ccircle%20cx='100'%20cy='100'%20r='76'%20fill='none'%20stroke='%23FF5D73'%20stroke-width='28'%20stroke-dasharray='118%201000'/%3E%3Ccircle%20cx='100'%20cy='100'%20r='76'%20fill='none'%20stroke='%23FFB627'%20stroke-width='28'%20stroke-dasharray='118%201000'%20stroke-dashoffset='-150'/%3E%3Ccircle%20cx='100'%20cy='100'%20r='76'%20fill='none'%20stroke='%2300B8A9'%20stroke-width='28'%20stroke-dasharray='118%201000'%20stroke-dashoffset='-300'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
 }
 
 .surface {
@@ -157,7 +189,7 @@ textarea {
   border-radius: 999px;
   border: 1px solid transparent;
   padding: 0.82rem 1.28rem;
-  font-family: var(--font-heading);
+  font-family: var(--font-sans);
   font-size: var(--text-button);
   font-weight: 600;
   letter-spacing: 0;
@@ -170,19 +202,19 @@ textarea {
 }
 
 .button:focus-visible {
-  outline: 3px solid rgba(79, 124, 134, 0.40);
+  outline: 3px solid rgba(255, 93, 115, 0.45);
   outline-offset: 3px;
 }
 
 .button-primary {
-  background: var(--sage);
+  background: var(--coral);
   color: #ffffff;
-  box-shadow: 0 16px 34px rgba(79, 124, 134, 0.28);
+  box-shadow: 0 16px 34px rgba(255, 93, 115, 0.28);
 }
 
 .button-secondary {
-  border-color: rgba(46, 49, 51, 0.2);
-  background: rgba(255, 255, 255, 0.78);
+  border-color: rgba(31, 16, 51, 0.2);
+  background: #ffffff;
   color: var(--foreground);
 }
 
@@ -191,7 +223,7 @@ textarea {
 }
 
 .section-soft {
-  background: #eef1f0;
+  background: var(--lavender);
 }
 
 .type-hero {
@@ -307,7 +339,7 @@ textarea {
   font-weight: 800;
   color: var(--foreground);
   text-decoration-line: underline;
-  text-decoration-color: rgba(79, 124, 134, 0.58);
+  text-decoration-color: rgba(255, 93, 115, 0.58);
   text-decoration-thickness: 2px;
   text-underline-offset: 4px;
 }
@@ -336,13 +368,21 @@ textarea {
   }
 }
 
+/* SSR/crawler-safe reveal: visible by default; the hidden->visible transition
+   is armed only when JS is active (html.js set before first paint in layout). */
 .reveal {
   opacity: 1;
-  transform: translateY(0);
-  transition: opacity 520ms ease, transform 520ms ease;
+  transform: none;
 }
 
-.reveal.is-visible {
+.js .reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 620ms cubic-bezier(0.22, 1, 0.36, 1), transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.js .reveal.is-visible {
   opacity: 1;
   transform: translateY(0);
 }
@@ -357,7 +397,8 @@ textarea {
     animation-iteration-count: 1 !important;
   }
 
-  .reveal {
+  .reveal,
+  .js .reveal {
     opacity: 1;
     transform: none;
   }

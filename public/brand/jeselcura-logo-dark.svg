@@ -1,0 +1,26 @@
+<svg viewBox="0 0 640 200" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=IBM+Plex+Mono:wght@500&display=swap');
+      .wordmark{ font-family:'Fraunces','Liberation Serif',Georgia,serif; font-weight:700; }
+      .role{ font-family:'IBM Plex Mono','Liberation Mono',monospace; font-weight:500; letter-spacing:0.14em; }
+      .jc-letters{ font-family:'Fraunces','Liberation Serif',Georgia,serif; font-weight:700; fill:#FBF9FF; }
+    </style>
+  </defs>
+
+  <rect width="640" height="200" fill="#1F1033"/>
+
+  <!-- Signal Ring mark -->
+  <g transform="translate(38 22) rotate(-20 62 62)">
+    <circle cx="62" cy="62" r="48" fill="none" stroke="#FF5D73" stroke-width="11" stroke-dasharray="85 1000" stroke-dashoffset="0"/>
+    <circle cx="62" cy="62" r="48" fill="none" stroke="#FFB627" stroke-width="11" stroke-dasharray="85 1000" stroke-dashoffset="-100"/>
+    <circle cx="62" cy="62" r="48" fill="none" stroke="#00B8A9" stroke-width="11" stroke-dasharray="85 1000" stroke-dashoffset="-200"/>
+  </g>
+  <text x="100" y="119" text-anchor="middle" class="jc-letters" font-size="36">JC</text>
+
+  <!-- Wordmark -->
+  <text x="190" y="112" class="wordmark" font-size="54" fill="#FBF9FF">Jesel<tspan fill="#FF5D73">Cura</tspan></text>
+
+  <!-- Role -->
+  <text x="192" y="140" class="role" font-size="14" fill="#E8E1F5" opacity="0.85">CUSTOMER SUCCESS MANAGER</text>
+</svg>

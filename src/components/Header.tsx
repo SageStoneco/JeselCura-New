@@ -10,10 +10,10 @@ export function Header() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-[var(--border)] bg-ivory/90 backdrop-blur-md">
+    <header className="sticky top-0 z-50 border-b border-[var(--border)] bg-cloud">
       <div className="container-shell flex min-h-16 items-center justify-between gap-4 py-2">
         <Link href="/" aria-label="Jesel Cura home" className="flex min-h-12 shrink-0 items-center">
-          <Image src={brand.wordmark} alt="Jesel Cura logo" width={1800} height={480} priority className="h-11 w-auto object-contain sm:h-12" />
+          <Image src={brand.wordmarkPlum} alt="Jesel Cura logo" width={640} height={200} priority unoptimized className="h-11 w-auto object-contain sm:h-12" />
         </Link>
 
         <nav className="site-nav hidden items-center gap-5 lg:flex" aria-label="Primary navigation">

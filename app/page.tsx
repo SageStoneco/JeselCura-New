@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { CTA } from "@/components/CTA";
+import { Eyebrow } from "@/components/Eyebrow";
 import { FAQAccordion } from "@/components/FAQAccordion";
 import { Hero } from "@/components/Hero";
 import { JsonLd } from "@/components/JsonLd";
@@ -24,7 +25,7 @@ export default function HomePage() {
       <section className="section">
         <div className="container-shell grid gap-10 lg:grid-cols-[0.88fr_1.12fr] lg:items-start">
           <SectionReveal>
-            <p className="eyebrow">Why this matters</p>
+            <Eyebrow>Why this matters</Eyebrow>
             <h2 className="type-section-title mt-3">The recurring work gets easier to see, own, and improve</h2>
             <p className="type-body-lg mt-6 max-w-2xl text-charcoal/74">{homepageAnswer}</p>
           </SectionReveal>
@@ -42,7 +43,7 @@ export default function HomePage() {
       <section className="section section-soft">
         <div className="container-shell">
           <SectionReveal>
-            <p className="eyebrow">Services</p>
+            <Eyebrow>Services</Eyebrow>
             <h2 className="type-section-title mt-3 max-w-3xl">Choose the support path that fits the operational bottleneck</h2>
             <p className="type-body-lg mt-6 max-w-3xl text-charcoal/74">
               Four focused ways to clean up customer-facing systems without overbuilding process or hiring before the team is ready.
@@ -62,7 +63,7 @@ export default function HomePage() {
         <div className="container-shell">
           <div className="grid gap-10 lg:grid-cols-[0.75fr_1.25fr] lg:items-start">
             <div>
-              <p className="eyebrow">Proof of fit</p>
+              <Eyebrow>Proof of fit</Eyebrow>
               <h2 className="type-section-title mt-3">Built for lean teams that need calmer customer operations</h2>
             </div>
             <div className="grid gap-5 md:grid-cols-3">
@@ -85,16 +86,16 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="section section-soft">
+      <section className="section bg-plum text-cloud">
         <div className="container-shell">
-          <p className="eyebrow">How it works</p>
-          <h2 className="type-section-title mt-3 max-w-3xl">Simple, practical, and tied to the workflow your team already runs</h2>
-          <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+          <Eyebrow className="text-gold">How it works</Eyebrow>
+          <h2 className="type-section-title mt-3 max-w-3xl text-cloud">Simple, practical, and tied to the workflow your team already runs</h2>
+          <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
             {workStarts.map((step, index) => (
-              <article key={step.title} className="surface p-7">
-                <p className="text-sm font-bold text-gold">Step {index + 1}</p>
-                <h3 className="type-card-title-sm mt-4">{step.title}</h3>
-                <p className="type-card-body mt-3 text-charcoal/72">{step.body}</p>
+              <article key={step.title} className="rounded-[16px] border border-white/12 bg-white/[0.04] p-7">
+                <p className="font-mono text-sm font-semibold tracking-[0.14em] text-gold">{String(index + 1).padStart(2, "0")}</p>
+                <h3 className="type-card-title-sm mt-4 text-cloud">{step.title}</h3>
+                <p className="type-card-body mt-3 text-lavender/80">{step.body}</p>
               </article>
             ))}
           </div>
@@ -105,7 +106,7 @@ export default function HomePage() {
         <div className="container-shell">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="eyebrow">Stories</p>
+              <Eyebrow>Stories</Eyebrow>
               <h2 className="type-section-title mt-3">Practical workflow examples for clearer customer operations</h2>
             </div>
             <Link href="/case-studies" className="button button-secondary">
@@ -130,7 +131,7 @@ export default function HomePage() {
 
       <section className="section section-soft">
         <div className="container-shell">
-          <p className="eyebrow">Resources</p>
+          <Eyebrow>Resources</Eyebrow>
           <h2 className="type-section-title mt-3 max-w-3xl">Read by the system you need to improve</h2>
           <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
             {resourceClusters.map((cluster) => (
@@ -165,7 +166,7 @@ export default function HomePage() {
       <section className="section">
         <div className="container-shell grid gap-10 lg:grid-cols-[0.85fr_1.15fr]">
           <div>
-            <p className="eyebrow">FAQ</p>
+            <Eyebrow>FAQ</Eyebrow>
             <h2 className="type-section-title mt-3">Questions before you book a call</h2>
             <p className="type-body-lg mt-5 text-charcoal/72">
               A few practical answers about scope, timing, tools, and what the first 90 days can improve.
