@@ -45,7 +45,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
             <p className="eyebrow">Results Snapshot</p>
             <ul className="mt-5 grid gap-3 md:grid-cols-3">
               {study.resultSnapshot.map((item) => (
-                <li key={item} className="surface type-card-body bg-cream/78 p-4 font-semibold text-charcoal/78">{item}</li>
+                <li key={item} className="surface type-card-body bg-cloud p-4 font-semibold text-plum">{item}</li>
               ))}
             </ul>
           </article>
