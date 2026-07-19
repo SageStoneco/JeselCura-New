@@ -1,0 +1,25 @@
+<svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Fraunces:wght@700&display=swap');
+      .jc-letters{
+        font-family:'Fraunces','Liberation Serif',Georgia,serif;
+        font-weight:700;
+        fill:#1F1033;
+      }
+    </style>
+  </defs>
+
+  <!-- Signal Ring: three arcs, coral -> gold -> teal, tilted -20deg -->
+  <g transform="rotate(-20 100 100)">
+    <circle cx="100" cy="100" r="76" fill="none" stroke="#FF5D73" stroke-width="16"
+            stroke-dasharray="134 1000" stroke-dashoffset="0" stroke-linecap="butt"/>
+    <circle cx="100" cy="100" r="76" fill="none" stroke="#FFB627" stroke-width="16"
+            stroke-dasharray="134 1000" stroke-dashoffset="-158" stroke-linecap="butt"/>
+    <circle cx="100" cy="100" r="76" fill="none" stroke="#00B8A9" stroke-width="16"
+            stroke-dasharray="134 1000" stroke-dashoffset="-316" stroke-linecap="butt"/>
+  </g>
+
+  <!-- Monogram -->
+  <text x="100" y="118" text-anchor="middle" class="jc-letters" font-size="58">JC</text>
+</svg>

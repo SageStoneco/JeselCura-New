@@ -16,9 +16,12 @@ export const contactInfo = {
 };
 
 export const brand = {
-  wordmark: "/brand/jesel-cura-logo-horizontal-no-tagline.png",
-  wordmarkTagline: "/brand/jesel-cura-logo-horizontal.png",
-  monogram: "/brand/jesel-cura-icon.png",
+  wordmark: "/brand/jeselcura-wordmark-plum.svg",
+  wordmarkPlum: "/brand/jeselcura-wordmark-plum.svg",
+  wordmarkCloud: "/brand/jeselcura-wordmark-cloud.svg",
+  iconMark: "/brand/jeselcura-icon-mark.svg",
+  wordmarkTagline: "/brand/jeselcura-logo-light.svg",
+  monogram: "/brand/jeselcura-icon-mark.svg",
   portrait: "/images/jess-portrait.jpg",
   casualPortrait: "/images/jess-casual.jpg",
 };

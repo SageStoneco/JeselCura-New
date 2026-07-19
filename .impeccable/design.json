@@ -1,27 +1,29 @@
 {
   "schemaVersion": 2,
   "generatedAt": "2026-07-19T00:00:00.000Z",
-  "title": "Design System: Jesel Cura",
+  "title": "Design System: JeselCura",
   "extensions": {
     "colorMeta": {
-      "sage": { "role": "primary", "displayName": "Sage", "canonical": "#8e987b", "tonalRamp": ["#23261d", "#353a2c", "#4a5040", "#626955", "#7a826b", "#8e987b", "#aab199", "#dde2d6"] },
-      "charcoal-ink": { "role": "primary", "displayName": "Charcoal Ink", "canonical": "#2d2d2d", "tonalRamp": ["#0f0f0f", "#1a1a1a", "#232323", "#2d2d2d", "#454545", "#6b6b6b", "#9a9a9a", "#d1d1d1"] },
-      "warm-gold": { "role": "secondary", "displayName": "Warm Gold", "canonical": "#b08d57", "tonalRamp": ["#3a2d16", "#544022", "#6f5530", "#8b6c40", "#b08d57", "#c6a877", "#dcc6a1", "#efe3cd"] },
-      "ivory-ground": { "role": "neutral", "displayName": "Ivory Ground", "canonical": "#f6f2ea", "tonalRamp": ["#3a382f", "#54514440", "#6f6b5c", "#8f8b7c", "#b3af9e", "#d4cfbf", "#e7e1d7", "#f6f2ea"] },
-      "olive-muted": { "role": "neutral", "displayName": "Olive Muted", "canonical": "#6b6f62", "tonalRamp": ["#1c1e19", "#2b2e26", "#3d4136", "#515647", "#6b6f62", "#888c7e", "#adb0a4", "#d5d7cf"] }
+      "ink-plum": { "role": "primary", "displayName": "Ink Plum", "canonical": "#1f1033", "tonalRamp": ["#0d0619", "#160b28", "#1f1033", "#33204f", "#4a3369", "#6a5488", "#9a86b0", "#cfc4dd"] },
+      "signal-coral": { "role": "primary", "displayName": "Signal Coral", "canonical": "#ff5d73", "tonalRamp": ["#3d0c15", "#661523", "#992033", "#cc2e46", "#ff5d73", "#ff8496", "#ffb3be", "#ffdde2"] },
+      "golden-pulse": { "role": "secondary", "displayName": "Golden Pulse", "canonical": "#ffb627", "tonalRamp": ["#3d2a05", "#664709", "#996a0f", "#cc8e18", "#ffb627", "#ffc957", "#ffdd94", "#ffefcf"] },
+      "teal-clarity": { "role": "secondary", "displayName": "Teal Clarity", "canonical": "#00b8a9", "tonalRamp": ["#00312e", "#00514b", "#007a71", "#009a8e", "#00b8a9", "#3fd0c3", "#88e2da", "#cbf3ef"] },
+      "cloud-white": { "role": "neutral", "displayName": "Cloud White", "canonical": "#fbf9ff", "tonalRamp": ["#3a3646", "#524d63", "#726c85", "#9a94ab", "#c2bcd2", "#e3deec", "#f0edf7", "#fbf9ff"] },
+      "soft-lavender": { "role": "neutral", "displayName": "Soft Lavender", "canonical": "#e8e1f5", "tonalRamp": ["#2e2740", "#443a5c", "#5f537d", "#8377a0", "#a99ec4", "#cabfe0", "#e8e1f5", "#f4f0fb"] },
+      "muted-plum": { "role": "neutral", "displayName": "Muted Plum", "canonical": "#574f63", "tonalRamp": ["#1f1b25", "#2e2836", "#403a4c", "#574f63", "#726a80", "#968fa3", "#bdb8c8", "#e3deec"] }
     },
     "typographyMeta": {
-      "hero": { "displayName": "Hero", "purpose": "The single page-defining serif headline. Tight tracking, near-1 leading." },
-      "section-title": { "displayName": "Section Title", "purpose": "Fraunces section headers across the site." },
-      "body": { "displayName": "Body", "purpose": "Manrope reading text; generous 1.65 leading, 65-75ch measure." },
-      "label": { "displayName": "Label / Eyebrow", "purpose": "Small uppercase Manrope label. Deliberate, occasional use only." }
+      "hero": { "displayName": "Hero", "purpose": "Fraunces headline; coral for the emphasized phrase." },
+      "body": { "displayName": "Body", "purpose": "Inter reading text, nav, UI labels; 65-75ch measure." },
+      "label": { "displayName": "Label / Eyebrow", "purpose": "IBM Plex Mono data voice — eyebrows, metrics, tags, step numbers." }
     },
     "shadows": [
-      { "name": "soft", "value": "0 22px 65px rgba(46, 49, 51, 0.1)", "purpose": "Default resting elevation for cards and raised surfaces." },
-      { "name": "lift", "value": "0 30px 90px rgba(46, 49, 51, 0.14)", "purpose": "Elevated / emphasis state; still soft-edged." }
+      { "name": "soft", "value": "0 22px 65px rgba(31, 16, 51, 0.1)", "purpose": "Resting elevation for raised surfaces." },
+      { "name": "lift", "value": "0 30px 90px rgba(31, 16, 51, 0.14)", "purpose": "Emphasis / hover state." },
+      { "name": "panel", "value": "0 34px 100px rgba(31, 16, 51, 0.22)", "purpose": "Hero Ink Plum portrait panel only." }
     ],
     "motion": [
-      { "name": "ease-standard", "value": "cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "Calm ease-out for state transitions and reveals; low-stimulation by default." }
+      { "name": "ease-out-quint", "value": "cubic-bezier(0.22, 1, 0.36, 1)", "purpose": "Scroll reveals and state transitions; energetic but settled." }
     ],
     "breakpoints": [
       { "name": "sm", "value": "640px" },
@@ -34,78 +36,86 @@
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "The primary CTA (Book a call). Charcoal ink on warm ivory — quiet authority.",
+      "description": "The primary CTA (Book a call). Signal Coral pill, the only action color.",
       "html": "<button class=\"ds-btn-primary\">Book a call</button>",
-      "css": ".ds-btn-primary { background: #2d2d2d; color: #f6f2ea; font-family: Manrope, ui-sans-serif, system-ui, sans-serif; font-weight: 600; font-size: 0.875rem; padding: 0.5rem 1.5rem; height: 2.5rem; border: none; border-radius: 0.625rem; cursor: pointer; transition: background 0.2s ease, opacity 0.2s ease; } .ds-btn-primary:hover { background: #2d2d2d; opacity: 0.9; } .ds-btn-primary:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(142, 152, 123, 0.5); }"
+      "css": ".ds-btn-primary { background: #ff5d73; color: #fbf9ff; font-family: Inter, system-ui, sans-serif; font-weight: 600; font-size: 0.875rem; min-height: 44px; padding: 0.82rem 1.28rem; border: none; border-radius: 999px; cursor: pointer; box-shadow: 0 16px 34px rgba(255,93,115,0.28); transition: transform 180ms cubic-bezier(0.22,1,0.36,1), box-shadow 180ms ease; } .ds-btn-primary:hover { transform: translateY(-2px); } .ds-btn-primary:focus-visible { outline: 3px solid rgba(255,93,115,0.45); outline-offset: 3px; }"
     },
     {
       "name": "Secondary Button",
       "kind": "button",
       "refersTo": "button-secondary",
-      "description": "Secondary action (Explore services). Pale sage fill.",
+      "description": "Secondary action. Cloud White pill with hairline plum border.",
       "html": "<button class=\"ds-btn-secondary\">Explore services</button>",
-      "css": ".ds-btn-secondary { background: #dde2d6; color: #2d2d2d; font-family: Manrope, ui-sans-serif, system-ui, sans-serif; font-weight: 600; font-size: 0.875rem; padding: 0.5rem 1.5rem; height: 2.5rem; border: none; border-radius: 0.625rem; cursor: pointer; transition: background 0.2s ease; } .ds-btn-secondary:hover { background: #d2d8ca; } .ds-btn-secondary:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(142, 152, 123, 0.5); }"
+      "css": ".ds-btn-secondary { background: #ffffff; color: #1f1033; font-family: Inter, system-ui, sans-serif; font-weight: 600; font-size: 0.875rem; min-height: 44px; padding: 0.82rem 1.28rem; border: 1px solid rgba(31,16,51,0.2); border-radius: 999px; cursor: pointer; transition: transform 180ms cubic-bezier(0.22,1,0.36,1); } .ds-btn-secondary:hover { transform: translateY(-2px); } .ds-btn-secondary:focus-visible { outline: 3px solid rgba(255,93,115,0.45); outline-offset: 3px; }"
     },
     {
-      "name": "Outline Button",
-      "kind": "button",
-      "refersTo": "button-outline",
-      "description": "Tertiary outline action on the ivory ground.",
-      "html": "<button class=\"ds-btn-outline\">Read case studies</button>",
-      "css": ".ds-btn-outline { background: #f6f2ea; color: #2d2d2d; font-family: Manrope, ui-sans-serif, system-ui, sans-serif; font-weight: 600; font-size: 0.875rem; padding: 0.5rem 1.5rem; height: 2.5rem; border: 1px solid rgba(45, 45, 45, 0.12); border-radius: 0.625rem; cursor: pointer; transition: background 0.2s ease, border-color 0.2s ease; } .ds-btn-outline:hover { background: #dde2d6; border-color: rgba(45, 45, 45, 0.2); } .ds-btn-outline:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(142, 152, 123, 0.5); }"
+      "name": "Eyebrow (data voice)",
+      "kind": "custom",
+      "refersTo": "eyebrow",
+      "description": "IBM Plex Mono uppercase kicker — the measured data voice, not a decorative tell.",
+      "html": "<p class=\"ds-eyebrow\">Why this matters</p>",
+      "css": ".ds-eyebrow { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #1f1033; margin: 0; }"
     },
     {
-      "name": "Card",
+      "name": "Surface Card",
       "kind": "card",
-      "refersTo": "card",
-      "description": "Raised content surface — a half-step above the ground, soft ambient shadow.",
-      "html": "<div class=\"ds-card\"><h3 class=\"ds-card-title\">Operations audit</h3><p class=\"ds-card-body\">A clear-eyed review of your onboarding, SOPs, and CRM visibility — with a prioritized path to calmer operations.</p></div>",
-      "css": ".ds-card { background: #fbf8f2; color: #2d2d2d; border-radius: 0.75rem; padding: 1.75rem; box-shadow: 0 22px 65px rgba(46, 49, 51, 0.1); transition: box-shadow 0.3s ease; } .ds-card:hover { box-shadow: 0 30px 90px rgba(46, 49, 51, 0.14); } .ds-card-title { font-family: Fraunces, ui-serif, Georgia, serif; font-weight: 600; font-size: 1.375rem; letter-spacing: -0.025em; line-height: 1.15; margin: 0 0 0.5rem; } .ds-card-body { font-family: Manrope, ui-sans-serif, system-ui, sans-serif; font-size: 1rem; line-height: 1.65; color: #2d2d2d; margin: 0; }"
+      "refersTo": "surface-card",
+      "description": "Light content surface on Cloud White ground.",
+      "html": "<div class=\"ds-card\"><h3 class=\"ds-card-title\">Operations audit</h3><p class=\"ds-card-body\">A clear-eyed review of your onboarding, SOPs, and CRM visibility.</p></div>",
+      "css": ".ds-card { background: #ffffff; color: #1f1033; border: 1px solid rgba(31,16,51,0.14); border-radius: 14px; padding: 1.75rem; box-shadow: 0 22px 65px rgba(31,16,51,0.1); } .ds-card-title { font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 1.375rem; letter-spacing: -0.025em; margin: 0 0 0.5rem; } .ds-card-body { font-family: Inter, system-ui, sans-serif; font-size: 1rem; line-height: 1.65; color: #574f63; margin: 0; }"
     },
     {
-      "name": "Text Input",
-      "kind": "input",
-      "refersTo": "input",
-      "description": "Recessed field on cream, sage focus ring — the same accent as buttons.",
-      "html": "<input class=\"ds-input\" type=\"email\" placeholder=\"you@company.com\" />",
-      "css": ".ds-input { background: #f2eee6; color: #2d2d2d; font-family: Manrope, ui-sans-serif, system-ui, sans-serif; font-size: 1rem; padding: 0.625rem 0.875rem; border: 1px solid transparent; border-radius: 0.625rem; width: 100%; transition: box-shadow 0.2s ease, border-color 0.2s ease; } .ds-input::placeholder { color: #6b6f62; } .ds-input:focus-visible { outline: none; border-color: #8e987b; box-shadow: 0 0 0 3px rgba(142, 152, 123, 0.4); }"
+      "name": "Plum Band Step Card",
+      "kind": "card",
+      "refersTo": "plum-band-card",
+      "description": "Step card on an Ink Plum drenched band; mono gold number, Fraunces title.",
+      "html": "<div class=\"ds-step\"><p class=\"ds-step-num\">01</p><h3 class=\"ds-step-title\">Initial call</h3><p class=\"ds-step-body\">Map what's happening in your customer operations and where the pressure shows up.</p></div>",
+      "css": ".ds-step { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.12); border-radius: 16px; padding: 1.75rem; } .ds-step-num { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 0.875rem; font-weight: 600; letter-spacing: 0.14em; color: #ffb627; margin: 0; } .ds-step-title { font-family: Fraunces, Georgia, serif; font-weight: 600; font-size: 1.1875rem; color: #fbf9ff; margin: 1rem 0 0; } .ds-step-body { font-family: Inter, system-ui, sans-serif; font-size: 0.9375rem; line-height: 1.55; color: rgba(232,225,245,0.8); margin: 0.75rem 0 0; }"
+    },
+    {
+      "name": "Signal Ring mark",
+      "kind": "custom",
+      "refersTo": "signature",
+      "description": "The load-bearing brand motif: three open arcs, coral -> gold -> teal, tilted -20deg.",
+      "html": "<svg class=\"ds-ring\" viewBox=\"0 0 200 200\" aria-hidden=\"true\"><g transform=\"rotate(-20 100 100)\"><circle cx=\"100\" cy=\"100\" r=\"76\" fill=\"none\" stroke=\"#FF5D73\" stroke-width=\"16\" stroke-dasharray=\"134 1000\" stroke-dashoffset=\"0\"/><circle cx=\"100\" cy=\"100\" r=\"76\" fill=\"none\" stroke=\"#FFB627\" stroke-width=\"16\" stroke-dasharray=\"134 1000\" stroke-dashoffset=\"-158\"/><circle cx=\"100\" cy=\"100\" r=\"76\" fill=\"none\" stroke=\"#00B8A9\" stroke-width=\"16\" stroke-dasharray=\"134 1000\" stroke-dashoffset=\"-316\"/></g></svg>",
+      "css": ".ds-ring { width: 80px; height: 80px; }"
     }
   ],
   "narrative": {
-    "northStar": "The Editorial Operator",
-    "overview": "The visual identity of a fractional Customer Success & Operations consultant, working the way she does: with quiet precision. Magazine-grade serif typography on a warm ivory ground, structured and literate, never loud. Authority is understated — seniority signaled through composure, not volume. Depth comes from soft diffuse ambient shadows and tonal layering of warm near-neutrals, never hard edges or heavy chrome. The register is calm by design: the site itself is the first proof of the operational rigor the consultancy sells.",
+    "northStar": "The Signal Ring",
+    "overview": "JeselCura is the brand of a fractional Customer Success & Operations consultant that reads the room and the health score at the same time. The whole system points at one motif — a partial ring in coral, gold, and teal, left open because customer success is never '100% done'. The register is bold, warm, and colorful, but never chaotic or gushing: a well-run onboarding call — energetic, clear, always moving toward an outcome. Committed color and a three-role type system carry the energy so the words and the metrics stay precise.",
     "keyCharacteristics": [
-      "Warm ivory ground with a sage / olive / charcoal editorial palette",
-      "Fraunces serif for display, Manrope sans for body — a true contrast pairing",
-      "Tight, negative letter-spacing on large serif headings for an editorial feel",
-      "Soft, diffuse ambient shadows; no hard elevation",
-      "One warm-gold accent, used as rare flourish (echoing the JC monogram)",
-      "Calm, low-stimulation motion and generous rhythm"
+      "Cloud White ground with Ink Plum anchor bands (hero panel, How it works, footer, CTA)",
+      "Signal Coral as the single primary action color",
+      "Golden Pulse and Teal Clarity as deliberate signal accents",
+      "Three type roles never mixed in one line: Fraunces display, Inter body, IBM Plex Mono utility",
+      "The Signal Ring motif as monogram, favicon, and section accent",
+      "Bold, committed color held in order — energetic, not loud"
     ],
     "rules": [
-      { "name": "The One Flourish Rule", "body": "Warm gold (#b08d57) appears at most once or twice per screen, as a mark or accent — never as a surface, never as body text. Its rarity is the entire point.", "section": "colors" },
-      { "name": "The Warm-Gray Rule", "body": "Muted text is olive (#6b6f62), not a neutral gray. Grays that aren't tuned to the palette read as washed-out and off-brand on the ivory ground.", "section": "colors" },
-      { "name": "The Tight-Serif Rule", "body": "Large Fraunces headings always carry negative tracking (-0.04em to -0.045em) and near-1 leading. This density is what makes them read as editorial rather than generic.", "section": "typography" },
-      { "name": "The Contrast-Axis Rule", "body": "Serif for display, sans for body — always. Never pair two sans or two serifs; the hierarchy depends on the Fraunces/Manrope contrast.", "section": "typography" },
-      { "name": "The Diffuse-Only Rule", "body": "Shadows are always wide-radius and low-opacity (blur >= 65px, alpha <= 0.14), tinted with charcoal-warm rgba(46,49,51). A tight, dark drop-shadow instantly reads as a 2014 app.", "section": "elevation" }
+      { "name": "The Continuous Signal Rule", "body": "The ring's three colors always appear in the same order — coral, gold, teal — so it reads as one continuous signal, not three separate accents.", "section": "colors" },
+      { "name": "The One Action Color Rule", "body": "Signal Coral is the only color that means 'act'. CTAs and links are coral; gold and teal signal and highlight, they never call to action.", "section": "colors" },
+      { "name": "The Warm-Muted Rule", "body": "Muted text is Muted Plum (#574F63), never low-opacity gray on white.", "section": "colors" },
+      { "name": "The Three-Role Rule", "body": "Fraunces for display, Inter for body, IBM Plex Mono for data/labels — never two mixed in one line.", "section": "typography" },
+      { "name": "The Data-Voice Rule", "body": "Anything that reads as a number, metric, tag, or eyebrow label goes in IBM Plex Mono — measured, never decorative.", "section": "typography" },
+      { "name": "The No-Glass Rule", "body": "No backdrop-filter blur cards, no glass surfaces, no blurred color blobs. Depth from solid color layers and one soft plum-tinted shadow.", "section": "elevation" }
     ],
     "dos": [
-      "Do keep the ivory ground (#f6f2ea) as the calm editorial paper; layer depth with card cream (#fbf8f2) and input cream (#f2eee6), not hard borders.",
-      "Do pair Fraunces (serif display) with Manrope (sans body) on the contrast axis, and hold large headings to negative tracking (-0.04em to -0.045em).",
-      "Do use sage (#8e987b) as the consistent interaction accent — focus rings, active states, quiet emphasis.",
-      "Do keep warm gold (#b08d57) rare — one flourish per screen, echoing the monogram.",
-      "Do use soft, wide, low-opacity ambient shadows for elevation, and always ship a prefers-reduced-motion alternative.",
-      "Do let every page funnel calmly toward the primary 'Book a call' CTA, with services as the fallback."
+      "Do ground the page in Cloud White with Ink Plum anchor bands.",
+      "Do keep Signal Coral as the only action color; links and CTAs are coral.",
+      "Do put every metric, tag, and eyebrow in IBM Plex Mono, and pair a number with the story behind it.",
+      "Do keep the ring's arcs in coral -> gold -> teal order, always.",
+      "Do use Muted Plum (#574F63) for muted text; verify >=4.5:1 on Cloud White.",
+      "Do let the palette and ring carry the energy so copy stays plain, active, and specific."
     ],
     "donts": [
-      "Don't drift into the generic-SaaS/corporate look — no blue gradients, stock photography, or buzzword hero templates.",
-      "Don't let it read cheap-freelancer/gig — no marketplace-template layouts or thrown-together spacing.",
-      "Don't go loud-agency/salesy — no neon, no hard-sell urgency, no hype-heavy conversion-bro patterns.",
-      "Don't turn cold/clinical-enterprise — no sterile grays, no dense dashboard chrome, no impersonal coldness.",
-      "Don't use tight, dark drop-shadows or hard chrome; keep elevation diffuse and warm (blur >= 65px, alpha <= 0.14).",
-      "Don't use neutral grays for muted text — use olive (#6b6f62), tuned to the palette.",
-      "Don't use a colored border-left/border-right stripe as an accent on cards or callouts; use full hairlines, tints, or nothing.",
-      "Don't stack a tiny uppercase tracked eyebrow above every section — the .eyebrow label is for deliberate, occasional use."
+      "Don't drift into generic-SaaS/corporate or cheap-freelancer/gig template looks.",
+      "Don't go loud-agency/salesy — bold is not gushing; keep enthusiasm tied to outcomes.",
+      "Don't turn cold/clinical-enterprise — no sterile grays or dense dashboard chrome.",
+      "Don't use glassmorphism: no backdrop-blur cards, no blurred color blobs.",
+      "Don't mix two of the three type roles within a single line.",
+      "Don't mute text with low opacity on light backgrounds; use Muted Plum.",
+      "Don't use a colored border-left/border-right stripe as a card accent."
     ]
   }
 }

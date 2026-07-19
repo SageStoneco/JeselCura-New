@@ -85,16 +85,16 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="section section-soft">
+      <section className="section bg-plum text-cloud">
         <div className="container-shell">
-          <p className="eyebrow">How it works</p>
-          <h2 className="type-section-title mt-3 max-w-3xl">Simple, practical, and tied to the workflow your team already runs</h2>
-          <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+          <p className="eyebrow text-gold">How it works</p>
+          <h2 className="type-section-title mt-3 max-w-3xl text-cloud">Simple, practical, and tied to the workflow your team already runs</h2>
+          <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
             {workStarts.map((step, index) => (
-              <article key={step.title} className="surface p-7">
-                <p className="text-sm font-bold text-gold">Step {index + 1}</p>
-                <h3 className="type-card-title-sm mt-4">{step.title}</h3>
-                <p className="type-card-body mt-3 text-charcoal/72">{step.body}</p>
+              <article key={step.title} className="rounded-[16px] border border-white/12 bg-white/[0.04] p-7">
+                <p className="font-mono text-sm font-semibold tracking-[0.14em] text-gold">{String(index + 1).padStart(2, "0")}</p>
+                <h3 className="type-card-title-sm mt-4 text-cloud">{step.title}</h3>
+                <p className="type-card-body mt-3 text-lavender/80">{step.body}</p>
               </article>
             ))}
           </div>
