@@ -19,7 +19,12 @@ export const brand = {
   wordmark: "/brand/jeselcura-wordmark-plum.svg",
   wordmarkPlum: "/brand/jeselcura-wordmark-plum.svg",
   wordmarkCloud: "/brand/jeselcura-wordmark-cloud.svg",
+  // Compact lockups drop the mono role line so the wordmark can read at the
+  // small sizes used in the header and footer.
+  wordmarkPlumCompact: "/brand/jeselcura-wordmark-plum-no-tagline.svg",
+  wordmarkCloudCompact: "/brand/jeselcura-wordmark-cloud-no-tagline.svg",
   iconMark: "/brand/jeselcura-icon-mark.svg",
+  iconMarkCloud: "/brand/jeselcura-icon-mark-cloud.svg",
   wordmarkTagline: "/brand/jeselcura-logo-light.svg",
   monogram: "/brand/jeselcura-icon-mark.svg",
   portrait: "/images/jess-portrait.jpg",

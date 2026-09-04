@@ -14,7 +14,7 @@ export default function FAQPage() {
         <div className="container-shell max-w-4xl text-center">
           <p className="eyebrow">FAQ</p>
           <h1 className="type-page-title mt-4">Frequently Asked Questions</h1>
-          <p className="type-body-lg mt-5 text-charcoal/72">
+          <p className="type-body-lg mt-5 text-muted">
             Answers about working with Jesel Cura for customer success consulting, onboarding workflows, support operations, Shopify operations, SOPs, and fractional support.
           </p>
         </div>

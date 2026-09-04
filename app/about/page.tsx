@@ -17,11 +17,11 @@ export default function AboutPage() {
           <div>
             <p className="eyebrow">About</p>
             <h1 className="type-page-title mt-4">About Jesel Cura</h1>
-            <div className="type-body-lg mt-6 grid gap-4 text-charcoal/74">
+            <div className="type-body-lg mt-6 grid gap-4 text-muted">
               <p>My work sits at the intersection of operations and customer experience. I help lean teams bring order to onboarding, support workflows, SOPs, CRM visibility, reporting, and recurring customer-facing processes.</p>
               <p>I have worked across business operations, client success, ecommerce support, remote team management, documentation, reporting, and real estate operations. That mix makes me useful when a team needs practical systems that work inside the tools and constraints they already have.</p>
               <p>I am most effective when growth is happening, complexity is increasing, and the business needs calmer operational clarity without adding unnecessary process.</p>
-              <p>Explore my <Link href="/services" className="font-bold underline">customer success and operations services</Link>, review <Link href="/case-studies" className="font-bold underline">case studies</Link>, or <Link href="/contact" className="font-bold underline">book a discovery call</Link>.</p>
+              <p>Explore my <Link href="/services" className="prose-link">customer success and operations services</Link>, review <Link href="/case-studies" className="prose-link">case studies</Link>, or <Link href="/contact" className="prose-link">book a discovery call</Link>.</p>
             </div>
           </div>
         </div>
@@ -33,7 +33,7 @@ export default function AboutPage() {
             {audiences.map((item) => (
               <article key={item.title} className="surface p-6">
                 <h2 className="type-card-title-sm">{item.title}</h2>
-                <p className="type-card-body mt-3 text-charcoal/72">{item.body}</p>
+                <p className="type-card-body mt-3 text-muted">{item.body}</p>
               </article>
             ))}
           </div>
@@ -47,7 +47,7 @@ export default function AboutPage() {
             {calmSystemsFramework.map((item) => (
               <article key={item.title} className="surface p-6">
                 <h2 className="type-card-title-sm">{item.title}</h2>
-                <p className="type-card-body mt-3 text-charcoal/72">{item.body}</p>
+                <p className="type-card-body mt-3 text-muted">{item.body}</p>
               </article>
             ))}
           </div>

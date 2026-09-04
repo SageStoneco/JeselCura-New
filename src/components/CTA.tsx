@@ -14,7 +14,7 @@ export function CTA({
         <div>
           <Eyebrow className="text-sand">Next step</Eyebrow>
           <h2 className="type-section-title-compact mt-3 max-w-3xl">{title}</h2>
-          <p className="type-body-lg mt-5 max-w-2xl text-ivory/76">{description}</p>
+          <p className="type-body-lg mt-5 max-w-2xl text-lavender">{description}</p>
         </div>
         <Link href="/contact" className="button justify-self-start bg-ivory px-7 text-charcoal shadow-[0_18px_48px_rgba(0,0,0,0.24)] hover:bg-cream lg:justify-self-end">
           Book a Call

@@ -24,7 +24,7 @@ export function FAQAccordion({ items }: { items: { q: string; a: string }[] }) {
                 <span aria-hidden className="text-xl text-gold">{isOpen ? "−" : "+"}</span>
               </button>
             </h3>
-            <div id={answerId} hidden={!isOpen} className="type-card-body px-5 pb-5 text-charcoal/70">
+            <div id={answerId} hidden={!isOpen} className="type-card-body px-5 pb-5 text-muted">
               <p>{item.a}</p>
             </div>
           </article>

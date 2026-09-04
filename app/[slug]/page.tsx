@@ -38,12 +38,12 @@ export default async function ServiceLandingPage({ params }: PageProps) {
         <div className="container-shell max-w-4xl">
           <p className="eyebrow">{service.eyebrow}</p>
           <h1 className="type-page-title mt-4">{service.title}</h1>
-          <p className="type-body-lg mt-5 text-charcoal/72">{service.heroSubtitle ?? service.summary}</p>
+          <p className="type-body-lg mt-5 text-muted">{service.heroSubtitle ?? service.summary}</p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Link href="/contact" className="button button-primary">Book a call</Link>
             <Link href="/services" className="button button-secondary">Compare Services</Link>
           </div>
-          <p className="type-fine mt-4 max-w-2xl font-semibold text-charcoal/62">{service.microcopy ?? "We will spend 30 to 45 minutes mapping the current workflow and the clearest next step."}</p>
+          <p className="type-fine mt-4 max-w-2xl font-semibold text-muted">{service.microcopy ?? "We will spend 30 to 45 minutes mapping the current workflow and the clearest next step."}</p>
         </div>
       </section>
       <section className="section">
@@ -51,12 +51,12 @@ export default async function ServiceLandingPage({ params }: PageProps) {
           <div className="surface p-6">
             <p className="eyebrow">Who this is for</p>
             <h2 className="type-subsection-title mt-3">Teams that need this support</h2>
-            <p className="type-card-body mt-5 font-semibold text-charcoal/78">{service.bestFor}</p>
-            <p className="type-card-body mt-4 text-charcoal/72">{service.description}</p>
+            <p className="type-card-body mt-5 font-semibold text-muted">{service.bestFor}</p>
+            <p className="type-card-body mt-4 text-muted">{service.description}</p>
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
             {whoFor.map((item) => (
-              <div key={item} className="surface type-card-body p-5 font-semibold text-charcoal/78">{item}</div>
+              <div key={item} className="surface type-card-body p-5 font-semibold text-muted">{item}</div>
             ))}
           </div>
         </div>
@@ -68,7 +68,7 @@ export default async function ServiceLandingPage({ params }: PageProps) {
             <h2 className="type-subsection-title mt-3">Workflow cleanup areas</h2>
             <ul className="mt-5 grid gap-3">
               {workOn.map((item) => (
-                <li key={item} className="surface type-card-body p-4 font-semibold text-charcoal/78">{item}</li>
+                <li key={item} className="surface type-card-body p-4 font-semibold text-muted">{item}</li>
               ))}
             </ul>
           </div>
@@ -77,7 +77,7 @@ export default async function ServiceLandingPage({ params }: PageProps) {
             <h2 className="type-subsection-title mt-3">What improves</h2>
             <ul className="mt-5 grid gap-3">
               {service.outcomes.map((item) => (
-                <li key={item} className="surface type-card-body p-4 font-semibold text-charcoal/78">{item}</li>
+                <li key={item} className="surface type-card-body p-4 font-semibold text-muted">{item}</li>
               ))}
             </ul>
           </div>
@@ -92,7 +92,7 @@ export default async function ServiceLandingPage({ params }: PageProps) {
               <article key={step.title} className="surface p-6">
                 <p className="type-fine font-bold text-gold">Step {index + 1}</p>
                 <h3 className="type-card-title-sm mt-3">{step.title}</h3>
-                <p className="type-card-body mt-3 text-charcoal/72">{step.body}</p>
+                <p className="type-card-body mt-3 text-muted">{step.body}</p>
               </article>
             ))}
           </div>

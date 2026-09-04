@@ -191,3 +191,43 @@ The three-arc open ring (coral → gold → teal, tilted -20°) appears as the J
 - **Don't** mix two of the three type roles within a single line.
 - **Don't** mute text with low opacity on light backgrounds; use Muted Plum.
 - **Don't** use a colored `border-left`/`border-right` stripe as a card accent.
+
+## 7. Logo assets
+
+The master artwork is the JC monogram inside the open Signal Ring. Every asset below
+is generated from one set of measurements taken off that master, expressed as
+fractions of the square so the mark is identical at every size:
+
+- **Ring:** mid-radius `0.304`, stroke `0.089` of the square, `stroke-linecap: butt`.
+- **Arcs** (0° = east, clockwise, SVG coordinates): coral `200°→330°`,
+  gold `330°→20°`, teal `20°→140.3°`, leaving one ~60° opening on the lower left.
+  One ring, one opening — never three arcs with three gaps.
+- **Monogram:** Fraunces 900 at optical size 24, cap block spanning `0.356–0.644`
+  horizontally and `0.417–0.586` vertically.
+- **Wordmark:** Fraunces 700, "Jesel" in the ground's ink colour and "Cura" in
+  Signal Coral. Role line in IBM Plex Mono with `0.14em` tracking.
+
+All logo SVGs carry **outlined paths, not `<text>`**. An SVG used as an `<img>`
+cannot load a webfont, so a `<text>` logo silently renders in Georgia — outlines
+make the mark render identically everywhere, offline and inside the CSP.
+
+| File | Use |
+| --- | --- |
+| `public/brand/jeselcura-icon-mark.svg` | Monogram, plum ink, transparent ground |
+| `public/brand/jeselcura-icon-mark-cloud.svg` | Monogram for dark grounds |
+| `public/brand/jeselcura-icon-plum.svg` / `-cloud.svg` | Square app-icon lockups |
+| `public/brand/jeselcura-wordmark-plum.svg` / `-cloud.svg` | Horizontal lockup with the role line |
+| `public/brand/jeselcura-wordmark-*-no-tagline.svg` | Compact lockup for header/footer sizes |
+| `public/brand/jeselcura-logo-light.svg` / `-dark.svg` | Lockups with a baked background |
+| `public/favicon.svg`, `favicon.ico`, `apple-touch-icon.png`, `android-chrome-*.png` | Browser and platform icons, Ink Plum ground |
+| `public/assets/og-image.{svg,png,jpg}` | Share card |
+
+In code, reach for `SignalRing` (`src/components/SignalRing.tsx`) rather than
+redrawing the ring, and reference logo files through `brand` in `src/content/site.ts`.
+
+### A note on coral and contrast
+
+Signal Coral is only 2.84:1 on Cloud White, so it cannot carry body-copy text.
+The One Action Color Rule still holds — coral marks every link — but in running
+copy it lands on the **underline** (`.prose-link`) and fills the text on hover.
+Coral as text is fine on Ink Plum bands, where it reaches 5.99:1.

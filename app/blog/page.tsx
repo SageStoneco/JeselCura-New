@@ -13,7 +13,7 @@ export default function BlogPage() {
         <div className="container-shell max-w-4xl text-center">
           <p className="eyebrow">Resources</p>
           <h1 className="type-page-title mt-4">Operations, Customer Success &amp; Workflow Insights</h1>
-          <p className="type-body-lg mt-5 text-charcoal/72">
+          <p className="type-body-lg mt-5 text-muted">
             Practical resources for onboarding, support operations, SOPs, Shopify workflows, CRM cleanup, and retention routines.
           </p>
         </div>
@@ -26,10 +26,10 @@ export default function BlogPage() {
             {resourceClusters.map((cluster) => (
               <article key={cluster.title} className="surface p-6">
                 <h2 className="type-card-title-sm">{cluster.title}</h2>
-                <p className="type-card-body mt-3 text-charcoal/72">{cluster.description}</p>
+                <p className="type-card-body mt-3 text-muted">{cluster.description}</p>
                 <div className="mt-5 grid gap-2">
                   {cluster.links.map((link) => (
-                    <Link key={link.href} href={link.href} className="type-fine font-bold text-charcoal underline decoration-sage/45 decoration-2 underline-offset-4 hover:text-sage">
+                    <Link key={link.href} href={link.href} className="type-fine font-bold text-plum underline decoration-coral/55 decoration-2 underline-offset-4 hover:text-coral">
                       {link.label}
                     </Link>
                   ))}
@@ -45,8 +45,8 @@ export default function BlogPage() {
             <article key={post.slug} className="surface flex h-full flex-col p-6">
               <p className="eyebrow">{post.category}</p>
               <h2 className="type-blog-title mt-3">{post.title}</h2>
-              <p className="type-card-body mt-3 flex-1 text-charcoal/70">{post.excerpt}</p>
-              <p className="type-fine mt-5 text-charcoal/60">{post.date} · {post.readTime}</p>
+              <p className="type-card-body mt-3 flex-1 text-muted">{post.excerpt}</p>
+              <p className="type-fine mt-5 text-muted">{post.date} · {post.readTime}</p>
               <Link href={`/blog/${post.slug}`} className="mt-5 inline-flex font-bold text-charcoal hover:text-sage">
                 Read post
               </Link>

@@ -15,7 +15,7 @@ export default function ServicesPage() {
         <div className="container-shell max-w-4xl text-center">
           <p className="eyebrow">Services</p>
           <h1 className="type-page-title mt-4">Customer Success &amp; Operations Services</h1>
-          <p className="type-body-lg mt-5 text-charcoal/72">
+          <p className="type-body-lg mt-5 text-muted">
             Practical support for lean SaaS, Shopify, ecommerce, and service teams that need calmer onboarding, support workflows, SOPs, ownership, and recurring operating rhythms.
           </p>
           <Link href="/contact" className="button button-primary mt-8">
