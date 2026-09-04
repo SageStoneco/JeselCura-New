@@ -27,13 +27,13 @@ export default function HomePage() {
           <SectionReveal>
             <Eyebrow>Why this matters</Eyebrow>
             <h2 className="type-section-title mt-3">The recurring work gets easier to see, own, and improve</h2>
-            <p className="type-body-lg mt-6 max-w-2xl text-charcoal/74">{homepageAnswer}</p>
+            <p className="type-body-lg mt-6 max-w-2xl text-muted">{homepageAnswer}</p>
           </SectionReveal>
           <div className="grid gap-3 sm:grid-cols-2">
             {whyWorkWithMe.map((item) => (
               <div key={item.title} className="surface p-5">
                 <h3 className="type-card-title-sm">{item.title}</h3>
-                <p className="type-card-body mt-2 text-charcoal/72">{item.body}</p>
+                <p className="type-card-body mt-2 text-muted">{item.body}</p>
               </div>
             ))}
           </div>
@@ -45,7 +45,7 @@ export default function HomePage() {
           <SectionReveal>
             <Eyebrow>Services</Eyebrow>
             <h2 className="type-section-title mt-3 max-w-3xl">Choose the support path that fits the operational bottleneck</h2>
-            <p className="type-body-lg mt-6 max-w-3xl text-charcoal/74">
+            <p className="type-body-lg mt-6 max-w-3xl text-muted">
               Four focused ways to clean up customer-facing systems without overbuilding process or hiring before the team is ready.
             </p>
           </SectionReveal>
@@ -70,7 +70,7 @@ export default function HomePage() {
               {proofPoints.map((item) => (
                 <article key={item.title} className="surface p-6">
                   <h3 className="type-card-title-sm">{item.title}</h3>
-                  <p className="type-card-body mt-3 text-charcoal/72">{item.body}</p>
+                  <p className="type-card-body mt-3 text-muted">{item.body}</p>
                 </article>
               ))}
             </div>
@@ -79,7 +79,7 @@ export default function HomePage() {
             {audiences.map((item) => (
               <article key={item.title} className="surface p-6">
                 <h3 className="type-card-title-sm">{item.title}</h3>
-                <p className="type-card-body mt-3 text-charcoal/72">{item.body}</p>
+                <p className="type-card-body mt-3 text-muted">{item.body}</p>
               </article>
             ))}
           </div>
@@ -95,7 +95,7 @@ export default function HomePage() {
               <article key={step.title} className="rounded-[16px] border border-white/12 bg-white/[0.04] p-7">
                 <p className="font-mono text-sm font-semibold tracking-[0.14em] text-gold">{String(index + 1).padStart(2, "0")}</p>
                 <h3 className="type-card-title-sm mt-4 text-cloud">{step.title}</h3>
-                <p className="type-card-body mt-3 text-lavender/80">{step.body}</p>
+                <p className="type-card-body mt-3 text-lavender">{step.body}</p>
               </article>
             ))}
           </div>
@@ -118,9 +118,9 @@ export default function HomePage() {
               <article key={study.slug} className="surface p-7">
                 <p className="eyebrow">{study.category}</p>
                 <h3 className="type-case-title mt-3">{study.title}</h3>
-                <p className="type-card-body mt-4 text-charcoal/72"><strong>Problem:</strong> {study.problem}</p>
-                <p className="type-card-body mt-3 text-charcoal/72"><strong>Outcome:</strong> {study.outcome}</p>
-                <Link href={`/case-studies/${study.slug}`} className="mt-6 inline-flex font-extrabold text-charcoal underline decoration-sage/45 decoration-2 underline-offset-4 hover:text-sage">
+                <p className="type-card-body mt-4 text-muted"><strong>Problem:</strong> {study.problem}</p>
+                <p className="type-card-body mt-3 text-muted"><strong>Outcome:</strong> {study.outcome}</p>
+                <Link href={`/case-studies/${study.slug}`} className="mt-6 inline-flex font-extrabold text-plum underline decoration-coral/55 decoration-2 underline-offset-4 hover:text-coral">
                   Read case study
                 </Link>
               </article>
@@ -137,10 +137,10 @@ export default function HomePage() {
             {resourceClusters.map((cluster) => (
               <article key={cluster.title} className="surface p-6">
                 <h3 className="type-card-title-sm">{cluster.title}</h3>
-                <p className="type-card-body mt-3 text-charcoal/72">{cluster.description}</p>
+                <p className="type-card-body mt-3 text-muted">{cluster.description}</p>
                 <div className="mt-5 grid gap-2">
                   {cluster.links.map((link) => (
-                    <Link key={link.href} href={link.href} className="type-fine font-bold text-charcoal underline decoration-sage/45 decoration-2 underline-offset-4 hover:text-sage">
+                    <Link key={link.href} href={link.href} className="type-fine font-bold text-plum underline decoration-coral/55 decoration-2 underline-offset-4 hover:text-coral">
                       {link.label}
                     </Link>
                   ))}
@@ -153,8 +153,8 @@ export default function HomePage() {
               <article key={post.slug} className="surface p-7">
                 <p className="eyebrow">{post.category}</p>
                 <h3 className="type-blog-title mt-3">{post.title}</h3>
-                <p className="type-card-body mt-3 text-charcoal/72">{post.excerpt}</p>
-                <Link href={`/blog/${post.slug}`} className="mt-6 inline-flex font-extrabold text-charcoal underline decoration-sage/45 decoration-2 underline-offset-4 hover:text-sage">
+                <p className="type-card-body mt-3 text-muted">{post.excerpt}</p>
+                <Link href={`/blog/${post.slug}`} className="mt-6 inline-flex font-extrabold text-plum underline decoration-coral/55 decoration-2 underline-offset-4 hover:text-coral">
                   Read post
                 </Link>
               </article>
@@ -168,7 +168,7 @@ export default function HomePage() {
           <div>
             <Eyebrow>FAQ</Eyebrow>
             <h2 className="type-section-title mt-3">Questions before you book a call</h2>
-            <p className="type-body-lg mt-5 text-charcoal/72">
+            <p className="type-body-lg mt-5 text-muted">
               A few practical answers about scope, timing, tools, and what the first 90 days can improve.
             </p>
           </div>

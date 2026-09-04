@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Eyebrow } from "@/components/Eyebrow";
+import { SignalRing } from "@/components/SignalRing";
 import { brand, trustPoints } from "@/content/site";
 
 export function Hero() {
@@ -14,7 +15,7 @@ export function Hero() {
           <h1 className="type-hero mt-5 max-w-[12.5em] break-words pb-1 text-plum">
             Turning customer signal into <span className="text-coral">systems that scale</span>.
           </h1>
-          <p className="type-hero-copy mt-5 max-w-full break-words text-plum/78">
+          <p className="type-hero-copy mt-5 max-w-full break-words text-muted">
             Fractional customer success &amp; operations for SaaS and Shopify teams — calmer onboarding, clearer ownership, and repeatable systems without hiring another full-time leader.
           </p>
           <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -40,11 +41,7 @@ export function Hero() {
         <div className="hero-reveal hero-reveal-delay-2 relative mx-auto w-full max-w-[470px] lg:max-w-[430px] xl:max-w-[470px]">
           <div className="relative rounded-[26px] bg-plum p-3 shadow-[0_34px_100px_rgba(31,16,51,0.22)] sm:p-4">
             {/* Signal Ring accent echoing the JC monogram */}
-            <svg aria-hidden viewBox="0 0 200 200" className="absolute -right-5 -top-5 h-20 w-20 rotate-[-20deg]">
-              <circle cx="100" cy="100" r="76" fill="none" stroke="#FF5D73" strokeWidth="16" strokeDasharray="134 1000" strokeDashoffset="0" />
-              <circle cx="100" cy="100" r="76" fill="none" stroke="#FFB627" strokeWidth="16" strokeDasharray="134 1000" strokeDashoffset="-158" />
-              <circle cx="100" cy="100" r="76" fill="none" stroke="#00B8A9" strokeWidth="16" strokeDasharray="134 1000" strokeDashoffset="-316" />
-            </svg>
+            <SignalRing className="absolute -right-5 -top-5 h-20 w-20" />
             <div className="overflow-hidden rounded-[18px]">
               <Image
                 src={brand.portrait}

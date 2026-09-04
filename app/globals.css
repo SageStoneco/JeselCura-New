@@ -107,9 +107,14 @@ p {
   margin: 0;
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
+/* In @layer base so Tailwind colour utilities (text-muted, text-coral, ...) win
+   on links. Unlayered, this reset beat every one of them and links silently
+   inherited their parent's colour instead. */
+@layer base {
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
 }
 
 img {
@@ -148,29 +153,32 @@ textarea {
   margin-inline: auto;
 }
 
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5em;
-  font-size: var(--text-label);
-  font-family: var(--font-mono);
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--plum);
-}
+@layer components {
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    font-size: var(--text-label);
+    font-family: var(--font-mono);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--plum);
+  }
 
-/* Signal Ring glyph before every eyebrow (coral -> gold -> teal, always in order) */
-.eyebrow::before {
-  content: "";
-  flex: none;
-  width: 1em;
-  height: 1em;
-  background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20200%20200'%3E%3Cg%20transform='rotate(-20%20100%20100)'%3E%3Ccircle%20cx='100'%20cy='100'%20r='76'%20fill='none'%20stroke='%23FF5D73'%20stroke-width='28'%20stroke-dasharray='118%201000'/%3E%3Ccircle%20cx='100'%20cy='100'%20r='76'%20fill='none'%20stroke='%23FFB627'%20stroke-width='28'%20stroke-dasharray='118%201000'%20stroke-dashoffset='-150'/%3E%3Ccircle%20cx='100'%20cy='100'%20r='76'%20fill='none'%20stroke='%2300B8A9'%20stroke-width='28'%20stroke-dasharray='118%201000'%20stroke-dashoffset='-300'/%3E%3C/g%3E%3C/svg%3E");
-  background-size: contain;
-  background-repeat: no-repeat;
-  background-position: center;
+  /* Signal Ring glyph before every eyebrow. One open ring, arcs in coral -> gold ->
+     teal order, matching the monogram's geometry exactly (see SignalRing.tsx). */
+  .eyebrow::before {
+    content: "";
+    flex: none;
+    width: 1em;
+    height: 1em;
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20200%20200'%3E%3Cpath%20d='M42.867%2079.205A60.8%2060.8%200%200%201%20152.654%2069.6'%20fill='none'%20stroke='%23FF5D73'%20stroke-width='17.8'/%3E%3Cpath%20d='M152.654%2069.6A60.8%2060.8%200%200%201%20157.133%20120.795'%20fill='none'%20stroke='%23FFB627'%20stroke-width='17.8'/%3E%3Cpath%20d='M157.133%20120.795A60.8%2060.8%200%200%201%2053.221%20138.837'%20fill='none'%20stroke='%2300B8A9'%20stroke-width='17.8'/%3E%3C/svg%3E");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+  }
 }
 
 .surface {
@@ -335,6 +343,9 @@ textarea {
   line-height: 1.5;
 }
 
+/* The One Action Color Rule: Signal Coral marks every link. In running copy the
+   coral lands on the underline rather than the text, because coral type on Cloud
+   White is only 2.84:1 and body copy is held to >= 4.5:1. Hover fills it in. */
 .prose-link {
   font-weight: 800;
   color: var(--foreground);
@@ -342,6 +353,12 @@ textarea {
   text-decoration-color: rgba(255, 93, 115, 0.58);
   text-decoration-thickness: 2px;
   text-underline-offset: 4px;
+  transition: color 180ms ease, text-decoration-color 180ms ease;
+}
+
+.prose-link:hover {
+  color: var(--coral);
+  text-decoration-color: var(--coral);
 }
 
 .hero-reveal {

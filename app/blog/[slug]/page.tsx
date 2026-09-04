@@ -38,11 +38,11 @@ export default async function BlogPostPage({ params }: PageProps) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
       <section className="section section-soft">
         <div className="container-shell max-w-3xl">
-          <Link href="/blog" className="type-fine font-bold text-charcoal/70 hover:text-charcoal">All resources</Link>
+          <Link href="/blog" className="type-fine font-bold text-muted hover:text-charcoal">All resources</Link>
           <p className="eyebrow mt-8">{post.category}</p>
           <h1 className="type-page-title mt-4">{post.title}</h1>
-          <p className="type-body-lg mt-5 text-charcoal/72">{post.excerpt}</p>
-          <p className="type-fine mt-5 text-charcoal/60">{post.date} · {post.readTime}</p>
+          <p className="type-body-lg mt-5 text-muted">{post.excerpt}</p>
+          <p className="type-fine mt-5 text-muted">{post.date} · {post.readTime}</p>
         </div>
       </section>
       <article className="section">
@@ -50,7 +50,7 @@ export default async function BlogPostPage({ params }: PageProps) {
           {post.body.map((block, index) => (
             <section key={index} className="mb-10">
               {block.heading && <h2 className="type-subsection-title">{block.heading}</h2>}
-              <div className="type-body-lg mt-4 grid gap-4 text-charcoal/76">
+              <div className="type-body-lg mt-4 grid gap-4 text-muted">
                 {block.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
               </div>
               {block.callout && <blockquote className="surface type-subsection-title mt-6 border-l-4 border-l-gold p-5 font-semibold">{block.callout}</blockquote>}
@@ -66,8 +66,8 @@ export default async function BlogPostPage({ params }: PageProps) {
               ))}
             </div>
           </aside>
-                  <aside className="surface type-card-body mt-8 p-6 text-charcoal/72">
-            <p><strong>Written by <Link href="/about" className="underline">Jesel Cura</Link></strong></p>
+                  <aside className="surface type-card-body mt-8 p-6 text-muted">
+            <p><strong>Written by <Link href="/about" className="prose-link">Jesel Cura</Link></strong></p>
             <p>Fractional Customer Success &amp; Operations Consultant</p>
             <p className="mt-3">Articles are based on hands-on experience supporting customer success, ecommerce operations, SOP documentation, CRM organization, and remote team workflows. Examples may be anonymized to protect client confidentiality.</p>
           </aside>

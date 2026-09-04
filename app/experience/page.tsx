@@ -11,7 +11,7 @@ export default function ExperiencePage() {
         <div className="container-shell max-w-4xl text-center">
           <p className="eyebrow">Experience</p>
           <h1 className="type-page-title mt-4">Experience Across Operations, Customer Success, Ecommerce, and Real Estate</h1>
-          <p className="type-body-lg mt-5 text-charcoal/72">
+          <p className="type-body-lg mt-5 text-muted">
             A practical background across operations leadership, customer support and success, workflow improvement, documentation, team coordination, and business support.
           </p>
         </div>
@@ -23,9 +23,9 @@ export default function ExperiencePage() {
               <div>
                 <p className="eyebrow">{item.period}</p>
                 <h2 className="type-card-title mt-3">{item.role}</h2>
-                <p className="mt-2 font-bold text-charcoal/70">{item.company}</p>
+                <p className="mt-2 font-bold text-muted">{item.company}</p>
               </div>
-              <p className="type-body-lg text-charcoal/72">{item.scope}</p>
+              <p className="type-body-lg text-muted">{item.scope}</p>
             </article>
           ))}
         </div>
