@@ -38,7 +38,7 @@ export default async function BlogPostPage({ params }: PageProps) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
       <section className="section section-soft">
         <div className="container-shell max-w-3xl">
-          <Link href="/blog" className="type-fine font-bold text-muted hover:text-charcoal">All resources</Link>
+          <Link href="/blog" className="type-fine font-bold text-muted hover:text-plum">All resources</Link>
           <p className="eyebrow mt-8">{post.category}</p>
           <h1 className="type-page-title mt-4">{post.title}</h1>
           <p className="type-body-lg mt-5 text-muted">{post.excerpt}</p>

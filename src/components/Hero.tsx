@@ -1,8 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
+import { BookCall } from "@/components/BookCall";
 import { Eyebrow } from "@/components/Eyebrow";
 import { SignalRing } from "@/components/SignalRing";
-import { brand, trustPoints } from "@/content/site";
+import { bookingCta, brand, trustPoints } from "@/content/site";
 
 export function Hero() {
   return (
@@ -13,22 +14,18 @@ export function Hero() {
             Fractional Customer Success &amp; Operations
           </Eyebrow>
           <h1 className="type-hero mt-5 max-w-[12.5em] break-words pb-1 text-plum">
-            Turning customer signal into <span className="text-coral">systems that scale</span>.
+            Turning customer signal into <span className="text-coral-deep">systems that scale</span>.
           </h1>
           <p className="type-hero-copy mt-5 max-w-full break-words text-muted">
-            Fractional customer success &amp; operations for SaaS and Shopify teams — calmer onboarding, clearer ownership, and repeatable systems without hiring another full-time leader.
+            Fractional customer success &amp; operations for SaaS and Shopify teams: calmer onboarding, clearer ownership, and repeatable systems without hiring another full-time leader.
           </p>
           <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <Link href="/contact" className="button button-primary">
-              Book a call
-            </Link>
+            <BookCall location="hero" />
             <Link href="/services" className="button button-secondary">
               Explore services
             </Link>
           </div>
-          <p className="type-fine mt-4 max-w-[58ch] font-medium text-muted">
-            A 30–45 minute call to map what&apos;s happening in your customer operations and the clearest next step. No pressure, no long-term commitment.
-          </p>
+          <p className="type-fine mt-4 max-w-[58ch] font-medium text-muted">{bookingCta.note}</p>
           <ul className="mt-6 grid gap-2 sm:grid-cols-2">
             {trustPoints.map((point) => (
               <li key={point} className="type-fine flex items-start gap-2.5 rounded-[12px] border border-[var(--border)] bg-lavender/50 px-3.5 py-2.5 font-medium text-plum">
@@ -46,8 +43,8 @@ export function Hero() {
               <Image
                 src={brand.portrait}
                 alt="Jesel Cura professional portrait"
-                width={900}
-                height={1125}
+                width={834}
+                height={1400}
                 priority
                 quality={75}
                 sizes="(min-width: 1024px) 38vw, 92vw"

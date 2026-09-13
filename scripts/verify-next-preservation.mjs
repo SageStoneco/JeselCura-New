@@ -26,6 +26,10 @@ const requiredFiles = [
   "src/components/ServiceCard.tsx",
   "src/components/SectionReveal.tsx",
   "src/components/CTA.tsx",
+  "src/components/BookCall.tsx",
+  "src/components/ContactForm.tsx",
+  "src/components/TrackRecord.tsx",
+  "app/api/contact/route.ts",
   "src/components/FAQAccordion.tsx",
   "src/content/site.ts",
   "src/content/routes.ts",
@@ -48,6 +52,7 @@ const canonicalRoutes = [
   "/contact",
   "/blog",
   "/fractional-customer-success-manager",
+  "/customer-success-operations-consultant",
   "/shopify-operations-support",
   "/customer-onboarding-workflows",
   "/sop-consulting",
@@ -107,10 +112,12 @@ for (const route of canonicalRoutes.filter((route) => route !== "/")) {
 assert(nextConfig.includes('source: "/services/:slug"'), "Missing nested /services redirect rule");
 assert(nextConfig.includes("permanent: true"), "Nested services redirect must be permanent");
 
-const contactPage = read("app/contact/page.tsx");
+const contactForm = read("src/components/ContactForm.tsx");
 for (const name of contactFieldNames) {
-  assert(contactPage.includes(name), `Contact form field name changed or missing: ${name}`);
+  assert(contactForm.includes(name), `Contact form field name changed or missing: ${name}`);
 }
+assert(contactForm.includes('"/api/contact"'), "Contact form must post to the /api/contact route handler");
+assert(!contactForm.includes("mailto:${email}\" method"), "Contact form must not fall back to a mailto: action");
 
 const appSource = [
   "app",

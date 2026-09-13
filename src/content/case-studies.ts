@@ -10,6 +10,9 @@ export type CaseStudy = {
   outcome: string;
   learnings: string[];
   resultSnapshot: string[];
+  /** Written per engagement. These were previously hardcoded in the template,
+   *  so both case studies advertised the same four outputs. */
+  deliverables: string[];
   relatedLinks: { label: string; href: string }[];
 };
 
@@ -30,11 +33,18 @@ export const caseStudies: CaseStudy[] = [
       "Created an onboarding checklist, customer communication templates, and SOP notes for recurring steps.",
     ],
     outcome:
-      "A clearer onboarding workflow with defined ownership, customer statuses, and next actions. Results are framed qualitatively to protect client confidentiality.",
+      "A clearer onboarding workflow with defined ownership, customer statuses, and next actions, and a founder who is no longer the routing layer for every new account.",
     resultSnapshot: [
       "Defined customer status and next-action ownership.",
       "Created reusable onboarding checklist and customer update templates.",
       "Reduced reliance on founder memory for recurring follow-up.",
+    ],
+    deliverables: [
+      "Signup-to-first-value journey map with the drop-off points marked",
+      "Onboarding checklist with a named owner and definition of done per step",
+      "CRM stage set rebuilt around next action rather than lifecycle phase",
+      "Kickoff and check-in email templates for the recurring customer updates",
+      "SOP notes for the steps that repeat on every new account",
     ],
     learnings: [
       "Activation is easier to support when the team agrees on what first value means.",
@@ -65,11 +75,18 @@ export const caseStudies: CaseStudy[] = [
       "Created checklist-style workflows for triage, ownership, resolution, and follow-up.",
     ],
     outcome:
-      "A stronger Shopify customer support workflow with clearer triage, escalation, and follow-up steps. Results are framed qualitatively to protect client confidentiality.",
+      "A stronger Shopify customer support workflow with clearer triage, escalation, and follow-up steps, so order exceptions stop ageing quietly in the queue.",
     resultSnapshot: [
       "Clarified support categories, ownership, and escalation rules.",
       "Documented recurring order issue and post-purchase workflows.",
       "Created calmer follow-up steps for customer-facing exceptions.",
+    ],
+    deliverables: [
+      "Ticket category set mapped to owner, template, and escalation rule",
+      "Support SOPs for refunds, returns, and payment exceptions",
+      "Triage checklist that follows the Shopify order lookup path",
+      "Post-purchase update templates for delays and fulfillment issues",
+      "Follow-up rota so exceptions are chased before they age",
     ],
     learnings: [
       "Support categories should connect directly to ownership, templates, and escalation rules.",

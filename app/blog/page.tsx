@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { CTA } from "@/components/CTA";
+import { JsonLd } from "@/components/JsonLd";
 import { blogPosts } from "@/content/blog";
 import { pageMetadata, resourceClusters } from "@/content/site";
 import { createMetadata } from "@/lib/metadata";
@@ -9,9 +10,10 @@ export const metadata = createMetadata(pageMetadata.blog);
 export default function BlogPage() {
   return (
     <>
+      <JsonLd variant="blog" path="/blog" title={pageMetadata.blog.title} />
       <section className="section section-soft">
         <div className="container-shell max-w-4xl text-center">
-          <p className="eyebrow">Resources</p>
+          <p className="eyebrow justify-center">Resources</p>
           <h1 className="type-page-title mt-4">Operations, Customer Success &amp; Workflow Insights</h1>
           <p className="type-body-lg mt-5 text-muted">
             Practical resources for onboarding, support operations, SOPs, Shopify workflows, CRM cleanup, and retention routines.
@@ -29,7 +31,7 @@ export default function BlogPage() {
                 <p className="type-card-body mt-3 text-muted">{cluster.description}</p>
                 <div className="mt-5 grid gap-2">
                   {cluster.links.map((link) => (
-                    <Link key={link.href} href={link.href} className="type-fine font-bold text-plum underline decoration-coral/55 decoration-2 underline-offset-4 hover:text-coral">
+                    <Link key={link.href} href={link.href} className="type-fine tap-target font-bold text-plum underline decoration-coral/55 decoration-2 underline-offset-4 hover:text-coral-deep">
                       {link.label}
                     </Link>
                   ))}
@@ -47,7 +49,7 @@ export default function BlogPage() {
               <h2 className="type-blog-title mt-3">{post.title}</h2>
               <p className="type-card-body mt-3 flex-1 text-muted">{post.excerpt}</p>
               <p className="type-fine mt-5 text-muted">{post.date} · {post.readTime}</p>
-              <Link href={`/blog/${post.slug}`} className="mt-5 inline-flex font-bold text-charcoal hover:text-sage">
+              <Link href={`/blog/${post.slug}`} className="mt-5 inline-flex font-bold text-plum hover:text-coral-deep">
                 Read post
               </Link>
             </article>
