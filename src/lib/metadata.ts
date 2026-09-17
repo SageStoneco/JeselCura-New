@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { site } from "@/content/site";
+import { contactInfo, site } from "@/content/site";
 import { absoluteUrl } from "@/lib/utils";
 
 type MetadataInput = {
@@ -41,7 +41,8 @@ export function createMetadata({
       description,
       url,
       siteName: site.name,
-      images: [{ url: imageUrl }],
+      images: [{ url: imageUrl, width: 1200, height: 630, alt: `${site.name}: ${contactInfo.role}` }],
+      locale: "en_US",
       type,
     },
     twitter: {

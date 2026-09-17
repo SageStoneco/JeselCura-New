@@ -26,6 +26,10 @@ const requiredFiles = [
   "src/components/ServiceCard.tsx",
   "src/components/SectionReveal.tsx",
   "src/components/CTA.tsx",
+  "src/components/BookCall.tsx",
+  "src/components/ContactForm.tsx",
+  "src/components/TrackRecord.tsx",
+  "app/api/contact/route.ts",
   "src/components/FAQAccordion.tsx",
   "src/content/site.ts",
   "src/content/routes.ts",
@@ -35,6 +39,8 @@ const requiredFiles = [
   "src/lib/metadata.ts",
   "src/lib/routes.ts",
   "src/lib/utils.ts",
+  "src/lib/canonical-host.ts",
+  "proxy.ts",
 ];
 
 const canonicalRoutes = [
@@ -48,6 +54,7 @@ const canonicalRoutes = [
   "/contact",
   "/blog",
   "/fractional-customer-success-manager",
+  "/customer-success-operations-consultant",
   "/shopify-operations-support",
   "/customer-onboarding-workflows",
   "/sop-consulting",
@@ -107,10 +114,12 @@ for (const route of canonicalRoutes.filter((route) => route !== "/")) {
 assert(nextConfig.includes('source: "/services/:slug"'), "Missing nested /services redirect rule");
 assert(nextConfig.includes("permanent: true"), "Nested services redirect must be permanent");
 
-const contactPage = read("app/contact/page.tsx");
+const contactForm = read("src/components/ContactForm.tsx");
 for (const name of contactFieldNames) {
-  assert(contactPage.includes(name), `Contact form field name changed or missing: ${name}`);
+  assert(contactForm.includes(name), `Contact form field name changed or missing: ${name}`);
 }
+assert(contactForm.includes('"/api/contact"'), "Contact form must post to the /api/contact route handler");
+assert(!contactForm.includes("mailto:${email}\" method"), "Contact form must not fall back to a mailto: action");
 
 const appSource = [
   "app",
@@ -134,5 +143,33 @@ const appSource = [
 assert(!/[\u2014\u2013]/.test(appSource), "New app source contains prohibited dash characters");
 assert(!appSource.includes('href="/services/'), "Internal links must not point to nested /services routes");
 assert(!appSource.includes("rounded-full size-"), "CTA must not use a circular button pattern");
+
+// Host canonicalisation. The middleware used to redirect every non-canonical
+// host to production, which sent each PR's Vercel preview link to the live
+// site instead of the branch.
+const hostModule = await import(new URL("../src/lib/canonical-host.ts", import.meta.url).href)
+  .catch(() => null);
+if (hostModule) {
+  const { keepsOwnHost, needsCanonicalHost, CANONICAL_HOST } = hostModule;
+  for (const host of [
+    "jeselcura-portfolio-git-some-branch-sagestone-lab.vercel.app",
+    "jeselcura-portfolio-abc123-sagestone-lab.vercel.app",
+    "localhost",
+    "127.0.0.1",
+  ]) {
+    assert(keepsOwnHost(host), `Host must keep serving on its own domain: ${host}`);
+    assert(!needsCanonicalHost(host, "https:"), `Host must not be redirected to production: ${host}`);
+  }
+  for (const host of ["jeselcura.me", "jeselcura.me.evil.test", "example.com"]) {
+    assert(needsCanonicalHost(host, "https:"), `Host must be canonicalised: ${host}`);
+  }
+  assert(needsCanonicalHost(CANONICAL_HOST, "http:"), "Canonical host on http must upgrade to https");
+  assert(!needsCanonicalHost(CANONICAL_HOST, "https:"), "Canonical host on https must not redirect");
+} else {
+  console.warn("Skipped host-canonicalisation checks: TypeScript import unavailable in this runtime.");
+}
+
+const proxySource = read("proxy.ts");
+assert(proxySource.includes("needsCanonicalHost"), "Middleware must use the shared host predicate");
 
 console.log(`Next preservation checks passed for ${canonicalRoutes.length} canonical routes.`);

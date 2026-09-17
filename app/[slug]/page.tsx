@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import { BookCall } from "@/components/BookCall";
 import { CTA } from "@/components/CTA";
 import { JsonLd } from "@/components/JsonLd";
 import { FAQAccordion } from "@/components/FAQAccordion";
@@ -40,7 +41,7 @@ export default async function ServiceLandingPage({ params }: PageProps) {
           <h1 className="type-page-title mt-4">{service.title}</h1>
           <p className="type-body-lg mt-5 text-muted">{service.heroSubtitle ?? service.summary}</p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Link href="/contact" className="button button-primary">Book a call</Link>
+            <BookCall location="service-hero" />
             <Link href="/services" className="button button-secondary">Compare Services</Link>
           </div>
           <p className="type-fine mt-4 max-w-2xl font-semibold text-muted">{service.microcopy ?? "We will spend 30 to 45 minutes mapping the current workflow and the clearest next step."}</p>

@@ -1,4 +1,5 @@
 import { CTA } from "@/components/CTA";
+import { JsonLd } from "@/components/JsonLd";
 import { experience, pageMetadata } from "@/content/site";
 import { createMetadata } from "@/lib/metadata";
 
@@ -7,9 +8,10 @@ export const metadata = createMetadata(pageMetadata.experience);
 export default function ExperiencePage() {
   return (
     <>
+      <JsonLd variant="experience" path="/experience" title={pageMetadata.experience.title} />
       <section className="section section-soft">
         <div className="container-shell max-w-4xl text-center">
-          <p className="eyebrow">Experience</p>
+          <p className="eyebrow justify-center">Experience</p>
           <h1 className="type-page-title mt-4">Experience Across Operations, Customer Success, Ecommerce, and Real Estate</h1>
           <p className="type-body-lg mt-5 text-muted">
             A practical background across operations leadership, customer support and success, workflow improvement, documentation, team coordination, and business support.

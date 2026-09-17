@@ -15,6 +15,17 @@ export const contactInfo = {
   linkedin: "https://www.linkedin.com/in/jeselcura",
 };
 
+/**
+ * One label for the one conversion, referenced everywhere. The site previously
+ * shipped four variants of this button ("Book a Call", "Book a call",
+ * "Book a discovery call", "Schedule a 30-minute intro").
+ */
+export const bookingCta = {
+  label: "Book a call",
+  /** Used where there is room for the reassurance line under the button. */
+  note: "A 30 to 45 minute call to map what's happening in your customer operations and the clearest next step. No pressure, no long-term commitment.",
+} as const;
+
 export const brand = {
   wordmark: "/brand/jeselcura-wordmark-plum.svg",
   wordmarkPlum: "/brand/jeselcura-wordmark-plum.svg",
@@ -42,7 +53,7 @@ export const navLinks = [
 export const pageMetadata = {
   home: {
     path: "/",
-    title: "Fractional Customer Success Consultant for SaaS & Shopify | Jesel Cura",
+    title: "Fractional Customer Success & Ops | Jesel Cura",
     description:
       "Customer success and operations support for SaaS, Shopify, and ecommerce teams improving onboarding, SOPs, CRM visibility, and retention workflows.",
   },
@@ -113,15 +124,6 @@ export const credibility = {
   tools: ["CRM", "Helpdesk", "Shopify", "PMS", "SOP libraries"],
 };
 
-export const whyWorkWithMe = [
-  { title: "Diagnose before adding", body: "We find the real customer friction before adding more process or another tool." },
-  { title: "Map the real workflow", body: "Systems are built around the tools and steps your team already uses day to day." },
-  { title: "Turn repeats into SOPs", body: "Recurring questions become SOPs, templates, checklists, and clear ownership notes." },
-  { title: "Protect the handoffs", body: "Customer context stops disappearing between people, tools, and teams." },
-  { title: "Calm, not robotic", body: "More consistent customer-facing work without removing human judgment." },
-  { title: "Clear operating signal", body: "Founders and operators get visibility into what actually needs attention." },
-];
-
 export const audiences = [
   {
     title: "Founder-led teams",
@@ -141,14 +143,18 @@ export const audiences = [
   },
 ];
 
-export const whyItWorks = [
-  "Diagnose customer friction before adding more process or another tool.",
-  "Map the real workflow around the systems your team already uses.",
-  "Turn recurring questions into SOPs, templates, checklists, and ownership notes.",
-  "Improve handoffs so customer context does not disappear between people.",
-  "Create calmer customer-facing consistency without removing human judgment.",
-  "Give founders and operators clearer visibility into what needs attention.",
-];
+/**
+ * Engagement outcomes for the TrackRecord metric row.
+ *
+ * DELIBERATELY EMPTY. The brand guardrail is "pair a number with a story", and
+ * no verified engagement figures exist in this repo yet - inventing them would
+ * defeat the point. Add real entries (anonymised ranges are fine) and the row
+ * renders itself; leave it empty and nothing is shown.
+ *
+ * Example shape:
+ *   { label: "Onboarding cycle", value: "6wks → 2wks", story: "SaaS team, after ownership and CRM stages were rebuilt." }
+ */
+export const outcomeMetrics: { label: string; value: string; story: string }[] = [];
 
 export const workStarts = [
   {

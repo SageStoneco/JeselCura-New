@@ -1,11 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
+import { BookCall } from "@/components/BookCall";
 import { brand, contactInfo, navLinks } from "@/content/site";
 import { primaryServices } from "@/content/services";
 
 export function Footer() {
   return (
-    <footer className="bg-plum text-cloud">
+    <footer className="on-plum bg-plum text-cloud">
       <div className="container-shell grid gap-10 py-16 md:grid-cols-2 lg:grid-cols-[1.25fr_0.9fr_1fr_1fr]">
         <div>
           <Image src={brand.wordmarkCloudCompact} alt="Jesel Cura logo" width={507} height={98} unoptimized className="h-10 w-auto object-contain" />
@@ -58,10 +59,11 @@ export function Footer() {
             <li>{contactInfo.location}</li>
             <li>
               <Link href="/contact" className="font-semibold text-coral hover:text-gold">
-                Book a discovery call
+                Send a message
               </Link>
             </li>
           </ul>
+          <BookCall location="footer" className="mt-5 w-full sm:w-auto" />
         </div>
       </div>
       <div className="container-shell footer-fine flex flex-col gap-2 border-t border-white/12 py-6 font-medium text-lavender sm:flex-row sm:items-center sm:justify-between">

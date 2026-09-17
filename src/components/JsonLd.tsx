@@ -1,12 +1,14 @@
+import { blogPosts } from "@/content/blog";
 import { caseStudies } from "@/content/case-studies";
-import { faqItems as siteFaqItems, site, contactInfo } from "@/content/site";
+import { primaryServices } from "@/content/services";
+import { experience, faqItems as siteFaqItems, site, contactInfo } from "@/content/site";
 import { absoluteUrl } from "@/lib/utils";
 
 type FaqItem = { q: string; a: string };
 type Crumb = { name: string; path: string };
 
 type JsonLdProps = {
-  variant?: "home" | "faq" | "caseStudies" | "contact" | "service" | "breadcrumb";
+  variant?: "home" | "faq" | "caseStudies" | "contact" | "service" | "breadcrumb" | "about" | "services" | "blog" | "experience";
   path?: string;
   title?: string;
   description?: string;
@@ -141,6 +143,60 @@ export function JsonLd({ variant = "home", path, title, description, faqItems, b
       serviceType: title,
     });
     if (faqItems?.length) graph.push(faqSchema(faqItems));
+  }
+  if (variant === "about" || variant === "experience") {
+    graph.push({
+      "@type": "ProfilePage",
+      name: title ?? "About Jesel Cura",
+      url: absoluteUrl(pagePath),
+      mainEntity: {
+        "@id": `${site.url}/#person`,
+        "@type": "Person",
+        name: contactInfo.name,
+        jobTitle: contactInfo.role,
+        hasOccupation: experience.map((role) => ({
+          "@type": "Occupation",
+          name: role.role,
+          occupationLocation: { "@type": "Organization", name: role.company },
+          description: role.scope,
+        })),
+      },
+    });
+  }
+  if (variant === "services") {
+    graph.push({
+      "@type": "ItemList",
+      name: "Customer success and operations services",
+      url: absoluteUrl(pagePath),
+      itemListElement: primaryServices.map((service, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        item: {
+          "@type": "Service",
+          name: service.shortTitle,
+          description: service.summary,
+          url: absoluteUrl(`/${service.slug}`),
+          provider: { "@id": `${site.url}/#professional-service` },
+          areaServed: "Worldwide",
+        },
+      })),
+    });
+  }
+  if (variant === "blog") {
+    graph.push({
+      "@type": "Blog",
+      "@id": `${site.url}/blog#blog`,
+      name: "Customer Success Operations Blog",
+      url: `${site.url}/blog`,
+      publisher: { "@id": `${site.url}/#organization` },
+      blogPost: blogPosts.map((post) => ({
+        "@type": "BlogPosting",
+        headline: post.title,
+        description: post.excerpt,
+        url: absoluteUrl(`/blog/${post.slug}`),
+        author: { "@id": `${site.url}/#person` },
+      })),
+    });
   }
   if (breadcrumbs?.length) graph.push(breadcrumbSchema(breadcrumbs));
 

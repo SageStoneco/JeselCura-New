@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { FAQAccordion } from "@/components/FAQAccordion";
+import { BookCall } from "@/components/BookCall";
+import { JsonLd } from "@/components/JsonLd";
 import { CTA } from "@/components/CTA";
 import { ServiceCard } from "@/components/ServiceCard";
 import { faqItems, pageMetadata } from "@/content/site";
@@ -11,16 +13,17 @@ export const metadata = createMetadata(pageMetadata.services);
 export default function ServicesPage() {
   return (
     <>
+      <JsonLd variant="services" path="/services" title={pageMetadata.services.title} />
       <section className="section section-soft">
         <div className="container-shell max-w-4xl text-center">
-          <p className="eyebrow">Services</p>
+          <p className="eyebrow justify-center">Services</p>
           <h1 className="type-page-title mt-4">Customer Success &amp; Operations Services</h1>
           <p className="type-body-lg mt-5 text-muted">
             Practical support for lean SaaS, Shopify, ecommerce, and service teams that need calmer onboarding, support workflows, SOPs, ownership, and recurring operating rhythms.
           </p>
-          <Link href="/contact" className="button button-primary mt-8">
-            Book a Call
-          </Link>
+          <div className="mt-8 flex justify-center">
+            <BookCall location="services-hero" />
+          </div>
         </div>
       </section>
       <section className="section">

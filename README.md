@@ -1,40 +1,84 @@
-# Jesel Cura Portfolio
+# Jesel Cura
 
-A polished React/Vite portfolio for Jesel Cura, focused on operations, customer success, scalable systems, and customer success and operations support.
+The Jesel Cura consulting site: a Next.js App Router project deployed on Vercel at
+`https://www.jeselcura.me`.
 
 ## Local development
 
 ```bash
 pnpm install
-pnpm dev
+pnpm dev        # http://localhost:3000
 ```
 
-## Production build
+## Checks
 
 ```bash
-pnpm build
-pnpm preview
+pnpm lint                 # tsc --noEmit
+pnpm test:preservation    # route, contact-form and house-style guards
+pnpm build                # next build
+pnpm start                # serve the production build
 ```
 
-## Vercel deployment
+## Environment variables
 
-This repository is configured for Vercel with `vercel.json`.
+The contact form posts to the `/api/contact` route handler, which sends through
+[ZeptoMail](https://www.zoho.com/zeptomail/), Zoho's transactional email service.
+Without these set, the form returns a clear error telling the visitor to email
+directly rather than silently dropping the message.
 
-1. Import the repository into Vercel.
-2. Use the included project settings:
-   - Framework: Vite
-   - Install command: `pnpm install --frozen-lockfile`
-   - Build command: `pnpm build`
-   - Output directory: `dist`
-3. Add the production domain in Vercel as `www.jeselcura.me`.
-4. Configure the apex domain `jeselcura.me` to redirect to `https://www.jeselcura.me` using the included Vercel redirect rule.
-5. Deploy from the connected production branch.
+| Variable | Required | Purpose |
+| --- | --- | --- |
+| `ZEPTOMAIL_TOKEN` | yes, for delivery | The Mail Agent's Send Mail Token. The `Zoho-enczapikey ` prefix is optional: paste the console value with or without it. |
+| `CONTACT_FROM_EMAIL` | yes, for delivery | Sender address on a domain verified in ZeptoMail. |
+| `CONTACT_TO_EMAIL` | no | Where enquiries land. Defaults to `contactInfo.email`. |
+| `ZEPTOMAIL_API_URL` | no | Only if the ZeptoMail account is outside the US data centre. Defaults to `https://api.zeptomail.com/v1.1/email`; use the matching `.eu`, `.in`, `.com.au`, `.jp`, `.ca` or `.sa` host otherwise. |
 
-GitHub Pages deployment has been removed. Do not use a GitHub Pages workflow, `public/CNAME`, or GitHub Pages 404 redirect shim for this site.
+Verify the token and sender before deploying:
 
-## SEO and routing notes
+```bash
+curl -i https://api.zeptomail.com/v1.1/email \
+  -H "Authorization: Zoho-enczapikey $ZEPTOMAIL_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "from": { "address": "'"$CONTACT_FROM_EMAIL"'" },
+    "to": [{ "email_address": { "address": "'"$CONTACT_TO_EMAIL"'" } }],
+    "subject": "ZeptoMail check",
+    "textbody": "Delivery works."
+  }'
+```
 
-- Internal navigation uses React Router `Link`/`NavLink` components so links render crawlable `<a href>` elements while preserving client-side navigation.
-- `public/sitemap.xml` lists the primary pages, blog posts, and case studies for crawler discovery.
-- `scripts/prerender-seo.mjs` creates route-specific static HTML in `dist/` during `pnpm build`, so Vercel can serve SEO-ready pages directly.
-- `vercel.json` keeps canonical URL handling on Vercel with clean URLs, no trailing slashes, and redirects from `jeselcura.me` to `www.jeselcura.me`.
+A `201` means the Mail Agent, token and sender domain all line up. A `401` is the
+token; a `4xx` naming `from` is an unverified sender domain. When the route
+handler gets a non-2xx it logs ZeptoMail's whole error body, so check the Vercel
+function logs for `[contact] ZeptoMail responded`.
+
+Set all three in Vercel under Project Settings to Environment Variables, for
+Production and Preview.
+
+## Conventions
+
+- **Routes** are declared once in `src/content/routes.ts`. The sitemap
+  (`app/sitemap.ts`) and `llms.txt` (`app/llms.txt/route.ts`) are both generated
+  from it, so they cannot drift. Do not add a static `public/sitemap.xml`,
+  `public/robots.txt` or `public/llms.txt`: files in `public/` shadow these
+  routes and go stale silently.
+- **Renamed slugs** need a permanent redirect in `next.config.ts`.
+- **Fonts** are self-hosted at build time by `next/font` in `app/layout.tsx`.
+  Do not add a `fonts.googleapis.com` stylesheet link; the CSP no longer allows
+  external font hosts.
+- **Colour** comes from the tokens in `app/globals.css`. Signal Coral is the one
+  action colour, but `#FF5D73` carries white text at only 2.97:1, so
+  `.button-primary` sets an Ink Plum label (5.99:1). Use `--color-coral-deep`
+  and `--color-teal-deep` wherever coral or teal is *type* on a light ground.
+- **The one CTA** is the `BookCall` component. It owns the label, the Cal.com
+  destination and the `book_call_click` analytics event.
+- **Images** in `public/images/` must ship without EXIF. Strip metadata before
+  committing; the portraits previously published GPS coordinates.
+- **House style**: no em or en dashes in `app/` or `src/` source.
+  `pnpm test:preservation` enforces this.
+
+## Deployment
+
+Vercel builds from the connected production branch using `pnpm build`. The apex
+domain redirects to `www`. Security headers, the CSP and all redirects live in
+`next.config.ts`.

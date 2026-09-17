@@ -1,28 +1,28 @@
 @import "tailwindcss";
 
 @theme {
-  /* JeselCura brand kit — Fraunces display, Inter body, IBM Plex Mono utility */
-  --font-sans: Inter, "Plus Jakarta Sans", system-ui, sans-serif;
-  --font-heading: Fraunces, Georgia, "Times New Roman", serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* JeselCura brand kit - Fraunces display, Inter body, IBM Plex Mono utility */
+  --font-sans: var(--font-inter), "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-heading: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Brand palette — six colors, each with a job */
-  --color-plum: #1f1033;      /* Ink Plum — dark ground, headlines, footer */
-  --color-coral: #ff5d73;     /* Signal Coral — CTAs, links, ring lead */
-  --color-gold: #ffb627;      /* Golden Pulse — highlights, tags, hover */
-  --color-teal: #00b8a9;      /* Teal Clarity — data points, success */
-  --color-cloud: #fbf9ff;     /* Cloud White — light ground */
-  --color-lavender: #e8e1f5;  /* Soft Lavender — section tint, card surface */
+  /* Brand palette - six colors, each with a job */
+  --color-plum: #1f1033;      /* Ink Plum - dark ground, headlines, footer */
+  --color-coral: #ff5d73;     /* Signal Coral - CTAs, links, ring lead */
+  --color-gold: #ffb627;      /* Golden Pulse - highlights, tags, hover */
+  --color-teal: #00b8a9;      /* Teal Clarity - data points, success */
+  --color-cloud: #fbf9ff;     /* Cloud White - light ground */
+  --color-lavender: #e8e1f5;  /* Soft Lavender - section tint, card surface */
   --color-muted: #574f63;     /* plum-tinted muted text, AA on Cloud White */
 
-  /* Legacy token names remapped to the brand palette so existing utilities reskin */
-  --color-ivory: #fbf9ff;     /* → Cloud White */
-  --color-cream: #ffffff;     /* card white */
-  --color-sage: #ff5d73;      /* → Signal Coral (primary accent) */
-  --color-sage-soft: #e8e1f5; /* → Soft Lavender */
-  --color-charcoal: #1f1033;  /* → Ink Plum */
-  --color-stone: #e3deec;     /* lavender-gray neutral */
-  --color-sand: #ffb627;      /* → Golden Pulse */
+  /* Signal Coral darkened until white text clears WCAG AA (4.5:1). The brand
+     coral stays the fill wherever the label can be Ink Plum; this is the
+     variant for coral-on-white-text surfaces. */
+  --color-coral-deep: #d62f49;
+
+  /* Teal Clarity is a marking colour: #00B8A9 as text on Cloud White is only
+     2.38:1. This is the variant for teal *type* (4.95:1). */
+  --color-teal-deep: #007b6f;
 }
 
 :root {
@@ -34,13 +34,12 @@
   --border: rgba(31, 16, 51, 0.14);
   --plum: #1f1033;
   --coral: #ff5d73;
+  --coral-deep: #d62f49;
   --teal: #00b8a9;
+  --teal-deep: #007b6f;
   --lavender: #e8e1f5;
   --cloud: #fbf9ff;
-  --sage: #ff5d73;
-  --sage-soft: #e8e1f5;
   --gold: #ffb627;
-  --sand: #ffb627;
   --shadow-soft: 0 22px 65px rgba(31, 16, 51, 0.1);
   --shadow-lift: 0 30px 90px rgba(31, 16, 51, 0.14);
   --text-hero: clamp(2.5rem, calc(1.75rem + 3.2vw), 4.25rem);
@@ -57,8 +56,8 @@
   --text-nav: 0.875rem;
   --text-button: 0.875rem;
   --text-footer: 0.875rem;
-  --text-label: 0.72rem;
-  --text-fine: 0.8125rem;
+  --text-label: 0.8rem;
+  --text-fine: 0.875rem;
 }
 
 * {
@@ -68,6 +67,8 @@
 html {
   scroll-behavior: smooth;
   text-size-adjust: 100%;
+  /* Keep anchor targets clear of the 64px sticky header. */
+  scroll-padding-top: 5rem;
 }
 
 body {
@@ -139,8 +140,31 @@ textarea {
 }
 
 ::selection {
-  background: var(--sage);
-  color: white;
+  background: var(--gold);
+  color: var(--plum);
+}
+
+/* Skip link: off-screen until focused, then pinned top-left over the header. */
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  z-index: 100;
+  transform: translateY(-160%);
+  border-radius: 999px;
+  background: var(--plum);
+  color: var(--cloud);
+  padding: 0.7rem 1.1rem;
+  font-family: var(--font-sans);
+  font-size: var(--text-button);
+  font-weight: 600;
+  transition: transform 160ms ease;
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
 }
 
 .container-shell {
@@ -209,15 +233,33 @@ textarea {
   transform: translateY(-2px);
 }
 
-.button:focus-visible {
-  outline: 3px solid rgba(255, 93, 115, 0.45);
+/* Focus ring is Ink Plum so it clears 3:1 against every light surface. On Ink
+   Plum bands a plum ring would vanish, so those buttons opt into Golden Pulse. */
+.button:focus-visible,
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 3px solid var(--plum);
   outline-offset: 3px;
 }
 
+.on-plum a:focus-visible,
+.on-plum button:focus-visible,
+.on-plum .button:focus-visible {
+  outline-color: var(--gold);
+}
+
+/* Signal Coral is the one action colour, but white on #FF5D73 is only 2.97:1.
+   Ink Plum on the same coral is 5.99:1, so the brand fill is kept and the label
+   carries the contrast. */
 .button-primary {
   background: var(--coral);
-  color: #ffffff;
+  color: var(--plum);
   box-shadow: 0 16px 34px rgba(255, 93, 115, 0.28);
+}
+
+.button-primary:hover {
+  background: var(--gold);
 }
 
 .button-secondary {
@@ -357,8 +399,30 @@ textarea {
 }
 
 .prose-link:hover {
-  color: var(--coral);
-  text-decoration-color: var(--coral);
+  color: var(--coral-deep);
+  text-decoration-color: var(--coral-deep);
+}
+
+/* Real list markers. These lists previously typed a "•" into each <li>, which
+   screen readers announce as content and which cannot hang on wrap. */
+.marker-list {
+  list-style: disc;
+  padding-left: 1.15em;
+}
+
+.marker-list li::marker {
+  color: var(--coral-deep);
+}
+
+/* WCAG 2.2 AA target size (2.5.8) is 24x24. Nav and footer type stays small;
+   the hit area grows around it. */
+.site-nav a,
+.site-nav-mobile a,
+.footer-text a,
+.tap-target {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
 }
 
 .hero-reveal {

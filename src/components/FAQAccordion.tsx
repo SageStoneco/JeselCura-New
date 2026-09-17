@@ -2,34 +2,47 @@
 
 import { useState } from "react";
 
-export function FAQAccordion({ items }: { items: { q: string; a: string }[] }) {
-  const [openItems, setOpenItems] = useState<Record<number, boolean>>({});
+/**
+ * `headingLevel` keeps the document outline correct wherever the list is used:
+ * h3 under a section h2 on the homepage, h2 directly under the h1 on /faq.
+ */
+export function FAQAccordion({
+  items,
+  headingLevel = 3,
+}: {
+  items: { q: string; a: string }[];
+  headingLevel?: 2 | 3;
+}) {
+  const [openItems, setOpenItems] = useState<Record<number, boolean>>({ 0: true });
+  const Heading = (headingLevel === 2 ? "h2" : "h3") as "h2" | "h3";
 
   return (
-    <section aria-label="Frequently Asked Questions" className="grid gap-3">
+    <div className="grid gap-3">
       {items.map((item, index) => {
         const answerId = `faq-answer-${index}`;
-        const isOpen = openItems[index] ?? true;
+        const buttonId = `faq-question-${index}`;
+        const isOpen = openItems[index] ?? false;
         return (
           <article key={item.q} className="surface overflow-hidden">
-            <h3>
+            <Heading>
               <button
                 type="button"
+                id={buttonId}
                 aria-expanded={isOpen}
                 aria-controls={answerId}
-                className="type-card-body flex w-full items-center justify-between gap-4 px-5 py-4 text-left font-semibold text-charcoal transition hover:bg-sage-soft/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+                className="type-card-body flex w-full items-center justify-between gap-4 px-5 py-4 text-left font-semibold text-plum transition hover:bg-lavender/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-plum"
                 onClick={() => setOpenItems((current) => ({ ...current, [index]: !isOpen }))}
               >
                 {item.q}
-                <span aria-hidden className="text-xl text-gold">{isOpen ? "−" : "+"}</span>
+                <span aria-hidden className="text-xl leading-none text-coral-deep">{isOpen ? "−" : "+"}</span>
               </button>
-            </h3>
-            <div id={answerId} hidden={!isOpen} className="type-card-body px-5 pb-5 text-muted">
+            </Heading>
+            <div id={answerId} role="region" aria-labelledby={buttonId} hidden={!isOpen} className="type-card-body px-5 pb-5 text-muted">
               <p>{item.a}</p>
             </div>
           </article>
         );
       })}
-    </section>
+    </div>
   );
 }
