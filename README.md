@@ -71,7 +71,14 @@ Production and Preview.
   `.button-primary` sets an Ink Plum label (5.99:1). Use `--color-coral-deep`
   and `--color-teal-deep` wherever coral or teal is *type* on a light ground.
 - **The one CTA** is the `BookCall` component. It owns the label, the Cal.com
-  destination and the `book_call_click` analytics event.
+  destination and the `book_call_click` analytics event. Clicking it opens the
+  Cal.com calendar in the shared `BookingDialog`, which `app/layout.tsx` mounts
+  once; the `href` stays a real Cal.com URL so middle clicks, crawlers and a
+  failed hydration all still work. The embed script loads from `app.cal.com`
+  only when someone opens the dialog, so no page pays for it up front. The
+  Cal.com hosts are allowed in the CSP (`script-src`, `connect-src`,
+  `frame-src`) in `next.config.ts`: adding another third party means adding it
+  there too.
 - **Images** in `public/images/` must ship without EXIF. Strip metadata before
   committing; the portraits previously published GPS coordinates.
 - **House style**: no em or en dashes in `app/` or `src/` source.

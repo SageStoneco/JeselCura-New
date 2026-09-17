@@ -5,6 +5,7 @@ import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { MobileCTABar } from "@/components/MobileCTABar";
+import { BookingDialog } from "@/components/BookingDialog";
 import { pageMetadata } from "@/content/site";
 import { createMetadata } from "@/lib/metadata";
 
@@ -57,6 +58,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <Footer />
         <div aria-hidden className="h-20 lg:hidden" />
         <MobileCTABar />
+        <BookingDialog />
         <Analytics />
       </body>
     </html>

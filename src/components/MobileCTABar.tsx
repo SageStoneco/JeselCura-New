@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { track } from "@vercel/analytics";
+import { requestBooking } from "@/lib/booking-dialog";
 import { contactInfo } from "@/content/site";
 
 /**
@@ -46,7 +47,11 @@ export function MobileCTABar() {
       <a
         href={contactInfo.calendar}
         tabIndex={visible ? undefined : -1}
-        onClick={() => track("book_call_click", { location: "mobile-sticky-bar" })}
+        onClick={(event) => {
+          track("book_call_click", { location: "mobile-sticky-bar" });
+          if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+          if (requestBooking("mobile-sticky-bar", event.currentTarget)) event.preventDefault();
+        }}
         className="button button-primary w-full"
       >
         Book a 30-min call

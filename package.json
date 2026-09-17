@@ -11,7 +11,9 @@
     "test:preservation": "node scripts/verify-next-preservation.mjs"
   },
   "dependencies": {
+    "@calcom/embed-react": "1.5.3",
     "@radix-ui/react-accordion": "1.2.3",
+    "@radix-ui/react-dialog": "1.1.23",
     "@tailwindcss/postcss": "4.1.12",
     "@vercel/analytics": "2.0.1",
     "class-variance-authority": "0.7.1",

@@ -2,14 +2,23 @@ import type { NextConfig } from "next";
 
 /* Fonts are self-hosted by next/font, so no fonts.googleapis.com /
    fonts.gstatic.com allowances are needed. The contact form now posts to a
-   same-origin route handler, so form-action is 'self' only. */
+   same-origin route handler, so form-action is 'self' only.
+
+   The Cal.com allowances are what the booking dialog needs and no more: its
+   embed script is served from app.cal.com, talks back to the same host, and
+   frames the calendar from cal.com. Anything the calendar itself loads runs
+   under Cal.com's own policy inside that frame, not this one. */
+const CAL_EMBED_HOST = "https://app.cal.com";
+const CAL_BOOKING_HOST = "https://cal.com";
+
 const contentSecurityPolicy = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline'",
+  `script-src 'self' 'unsafe-inline' ${CAL_EMBED_HOST}`,
   "style-src 'self' 'unsafe-inline'",
   "font-src 'self'",
   "img-src 'self' data: blob: https://www.jeselcura.me",
-  "connect-src 'self'",
+  `connect-src 'self' ${CAL_EMBED_HOST} ${CAL_BOOKING_HOST}`,
+  `frame-src ${CAL_EMBED_HOST} ${CAL_BOOKING_HOST}`,
   "frame-ancestors 'self'",
   "base-uri 'self'",
   "form-action 'self'",
