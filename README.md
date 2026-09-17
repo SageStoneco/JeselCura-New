@@ -31,7 +31,7 @@ directly rather than silently dropping the message.
 | `ZEPTOMAIL_TOKEN` | yes, for delivery | The Mail Agent's Send Mail Token. The `Zoho-enczapikey ` prefix is optional: paste the console value with or without it. |
 | `CONTACT_FROM_EMAIL` | yes, for delivery | Sender address on a domain verified in ZeptoMail. |
 | `CONTACT_TO_EMAIL` | no | Where enquiries land. Defaults to `contactInfo.email`. |
-| `ZEPTOMAIL_API_URL` | no | Only if the ZeptoMail account is outside the US data centre. Defaults to `https://api.zeptomail.com/v1.1/email`; use the matching `.eu`, `.in`, `.com.au`, `.jp`, `.ca` or `.sa` host otherwise. |
+| `ZEPTOMAIL_API_URL` | no | Only if the ZeptoMail account is outside the US data centre. Defaults to `https://api.zeptomail.com/v1.1/email`; use the matching `.eu`, `.in`, `.com.au`, `.jp`, `.ca` or `.sa` host otherwise. A bare host (`api.zeptomail.eu`) is accepted: the scheme and the `/v1.1/email` path are filled in. Leave it unset for a US account rather than setting it to the default. |
 
 Verify the token and sender before deploying:
 
@@ -71,7 +71,14 @@ Production and Preview.
   `.button-primary` sets an Ink Plum label (5.99:1). Use `--color-coral-deep`
   and `--color-teal-deep` wherever coral or teal is *type* on a light ground.
 - **The one CTA** is the `BookCall` component. It owns the label, the Cal.com
-  destination and the `book_call_click` analytics event.
+  destination and the `book_call_click` analytics event. Clicking it opens the
+  Cal.com calendar in the shared `BookingDialog`, which `app/layout.tsx` mounts
+  once; the `href` stays a real Cal.com URL so middle clicks, crawlers and a
+  failed hydration all still work. The embed script loads from `app.cal.com`
+  only when someone opens the dialog, so no page pays for it up front. The
+  Cal.com hosts are allowed in the CSP (`script-src`, `connect-src`,
+  `frame-src`) in `next.config.ts`: adding another third party means adding it
+  there too.
 - **Images** in `public/images/` must ship without EXIF. Strip metadata before
   committing; the portraits previously published GPS coordinates.
 - **House style**: no em or en dashes in `app/` or `src/` source.

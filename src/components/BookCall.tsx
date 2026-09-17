@@ -2,6 +2,7 @@
 
 import { track } from "@vercel/analytics";
 import { cn } from "@/lib/utils";
+import { requestBooking } from "@/lib/booking-dialog";
 import { bookingCta, contactInfo } from "@/content/site";
 
 /**
@@ -11,6 +12,11 @@ import { bookingCta, contactInfo } from "@/content/site";
  * It links straight to Cal.com rather than to /contact: booking is the one goal,
  * and the interstitial page cost a click. /contact is still linked separately
  * for people who would rather write than book.
+ *
+ * The href is the real Cal.com URL and stays that way: it is what a crawler
+ * follows, what a middle click opens, and what happens if the dialog never
+ * hydrates. When the dialog is listening, the click opens the calendar in place
+ * instead, so booking never leaves the site.
  */
 export function BookCall({
   location,
@@ -28,7 +34,12 @@ export function BookCall({
     <a
       href={contactInfo.calendar}
       data-book-cta=""
-      onClick={() => track("book_call_click", { location })}
+      onClick={(event) => {
+        track("book_call_click", { location });
+        // Let modified clicks (new tab, new window, download) behave normally.
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+        if (requestBooking(location, event.currentTarget)) event.preventDefault();
+      }}
       className={cn(
         "button",
         variant === "primary" && "button-primary",
