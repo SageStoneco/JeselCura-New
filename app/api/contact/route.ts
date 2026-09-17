@@ -21,7 +21,31 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 /* ZeptoMail (Zoho's transactional email service). The host is region-bound to
    wherever the ZeptoMail account lives: .com (US), .eu, .in, .com.au, .jp, .ca,
    .sa. Set ZEPTOMAIL_API_URL if the account is not on the US data centre. */
-const ZEPTOMAIL_API_URL = process.env.ZEPTOMAIL_API_URL || "https://api.zeptomail.com/v1.1/email";
+const ZEPTOMAIL_DEFAULT_URL = "https://api.zeptomail.com/v1.1/email";
+const ZEPTOMAIL_SEND_PATH = "/v1.1/email";
+
+/**
+ * Accept a bare host, an origin or a full endpoint, and fill in what is missing.
+ * Zoho's console and docs both name this endpoint as a host, so "api.zeptomail.com"
+ * is the natural thing to paste into the variable, and fetch then rejects it with
+ * an Invalid URL that says nothing about which setting caused it.
+ */
+function resolveZeptoUrl(raw: string | undefined) {
+  const value = raw?.trim();
+  if (!value) return ZEPTOMAIL_DEFAULT_URL;
+  try {
+    const url = new URL(/^https?:\/\//i.test(value) ? value : `https://${value}`);
+    if (url.pathname === "" || url.pathname === "/") url.pathname = ZEPTOMAIL_SEND_PATH;
+    return url.toString();
+  } catch {
+    console.error(
+      `[contact] ZEPTOMAIL_API_URL is not a usable URL (${value}); falling back to ${ZEPTOMAIL_DEFAULT_URL}.`,
+    );
+    return ZEPTOMAIL_DEFAULT_URL;
+  }
+}
+
+const ZEPTOMAIL_API_URL = resolveZeptoUrl(process.env.ZEPTOMAIL_API_URL);
 
 /**
  * ZeptoMail authenticates with `Authorization: Zoho-enczapikey <token>`, but the

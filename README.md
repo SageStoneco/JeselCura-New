@@ -31,7 +31,7 @@ directly rather than silently dropping the message.
 | `ZEPTOMAIL_TOKEN` | yes, for delivery | The Mail Agent's Send Mail Token. The `Zoho-enczapikey ` prefix is optional: paste the console value with or without it. |
 | `CONTACT_FROM_EMAIL` | yes, for delivery | Sender address on a domain verified in ZeptoMail. |
 | `CONTACT_TO_EMAIL` | no | Where enquiries land. Defaults to `contactInfo.email`. |
-| `ZEPTOMAIL_API_URL` | no | Only if the ZeptoMail account is outside the US data centre. Defaults to `https://api.zeptomail.com/v1.1/email`; use the matching `.eu`, `.in`, `.com.au`, `.jp`, `.ca` or `.sa` host otherwise. |
+| `ZEPTOMAIL_API_URL` | no | Only if the ZeptoMail account is outside the US data centre. Defaults to `https://api.zeptomail.com/v1.1/email`; use the matching `.eu`, `.in`, `.com.au`, `.jp`, `.ca` or `.sa` host otherwise. A bare host (`api.zeptomail.eu`) is accepted: the scheme and the `/v1.1/email` path are filled in. Leave it unset for a US account rather than setting it to the default. |
 
 Verify the token and sender before deploying:
 
