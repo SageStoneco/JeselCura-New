@@ -22,14 +22,35 @@ pnpm start                # serve the production build
 ## Environment variables
 
 The contact form posts to the `/api/contact` route handler, which sends through
-[Resend](https://resend.com). Without these set, the form returns a clear error
-telling the visitor to email directly rather than silently dropping the message.
+[ZeptoMail](https://www.zoho.com/zeptomail/), Zoho's transactional email service.
+Without these set, the form returns a clear error telling the visitor to email
+directly rather than silently dropping the message.
 
 | Variable | Required | Purpose |
 | --- | --- | --- |
-| `RESEND_API_KEY` | yes, for delivery | Resend API key. |
-| `CONTACT_FROM_EMAIL` | yes, for delivery | Sender address on a domain verified in Resend. |
+| `ZEPTOMAIL_TOKEN` | yes, for delivery | The Mail Agent's Send Mail Token. The `Zoho-enczapikey ` prefix is optional: paste the console value with or without it. |
+| `CONTACT_FROM_EMAIL` | yes, for delivery | Sender address on a domain verified in ZeptoMail. |
 | `CONTACT_TO_EMAIL` | no | Where enquiries land. Defaults to `contactInfo.email`. |
+| `ZEPTOMAIL_API_URL` | no | Only if the ZeptoMail account is outside the US data centre. Defaults to `https://api.zeptomail.com/v1.1/email`; use the matching `.eu`, `.in`, `.com.au`, `.jp`, `.ca` or `.sa` host otherwise. |
+
+Verify the token and sender before deploying:
+
+```bash
+curl -i https://api.zeptomail.com/v1.1/email \
+  -H "Authorization: Zoho-enczapikey $ZEPTOMAIL_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "from": { "address": "'"$CONTACT_FROM_EMAIL"'" },
+    "to": [{ "email_address": { "address": "'"$CONTACT_TO_EMAIL"'" } }],
+    "subject": "ZeptoMail check",
+    "textbody": "Delivery works."
+  }'
+```
+
+A `201` means the Mail Agent, token and sender domain all line up. A `401` is the
+token; a `4xx` naming `from` is an unverified sender domain. When the route
+handler gets a non-2xx it logs ZeptoMail's whole error body, so check the Vercel
+function logs for `[contact] ZeptoMail responded`.
 
 Set all three in Vercel under Project Settings to Environment Variables, for
 Production and Preview.
