@@ -3,10 +3,12 @@ import { CTA } from "@/components/CTA";
 import { Eyebrow } from "@/components/Eyebrow";
 import { FAQAccordion } from "@/components/FAQAccordion";
 import { Hero } from "@/components/Hero";
+import { Icon } from "@/components/Icon";
 import { JsonLd } from "@/components/JsonLd";
 import { KuhaCard } from "@/components/KuhaCard";
 import { SectionReveal } from "@/components/SectionReveal";
 import { ServiceCard } from "@/components/ServiceCard";
+import { Testimonials } from "@/components/Testimonials";
 import { TrackRecord } from "@/components/TrackRecord";
 import { TrustStrip } from "@/components/TrustStrip";
 import { caseStudies } from "@/content/case-studies";
@@ -36,8 +38,9 @@ export default function HomePage() {
           </SectionReveal>
           <div className="stagger grid gap-5 md:grid-cols-3">
             {proofPoints.map((item) => (
-              <article key={item.title} className="surface p-6">
-                <h3 className="type-card-title-sm">{item.title}</h3>
+              <article key={item.title} className="surface lift group p-6">
+                <Icon name={item.icon} className="size-6 text-teal-deep" />
+                <h3 className="type-card-title-sm mt-4">{item.title}</h3>
                 <p className="type-card-body mt-3 text-muted">{item.body}</p>
               </article>
             ))}
@@ -73,7 +76,10 @@ export default function HomePage() {
           <ol className="stagger mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
             {workStarts.map((step, index) => (
               <li key={step.title} className="rounded-[16px] border border-white/12 bg-white/[0.04] p-7">
-                <p className="font-mono text-sm font-semibold tracking-[0.14em] text-gold tabular-nums">{String(index + 1).padStart(2, "0")}</p>
+                <p className="flex items-center justify-between font-mono text-sm font-semibold tracking-[0.14em] text-gold tabular-nums">
+                  {String(index + 1).padStart(2, "0")}
+                  <Icon name={step.icon} className="size-6 text-gold" />
+                </p>
                 <h3 className="type-card-title-sm mt-4 text-cloud">{step.title}</h3>
                 <p className="type-card-body mt-3 text-lavender">{step.body}</p>
               </li>
@@ -110,6 +116,8 @@ export default function HomePage() {
         </div>
       </section>
 
+      <Testimonials />
+
       <section className="section section-soft">
         <div className="container-shell">
           <Eyebrow>Who this is for</Eyebrow>
@@ -117,7 +125,10 @@ export default function HomePage() {
           <div className="stagger mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
             {audiences.map((item) => (
               <article key={item.title} className="surface p-6">
-                <h3 className="type-card-title-sm">{item.title}</h3>
+                <h3 className="type-card-title-sm flex items-start gap-2.5">
+                  <Icon name={item.icon} className="mt-px text-teal-deep" />
+                  {item.title}
+                </h3>
                 <p className="type-card-body mt-3 text-muted">{item.body}</p>
               </article>
             ))}

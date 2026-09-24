@@ -25,7 +25,7 @@ Fractional Customer Success and Operations that bring calm order to scaling SaaS
 - Secondary CTA: Explore the services / operations-audit pages, so visitors who aren't ready to book can understand the offer first.
 - The line a visitor remembers after 10 seconds: turning customer signal into systems that scale — fractional CS & ops for SaaS and ecommerce teams.
 - Belief ladder (grounded in the confirmed promise and CTA): this is a real, senior operator, not a generalist freelancer → she understands my exact world (SaaS / Shopify / ecommerce operations) → she brings order without drama or hard-sell → the fractional model fits my stage and budget → booking a call is low-risk and worth my time.
-- Proof on hand: two case studies — a SaaS customer onboarding workflow and a Shopify support operations engagement — both framed qualitatively to protect client confidentiality. No named testimonials or client logos are in the repo yet; new proof of that kind should be confirmed before being added.
+- Proof on hand: two case studies (a SaaS customer onboarding workflow and a Shopify support operations engagement, framed qualitatively to protect client confidentiality), the Kuha founder case study, and verbatim client reviews from Jesel's Upwork history, 2017 to 2021 (`src/content/testimonials.ts`, shown on the homepage and contact page). No client logos are in the repo yet; new proof of that kind should be confirmed before being added.
 
 ## Brand Personality
 

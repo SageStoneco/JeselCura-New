@@ -182,6 +182,9 @@ Motion is part of the voice, but it is spent in a few places rather than sprinkl
 - **Feedback.** Linked cards lift 4px with a coral-tinted border (`.lift`, hover-capable devices only), link arrows nudge forward (`.arrow-link`), buttons press to 0.97, and menus and FAQ answers fade in on open (`.pop-in`, via `@starting-style`).
 - **Long-form pages** (case studies, blog posts) show a 3px reading-progress line across the top that fills in Signal Ring order.
 
+- **Icons** come from the in-repo line set (`src/lib/icons.ts`, `<Icon />`): 24px grid, 1.75 stroke, round caps. They sit inline beside titles or labels in Teal Clarity (Golden Pulse on Ink Plum), never as tiles above every heading, and redraw their strokes when their card is hovered.
+- **Praise ribbon.** Under the testimonials, a slow (70s) seamless loop of short client quotes and endorsements, edge-masked, paused on hover, and a static wrapped list under reduced motion.
+
 ### Named Rules
 **The Visible-by-Default Rule.** Every keyframe animates *from* a hidden state *to* the element's resting style. With motion off (reduced motion, no scroll-timeline support, headless renderers) content is simply there; nothing waits on JavaScript to appear.
 

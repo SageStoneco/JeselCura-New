@@ -568,6 +568,69 @@ summary:focus-visible {
   }
 }
 
+/* Icons redraw their strokes when the card around them is hovered. */
+@media (hover: hover) {
+  .group:hover .icon-draw :is(path, circle, rect) {
+    stroke-dasharray: 1;
+    animation: icon-redraw 700ms var(--ease-out-quint) both;
+  }
+}
+
+@keyframes icon-redraw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Praise ribbon: a slow, seamless loop of short client quotes and endorsements.
+   Pauses on hover; with reduced motion it becomes a static, wrapped list. */
+.praise-ribbon {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.praise-track {
+  display: flex;
+  width: max-content;
+  animation: praise-scroll 70s linear infinite;
+}
+
+.praise-ribbon:hover .praise-track {
+  animation-play-state: paused;
+}
+
+.praise-list {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.praise-list li {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.praise-list li::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  margin-inline: 2.5rem;
+  border-radius: 999px;
+  background: var(--teal);
+}
+
+@keyframes praise-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
 /* 3. Scroll-linked motion, only where scroll timelines exist. Elsewhere the
    classes below do nothing and the content is static. */
 .read-progress {
@@ -684,6 +747,40 @@ summary:focus-visible {
   .lift:hover,
   .lift:focus-within {
     translate: none;
+  }
+
+  .icon-draw :is(path, circle, rect) {
+    animation: none !important;
+  }
+
+  .praise-ribbon {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .praise-track {
+    animation: none !important;
+    width: auto;
+    justify-content: center;
+  }
+
+  .praise-list {
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 0.75rem;
+  }
+
+  .praise-list[aria-hidden] {
+    display: none;
+  }
+
+  .praise-list li {
+    white-space: normal;
+    text-align: center;
+  }
+
+  .praise-list li::after {
+    margin-inline: 1.25rem;
   }
 }
 

@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { BookCall } from "@/components/BookCall";
 import { Eyebrow } from "@/components/Eyebrow";
+import { Icon } from "@/components/Icon";
 import { SignalRing } from "@/components/SignalRing";
 import type { CSSProperties } from "react";
 import { bookingCta, brand, trustPoints } from "@/content/site";
@@ -32,7 +33,7 @@ export function Hero() {
           <ul className="mt-6 grid gap-2 sm:grid-cols-2">
             {trustPoints.map((point, index) => (
               <li key={point} style={delay(440 + index * 70)} className="hero-reveal type-fine flex items-start gap-2.5 rounded-[12px] border border-[var(--border)] bg-lavender/50 px-3.5 py-2.5 font-medium text-plum">
-                <span aria-hidden className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-coral" />
+                <Icon name="check" className="mt-px size-4 text-teal-deep" />
                 {point}
               </li>
             ))}
