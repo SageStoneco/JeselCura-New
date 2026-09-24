@@ -66,7 +66,7 @@ export const kuha = {
       { title: "Photo challenges", body: "Prompts that get guests shooting the moments the host would otherwise miss." },
     ],
   },
-  // Real captures from the Kuha demo account.
+  // Real captures from the Kuha demo albums on kuha.app.
   screenshots: [
     {
       src: "/images/kuha/kuha-demo-live-slideshow.webp",
@@ -76,9 +76,37 @@ export const kuha = {
       height: 1080,
     },
     {
-      src: "/images/kuha/kuha-demo-album-home.webp",
-      alt: "Kuha event album home on a phone, with an Add Photos card for guest uploads and a Gallery card to browse the live album",
-      caption: "Guest view: add photos or browse the live album.",
+      src: "/images/kuha/kuha-demo-guest-welcome.webp",
+      alt: "Kuha guest welcome screen on a phone for a demo wedding album, with an optional name field, a Start Sharing button, and a Find Your Seat button",
+      caption: "Guest entry: no account needed, plus a seat finder.",
+      width: 1080,
+      height: 1920,
+    },
+    {
+      src: "/images/kuha/kuha-demo-album-upload.webp",
+      alt: "Kuha album home on a phone with an Add Photos card for guest uploads and a Gallery card that opens the live album",
+      caption: "Album home: add photos or open the live gallery.",
+      width: 1080,
+      height: 1920,
+    },
+    {
+      src: "/images/kuha/kuha-demo-live-gallery.webp",
+      alt: "Kuha live gallery on a phone showing guest-uploaded wedding photos, each credited to the guest, with like and download buttons",
+      caption: "Live gallery: every guest upload in one place.",
+      width: 1080,
+      height: 1920,
+    },
+    {
+      src: "/images/kuha/kuha-demo-invitation-cover.webp",
+      alt: "Kuha digital invitation cover on a phone with the event name, a black-and-white couple photo, the date, hashtag, and venue",
+      caption: "Digital invitation cover.",
+      width: 1080,
+      height: 1920,
+    },
+    {
+      src: "/images/kuha/kuha-demo-invitation-qr.webp",
+      alt: "Snap and Share section of a Kuha digital invitation, with a QR code guests scan to upload their photos",
+      caption: "The invitation carries the upload QR code.",
       width: 1080,
       height: 1920,
     },
