@@ -16,6 +16,8 @@ const serviceHrefs = new Set(["/services", ...services.map((service) => `/${serv
 
 function isActive(pathname: string, href: string) {
   if (href === "/services") return serviceHrefs.has(pathname) && pathname !== "/operations-audit";
+  // Experience is the detail page behind About.
+  if (href === "/about") return pathname === "/about" || pathname === "/experience";
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
