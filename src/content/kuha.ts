@@ -107,9 +107,12 @@ export const kuha = {
     ],
   },
   // TODO(jesel): replace each null with a real figure. Tiles stay hidden until they have a value.
+  // All-time figures from Kuha's payment dashboard, as of 24 September 2026.
+  // TODO(jesel): add events hosted and photos uploaded if you want usage alongside revenue.
   results: [
-    { label: "Events hosted", value: null, story: "" },
-    { label: "Photos and videos uploaded", value: null, story: "" },
-    { label: "Hosts and guests using Kuha", value: null, story: "" },
+    { label: "Paid orders", value: "34", story: "From event hosts since sales opened." },
+    { label: "Revenue to date", value: "₱11,436", story: "An average of ₱681 per order, inside the ₱499 to ₱1,999 album pricing." },
+    { label: "Refunds", value: "0", story: "No refunds issued across all 34 orders." },
   ] as KuhaResult[],
+  resultsSource: "All-time figures from Kuha's payment dashboard, as of September 2026.",
 } as const;

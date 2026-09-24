@@ -205,11 +205,11 @@ export default function KuhaCaseStudyPage() {
               ))}
             </ul>
           ) : (
-            // TODO(jesel): remove this line once kuha.results has real values.
             <p className="type-body-lg mt-5 max-w-3xl text-muted">
               I am compiling launch numbers now. When they go up here, they will be real counts, not estimates.
             </p>
           )}
+          {results.length > 0 ? <p className="type-fine mt-5 text-muted">{kuha.resultsSource}</p> : null}
           <div className="mt-10 flex flex-wrap gap-3">
             <a href={kuha.url} {...external} className="button button-primary px-7">
               Visit Kuha
