@@ -16,6 +16,25 @@ export const contactInfo = {
 };
 
 /**
+ * Companies Jesel founded. Linked (followed) from the footer, About page and
+ * JSON-LD so each venture gets a sitewide backlink with descriptive anchor text.
+ */
+export const ventures = {
+  sagestone: {
+    name: "SageStone",
+    legalName: "Sage Stone Inc.",
+    url: "https://www.sagestoneinc.com",
+    anchor: "SageStone, dedicated virtual assistants and outsourcing",
+    description: "Dedicated Filipino virtual assistants, customer support, and back-office talent for growing teams.",
+  },
+  kuha: {
+    name: "Kuha",
+    url: "https://www.kuha.app",
+    anchor: "Kuha, QR code photo sharing for events",
+  },
+} as const;
+
+/**
  * One label for the one conversion, referenced everywhere. The site previously
  * shipped four variants of this button ("Book a Call", "Book a call",
  * "Book a discovery call", "Schedule a 30-minute intro").
