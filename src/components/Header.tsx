@@ -56,7 +56,7 @@ export function Header() {
     "font-semibold text-muted transition-colors hover:text-plum focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-plum";
 
   return (
-    <header className="sticky top-0 z-50 border-b border-[var(--border)] bg-cloud">
+    <header className="site-header sticky top-0 z-50 border-b border-[var(--border)] bg-cloud">
       <div className="container-shell flex min-h-16 items-center justify-between gap-4 py-2">
         <Link href="/" aria-label="Jesel Cura home" className="flex min-h-12 shrink-0 items-center">
           <Image src={brand.wordmarkPlumCompact} alt="Jesel Cura logo" width={507} height={98} priority unoptimized className="h-10 w-auto object-contain sm:h-11" />
@@ -86,7 +86,7 @@ export function Header() {
                   role="group"
                   aria-labelledby="services-menu-button"
                   hidden={!servicesOpen}
-                  className="absolute left-1/2 top-full z-50 mt-4 w-[360px] -translate-x-1/2 rounded-[18px] border border-[var(--border)] bg-white p-3 shadow-[0_28px_80px_rgba(31,16,51,0.16)]"
+                  className="pop-in absolute left-1/2 top-full z-50 mt-4 w-[360px] -translate-x-1/2 rounded-[18px] border border-[var(--border)] bg-white p-3 shadow-[0_28px_80px_rgba(31,16,51,0.16)]"
                 >
                   <div className="grid gap-1">
                     <Link
@@ -137,7 +137,7 @@ export function Header() {
       </div>
 
       {mobileOpen && (
-        <div id="mobile-menu" className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-[var(--border)] bg-white lg:hidden">
+        <div id="mobile-menu" className="pop-in max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-[var(--border)] bg-white lg:hidden">
           <nav className="site-nav-mobile container-shell grid gap-1 py-3" aria-label="Mobile navigation">
             {navLinks.map((link) => (
               <div key={link.href}>

@@ -60,7 +60,7 @@ export default function AboutPage() {
             <Eyebrow>Where this comes from</Eyebrow>
             <h2 className="type-section-title mt-3">Operating roles, not advisory seats</h2>
           </div>
-          <ol className="grid">
+          <ol className="rule-draw grid">
             {experience.map((role) => (
               <li
                 key={`${role.company}-${role.period}`}

@@ -173,7 +173,21 @@ The three-arc open ring (coral → gold → teal, tilted -20°) appears as the J
 - Header: Signal Ring + JeselCura wordmark on Cloud White; Inter nav links; coral "Book a Call".
 - A persistent bottom "Book a call" bar on mobile keeps the primary action a thumb away.
 
-## 6. Do's and Don'ts
+## 6. Motion
+
+Motion is part of the voice, but it is spent in a few places rather than sprinkled everywhere. All of it lives in `app/globals.css` under "Motion system".
+
+- **One signature entrance (hero).** Headline and copy rise out of a soft blur in a staggered sequence (ease-out-expo, ~760ms), the portrait wipes up inside its frame, a Golden Pulse underline draws under the emphasized phrase, and the Signal Ring draws itself arc by arc in coral -> gold -> teal order. Delays are set per element with an inline `--d` (ms).
+- **Scroll-linked, not scroll-triggered.** Card grids (`.stagger`) rise in as a list, timeline rows (`.rule-draw`) draw their hairline left to right, and the closing-band ring (`.ring-on-view`) draws as it scrolls in. These run on CSS scroll timelines inside `@supports (animation-timeline: view())`; elsewhere they are static. Section headings do not animate.
+- **Feedback.** Linked cards lift 4px with a coral-tinted border (`.lift`, hover-capable devices only), link arrows nudge forward (`.arrow-link`), buttons press to 0.97, and menus and FAQ answers fade in on open (`.pop-in`, via `@starting-style`).
+- **Long-form pages** (case studies, blog posts) show a 3px reading-progress line across the top that fills in Signal Ring order.
+
+### Named Rules
+**The Visible-by-Default Rule.** Every keyframe animates *from* a hidden state *to* the element's resting style. With motion off (reduced motion, no scroll-timeline support, headless renderers) content is simply there; nothing waits on JavaScript to appear.
+
+**The Reduced-Motion Rule.** `prefers-reduced-motion: reduce` switches every entrance and scroll-linked animation off outright and removes the hover lift.
+
+## 7. Do's and Don'ts
 
 ### Do:
 - **Do** ground the page in Cloud White with Ink Plum anchor bands (hero panel, "How it works", footer, CTA).
@@ -192,7 +206,7 @@ The three-arc open ring (coral → gold → teal, tilted -20°) appears as the J
 - **Don't** mute text with low opacity on light backgrounds; use Muted Plum.
 - **Don't** use a colored `border-left`/`border-right` stripe as a card accent.
 
-## 7. Logo assets
+## 8. Logo assets
 
 The master artwork is the JC monogram inside the open Signal Ring. Every asset below
 is generated from one set of measurements taken off that master, expressed as

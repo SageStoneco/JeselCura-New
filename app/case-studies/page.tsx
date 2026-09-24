@@ -22,10 +22,10 @@ export default function CaseStudiesPage() {
         </div>
       </section>
       <section className="section">
-        <div className="container-shell grid gap-5 md:grid-cols-2">
+        <div className="stagger container-shell grid gap-5 md:grid-cols-2">
           <KuhaCard headingLevel="h2" className="p-6" />
           {caseStudies.map((study) => (
-            <article key={study.slug} className="surface p-6">
+            <article key={study.slug} className="surface lift group p-6">
               <p className="eyebrow">{study.category}</p>
               <h2 className="type-case-title mt-3">{study.title}</h2>
               <p className="type-card-body mt-4 text-muted"><strong>Problem:</strong> {study.problem}</p>

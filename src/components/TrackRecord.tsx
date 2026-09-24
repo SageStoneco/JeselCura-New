@@ -32,7 +32,7 @@ export function TrackRecord() {
             </Link>
           </div>
 
-          <ol className="grid">
+          <ol className="rule-draw grid">
             {experience.map((role) => (
               <li
                 key={`${role.company}-${role.period}`}

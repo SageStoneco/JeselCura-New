@@ -45,7 +45,7 @@ export function MarkdownBody({ blocks }: { blocks: Block[] }) {
             return <p key={index} className="type-body-lg text-muted">{renderInline(block.children)}</p>;
           case "callout":
             return (
-              <blockquote key={index} className="surface type-subsection-title mt-1 border-l-4 border-l-gold p-5 font-semibold">
+              <blockquote key={index} className="surface type-subsection-title mt-1 border-gold/60 bg-gold/[0.12] p-5 font-semibold">
                 {renderInline(block.children)}
               </blockquote>
             );
