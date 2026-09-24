@@ -3,6 +3,7 @@ import Link from "next/link";
 import { CTA } from "@/components/CTA";
 import { Eyebrow } from "@/components/Eyebrow";
 import { JsonLd } from "@/components/JsonLd";
+import { Podcast } from "@/components/Podcast";
 import { audiences, brand, calmSystemsFramework, experience, pageMetadata, ventures } from "@/content/site";
 import { createMetadata } from "@/lib/metadata";
 
@@ -108,6 +109,8 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+
+      <Podcast />
 
       <CTA title="Looking for a stronger operational backbone?" location="about" />
     </>

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { CTA } from "@/components/CTA";
 import { JsonLd } from "@/components/JsonLd";
+import { Podcast } from "@/components/Podcast";
 import { blogPosts } from "@/content/blog";
 import { pageMetadata, resourceClusters } from "@/content/site";
 import { createMetadata } from "@/lib/metadata";
@@ -59,6 +60,7 @@ export default function BlogPage() {
           ))}
         </div>
       </section>
+      <Podcast />
       <CTA />
     </>
   );

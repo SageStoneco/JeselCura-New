@@ -38,6 +38,22 @@ export const ventures = {
 } as const;
 
 /**
+ * Jesel's podcast. The show page and the player both come from Spotify, so
+ * episodes stay current without a redeploy. The description paraphrases the
+ * show's own listing; there are no listener numbers here on purpose.
+ */
+export const podcast = {
+  name: "The Young and Adulting Podcast with Jess!",
+  shortName: "Young and Adulting",
+  url: "https://open.spotify.com/show/69T2Tyr3yLJ1WPFuJtMLHK",
+  embedUrl: "https://open.spotify.com/embed/show/69T2Tyr3yLJ1WPFuJtMLHK?utm_source=generator&theme=0",
+  anchor: "The Young and Adulting Podcast with Jess on Spotify",
+  description:
+    "My podcast about the stretch between your teens and grown-up life. Relatable stories, practical tips, and honest conversations about new responsibilities, career choices, money, relationships, and personal growth.",
+  topics: ["Career choices", "Money", "Relationships", "Personal growth"],
+} as const;
+
+/**
  * One label for the one conversion, referenced everywhere. The site previously
  * shipped four variants of this button ("Book a Call", "Book a call",
  * "Book a discovery call", "Schedule a 30-minute intro").

@@ -169,6 +169,9 @@ The system is mostly flat, with depth from **tonal layering of committed color**
 ### Signature: The Signal Ring
 The three-arc open ring (coral → gold → teal, tilted -20°) appears as the JC monogram, the favicon, and a section/hero accent. It is the brand's load-bearing motif; use it to carry energy where a page would otherwise reach for decoration.
 
+### Podcast
+- An Ink Plum card (`Podcast.tsx`) on About and Resources: mono "The podcast" label with the mic icon, the show name in Fraunces, a plain description, teal-outlined topic tags, and a coral-underlined "Listen on Spotify" link. Spotify's own show player sits beside it, and Spotify's colors appear only inside that player, the same rule as Kuha's screenshots. The footer links the show under "Host of". No listener numbers until real ones are supplied.
+
 ### Navigation & Sticky CTA
 - **Header:** JeselCura wordmark on Cloud White; Inter nav links (Services, Operations Audit, Case Studies, Resources, About; the logo is the way home); coral "Book a call". A soft shadow arrives once the page scrolls.
 - **Current page:** links carry a 3px Signal Ring underline (coral, gold, teal, in order) that draws in from the left on hover and stays drawn on the current page. Services counts as current on every service page.
