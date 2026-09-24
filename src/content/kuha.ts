@@ -34,6 +34,7 @@ export const kuha = {
   slug: "kuha",
   path: "/case-studies/kuha",
   url: "https://www.kuha.app",
+  logo: { src: "/images/kuha/kuha-logo.webp", alt: "Kuha logo", width: 400, height: 400 },
   name: "Kuha",
   category: "Founder project",
   title: "Kuha: QR Photo Sharing for Filipino Events",

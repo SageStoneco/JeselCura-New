@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { kuha } from "@/content/kuha";
 import { cn } from "@/lib/utils";
@@ -11,7 +12,10 @@ export function KuhaCard({ className, headingLevel = "h3" }: { className?: strin
   return (
     <article className={cn("surface grid gap-6 border-l-[3px] border-l-coral p-7 md:col-span-2 lg:grid-cols-[1.15fr_0.85fr] lg:items-start", className)}>
       <div>
-        <p className="eyebrow">{kuha.category}</p>
+        <div className="mb-4 flex items-center gap-3">
+          <Image src={kuha.logo.src} alt={kuha.logo.alt} width={kuha.logo.width} height={kuha.logo.height} sizes="48px" className="size-12 rounded-[12px]" />
+          <p className="eyebrow">{kuha.category}</p>
+        </div>
         <Heading className="type-case-title mt-3">{kuha.title}</Heading>
         <p className="type-card-body mt-4 text-muted">{kuha.cardSummary}</p>
         <Link href={kuha.path} className="mt-6 inline-flex font-extrabold text-plum underline decoration-coral/55 decoration-2 underline-offset-4 hover:text-coral-deep">

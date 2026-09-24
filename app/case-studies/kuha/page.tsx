@@ -72,7 +72,18 @@ export default function KuhaCaseStudyPage() {
       <section className="section section-soft">
         <div className="container-shell max-w-4xl">
           <Link href="/case-studies" className="type-fine font-bold text-muted hover:text-plum">All case studies</Link>
-          <p className="eyebrow mt-8">{kuha.category}</p>
+          <div className="mb-5 mt-8 flex items-center gap-4">
+            <Image
+              src={kuha.logo.src}
+              alt={kuha.logo.alt}
+              width={kuha.logo.width}
+              height={kuha.logo.height}
+              priority
+              sizes="72px"
+              className="size-[72px] rounded-[16px] shadow-[var(--shadow-soft)]"
+            />
+            <p className="eyebrow">{kuha.category}</p>
+          </div>
           <h1 className="type-page-title mt-4">{kuha.title}</h1>
           <p className="type-body-lg mt-5 text-muted">{kuha.summary}</p>
           <p className="type-body-lg mt-4 text-muted">

@@ -222,6 +222,7 @@ export function JsonLd({ variant = "home", path, title, description, faqItems, b
         "@type": "SoftwareApplication",
         name: kuha.name,
         url: kuha.url,
+        image: absoluteUrl(kuha.logo.src),
         description: kuha.summary,
         applicationCategory: "MultimediaApplication",
         operatingSystem: "Web",
