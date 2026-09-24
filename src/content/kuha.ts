@@ -49,8 +49,6 @@ export const kuha = {
     { label: "Role", value: "Founder, product, full-stack development, marketing" },
     { label: "Built for", value: "Weddings, debuts, baptismals, reunions, corporate events" },
     { label: "Pricing", value: "Free tier, then ₱499 to ₱1,999 per album" },
-    // TODO(jesel): confirm the full stack before publishing (hosting, database, storage, auth, payments).
-    { label: "Stack", value: "Next.js, Firebase, custom MCP server" },
   ],
   problem: [
     "At a Filipino wedding, debut, or binyag, a hundred guests take photos on a hundred phones. The best candid shots of the night end up scattered across personal camera rolls and a dozen group chats.",
@@ -123,16 +121,6 @@ export const kuha = {
     "I own Kuha end to end: I scoped the product, designed the guest flow, wrote the code, and run the marketing.",
     "The constraint I held onto throughout: a guest who has never heard of Kuha should be able to scan the code and upload a photo without installing anything or creating an account.",
   ],
-  build: {
-    intro:
-      "Kuha is a Next.js web app, which is what makes the no-download promise possible: the QR code opens a page, not an app store listing.",
-    points: [
-      "Next.js web app for guests, hosts, and the live slideshow.",
-      "Blog content backed by Firebase.",
-      "A custom MCP server I built so I can draft and publish blog posts with AI assistance, straight into the Firebase-backed blog.",
-      // TODO(jesel): add or verify other stack details (hosting, media storage and processing, auth, payments, analytics).
-    ],
-  },
   growth: {
     intro:
       "Building it was half the job. Hosts plan these events months ahead, so the marketing had to reach them while they were still searching and planning.",

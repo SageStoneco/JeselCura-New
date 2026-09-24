@@ -61,3 +61,4 @@ export const shortPraise = [
 export const endorsements = ["Clear Communicator", "Solution Oriented", "Reliable", "Collaborative", "Accountable for Outcomes"];
 
 export const testimonialsSource = "From my Upwork client reviews, 2017 to 2021.";
+export const upworkProfile = "https://www.upwork.com/freelancers/jeselcura";

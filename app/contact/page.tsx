@@ -1,9 +1,10 @@
+import Image from "next/image";
 import Link from "next/link";
 import { BookCall } from "@/components/BookCall";
 import { ContactForm } from "@/components/ContactForm";
 import { JsonLd } from "@/components/JsonLd";
 import { TestimonialPair } from "@/components/Testimonials";
-import { bookingCta, contactInfo, pageMetadata } from "@/content/site";
+import { bookingCta, brand, contactInfo, pageMetadata } from "@/content/site";
 import { createMetadata } from "@/lib/metadata";
 
 export const metadata = createMetadata(pageMetadata.contact);
@@ -13,21 +14,34 @@ export default function ContactPage() {
     <>
       <JsonLd variant="contact" path="/contact" />
       <section className="section section-soft">
-        <div className="container-shell max-w-4xl text-center">
-          <p className="eyebrow justify-center">Contact</p>
+        <div className="container-shell grid items-center gap-10 lg:grid-cols-[1.15fr_0.85fr]">
+          <div>
+          <p className="eyebrow">Contact</p>
           <h1 className="type-page-title mt-4">Book a call with Jesel Cura</h1>
           <p className="type-body-lg mt-5 text-muted">
             This call is for lean SaaS, Shopify, ecommerce, service, and operations teams that need clearer customer onboarding, support workflows, SOPs, CRM visibility, or recurring work systems.
           </p>
-          <div className="mt-8 flex justify-center">
+          <div className="mt-8 flex">
             <BookCall location="contact-hero" />
           </div>
-          <p className="type-fine mx-auto mt-4 max-w-2xl font-semibold text-muted">{bookingCta.note}</p>
+          <p className="type-fine mt-4 max-w-2xl font-semibold text-muted">{bookingCta.note}</p>
+          </div>
+          <div className="surface mx-auto w-full max-w-[400px] overflow-hidden p-3">
+            <Image
+              src={brand.portraits.whiteboard.src}
+              alt={brand.portraits.whiteboard.alt}
+              width={brand.portraits.whiteboard.width}
+              height={brand.portraits.whiteboard.height}
+              priority
+              sizes="(min-width: 1024px) 400px, 92vw"
+              className="hero-photo aspect-[4/5] w-full rounded-[10px] object-cover object-[50%_30%]"
+            />
+          </div>
         </div>
       </section>
       <section className="section">
-        <div className="container-shell grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
-          <aside className="surface h-fit p-6">
+        <div className="container-shell grid grid-cols-1 gap-10 lg:grid-cols-[0.8fr_1.2fr]">
+          <aside className="surface h-fit min-w-0 p-6">
             <h2 className="type-subsection-title">What happens next</h2>
             <div className="type-card-body mt-6 grid gap-4 text-muted">
               <p><strong className="text-plum">Who it is for:</strong> Teams with customer-facing workflows that feel reactive, unclear, or too founder-dependent.</p>
@@ -43,7 +57,7 @@ export default function ContactPage() {
               <TestimonialPair />
             </div>
           </aside>
-          <div className="grid content-start gap-4">
+          <div className="grid min-w-0 grid-cols-1 content-start gap-4">
             <h2 className="type-subsection-title">Or send a message</h2>
             <ContactForm email={contactInfo.email} />
           </div>

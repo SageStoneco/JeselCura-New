@@ -15,6 +15,7 @@ export const contactInfo = {
   location: "Remote, working across global time zones",
   calendar: "https://cal.com/jeselcura",
   linkedin: "https://www.linkedin.com/in/jeselcura",
+  upwork: "https://www.upwork.com/freelancers/jeselcura",
 };
 
 /**
@@ -59,8 +60,13 @@ export const brand = {
   iconMarkCloud: "/brand/jeselcura-icon-mark-cloud.svg",
   wordmarkTagline: "/brand/jeselcura-logo-light.svg",
   monogram: "/brand/jeselcura-icon-mark.svg",
-  portrait: "/images/jess-portrait.jpg",
-  casualPortrait: "/images/jess-casual.jpg",
+  // Portraits, 3:4-ish WebP at 1000px wide. Alt text lives with each image.
+  portraits: {
+    window: { src: "/images/jesel-portrait-window.webp", width: 1000, height: 1334, alt: "Jesel Cura smiling by a sunlit window in a navy blazer" },
+    desk: { src: "/images/jesel-portrait-desk.webp", width: 1000, height: 1331, alt: "Jesel Cura at a desk with a laptop and notebook, smiling at the camera" },
+    whiteboard: { src: "/images/jesel-portrait-whiteboard.webp", width: 941, height: 1672, alt: "Jesel Cura with arms crossed in front of a whiteboard mapping vision, strategy, and execution" },
+    remoteOffice: { src: "/images/jesel-portrait-remote-office.webp", width: 1000, height: 1502, alt: "Jesel Cura in a remote-team office with a world map and a video call on screen" },
+  },
 };
 
 export const navLinks = [

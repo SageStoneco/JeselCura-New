@@ -100,7 +100,7 @@ export default function KuhaCaseStudyPage() {
               Visit Kuha
             </a>
           </div>
-          <dl className="mt-10 grid gap-4 sm:grid-cols-2">
+          <dl className="mt-10 grid gap-4 md:grid-cols-3">
             {kuha.facts.map((fact) => (
               <div key={fact.label} className="surface bg-cloud p-5">
                 <dt className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-muted">{fact.label}</dt>
@@ -172,18 +172,7 @@ export default function KuhaCaseStudyPage() {
       </section>
 
       <section className="section section-soft">
-        <div className="container-shell grid gap-5 lg:grid-cols-2">
-          <article className="surface p-7">
-            <h2>
-              <span className="eyebrow">Build</span>
-              <span className="sr-only">: </span>
-              <span className="type-card-title mt-3 block">A web app, so guests never hit an app store</span>
-            </h2>
-            <p className="type-card-body mt-4 text-muted">{kuha.build.intro}</p>
-            <ul className="marker-list type-card-body mt-4 grid gap-3 text-muted">
-              {kuha.build.points.map((item) => <li key={item}>{item}</li>)}
-            </ul>
-          </article>
+        <div className="container-shell grid max-w-3xl gap-5">
           <article className="surface p-7">
             <h2>
               <span className="eyebrow">Growth</span>

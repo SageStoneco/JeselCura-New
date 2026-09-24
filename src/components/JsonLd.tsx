@@ -33,7 +33,7 @@ const person = {
   url: `${site.url}/`,
   jobTitle: contactInfo.role,
   email: contactInfo.email,
-  sameAs: [contactInfo.linkedin],
+  sameAs: [contactInfo.linkedin, contactInfo.upwork],
   worksFor: { "@id": `${ventures.sagestone.url}/#organization` },
   knowsAbout: [
     "Customer Success Operations",
