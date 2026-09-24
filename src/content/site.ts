@@ -69,9 +69,10 @@ export const brand = {
   },
 };
 
+/** Primary navigation. The logo is the way home, so Home is not listed here. */
 export const navLinks = [
-  { label: "Home", href: "/" },
   { label: "Services", href: "/services" },
+  { label: "Operations Audit", href: "/operations-audit" },
   { label: "Case Studies", href: "/case-studies" },
   { label: "Resources", href: "/blog" },
   { label: "About", href: "/about" },

@@ -170,7 +170,10 @@ The system is mostly flat, with depth from **tonal layering of committed color**
 The three-arc open ring (coral → gold → teal, tilted -20°) appears as the JC monogram, the favicon, and a section/hero accent. It is the brand's load-bearing motif; use it to carry energy where a page would otherwise reach for decoration.
 
 ### Navigation & Sticky CTA
-- Header: Signal Ring + JeselCura wordmark on Cloud White; Inter nav links; coral "Book a Call".
+- **Header:** JeselCura wordmark on Cloud White; Inter nav links (Services, Operations Audit, Case Studies, Resources, About; the logo is the way home); coral "Book a call". A soft shadow arrives once the page scrolls.
+- **Current page:** links carry a 3px Signal Ring underline (coral, gold, teal, in order) that draws in from the left on hover and stays drawn on the current page. Services counts as current on every service page.
+- **Services mega-menu:** the four core services with teal line icons and a one-line description (`navBlurb` in `services.ts`), the remaining services as text links, and an Ink Plum "Not sure where to start?" panel that points at the Operations Audit. Items stagger in when it opens; Escape and clicking away close it.
+- **Mobile:** the hamburger folds into an X and opens a full-height sheet with large Fraunces links (current page in coral), a two-by-two grid of core services, and Book a call with the email address at the bottom. Navigating closes it.
 - A persistent bottom "Book a call" bar on mobile keeps the primary action a thumb away.
 
 ## 6. Motion
