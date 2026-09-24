@@ -59,34 +59,28 @@ export const kuha = {
       { title: "Photo challenges", body: "Prompts that get guests shooting the moments the host would otherwise miss." },
     ],
   },
+  // Real captures from the Kuha demo account.
   screenshots: [
     {
-      src: "/images/kuha/kuha-guest-upload.webp",
-      alt: "Kuha guest upload screen on a phone, showing buttons to add photos or record a 10-second video message to the event album",
-      caption: "Guest upload: scan, tap, done.",
-      width: 1080,
-      height: 1920,
-    },
-    {
-      src: "/images/kuha/kuha-event-album.webp",
-      alt: "Kuha private event album showing a grid of guest-uploaded wedding photos and video messages",
-      caption: "The private album the host keeps.",
-      width: 1080,
-      height: 1920,
-    },
-    {
-      src: "/images/kuha/kuha-digital-invitation.webp",
-      alt: "Kuha digital invitation on a phone with event details and an RSVP button",
-      caption: "Digital invitation with RSVP tracking.",
-      width: 1080,
-      height: 1920,
-    },
-    {
-      src: "/images/kuha/kuha-live-slideshow.webp",
-      alt: "Kuha live slideshow on a reception screen, displaying a newly uploaded guest photo during the event",
-      caption: "Live slideshow on the reception screens.",
+      src: "/images/kuha/kuha-demo-live-slideshow.webp",
+      alt: "Kuha live slideshow on a reception screen, showing a guest photo, guest well-wishes, and a Scan to join QR code",
+      caption: "Live slideshow with guest wishes and a scan-to-join QR code.",
       width: 1920,
       height: 1080,
+    },
+    {
+      src: "/images/kuha/kuha-demo-album-home.webp",
+      alt: "Kuha event album home on a phone, with an Add Photos card for guest uploads and a Gallery card to browse the live album",
+      caption: "Guest view: add photos or browse the live album.",
+      width: 1080,
+      height: 1920,
+    },
+    {
+      src: "/images/kuha/kuha-demo-rsvp-form.webp",
+      alt: "Kuha digital invitation RSVP form on a phone, with fields for name, mobile number, email, attendance, and number of guests",
+      caption: "RSVP form on the digital invitation.",
+      width: 1080,
+      height: 1920,
     },
   ] satisfies KuhaScreenshot[],
   role: [

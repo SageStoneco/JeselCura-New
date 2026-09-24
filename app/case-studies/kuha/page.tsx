@@ -31,7 +31,7 @@ function screenshotExists(shot: KuhaScreenshot) {
 function Screenshot({ shot }: { shot: KuhaScreenshot }) {
   const portrait = shot.height > shot.width;
   return (
-    <figure className={portrait ? "" : "sm:col-span-2 lg:col-span-3 lg:mx-auto lg:w-full lg:max-w-4xl"}>
+    <figure className={portrait ? "" : "sm:col-span-2"}>
       {screenshotExists(shot) ? (
         <Image
           src={shot.src}
@@ -39,7 +39,7 @@ function Screenshot({ shot }: { shot: KuhaScreenshot }) {
           width={shot.width}
           height={shot.height}
           loading="lazy"
-          sizes={portrait ? "(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 100vw" : "(min-width: 1024px) 896px, 100vw"}
+          sizes={portrait ? "(min-width: 640px) 384px, 100vw" : "(min-width: 800px) 768px, 100vw"}
           className="surface h-auto w-full bg-cloud"
         />
       ) : (
@@ -133,13 +133,11 @@ export default function KuhaCaseStudyPage() {
               </li>
             ))}
           </ul>
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mx-auto mt-12 grid max-w-3xl gap-6 sm:grid-cols-2">
             {kuha.screenshots.map((shot) => (
               <Screenshot key={shot.src} shot={shot} />
             ))}
           </div>
-          {/* TODO(jesel): drop this note once the images are real product captures. */}
-          <p className="type-fine mt-6 text-muted">Screens recreated in the Kuha brand system with sample event details.</p>
         </div>
       </section>
 
