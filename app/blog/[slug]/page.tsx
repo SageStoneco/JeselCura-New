@@ -2,11 +2,15 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { CTA } from "@/components/CTA";
 import { JsonLd } from "@/components/JsonLd";
+import { MarkdownBody } from "@/components/MarkdownBody";
 import { site, contactInfo } from "@/content/site";
 import { blogPosts, getPost } from "@/content/blog";
 import { createMetadata } from "@/lib/metadata";
 
 type PageProps = { params: Promise<{ slug: string }> };
+
+// Posts are read from content/blog at build time; unknown slugs 404 rather than render on demand.
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return blogPosts.map((post) => ({ slug: post.slug }));
@@ -29,8 +33,22 @@ export default async function BlogPostPage({ params }: PageProps) {
   const post = getPost(slug);
   if (!post) notFound();
 
-  const publishedDate = new Date(post.date).toISOString().slice(0, 10);
-  const articleSchema = { "@context": "https://schema.org", "@type": "BlogPosting", headline: post.title, description: post.excerpt, author: { "@type": "Person", name: contactInfo.name, url: `${site.url}/about` }, datePublished: publishedDate, dateModified: publishedDate, image: `${site.url}/assets/og-image.svg`, mainEntityOfPage: `${site.url}/blog/${post.slug}` };
+  const postUrl = `${site.url}/blog/${post.slug}`;
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": `${postUrl}#article`,
+    headline: post.title,
+    description: post.metadataDescription ?? post.excerpt,
+    articleSection: post.category,
+    keywords: post.tags.join(", ") || undefined,
+    author: { "@type": "Person", "@id": `${site.url}/#person`, name: contactInfo.name, url: `${site.url}/about` },
+    publisher: { "@id": `${site.url}/#organization` },
+    datePublished: post.datePublished,
+    dateModified: post.dateModified,
+    image: `${site.url}${site.defaultImage}`,
+    mainEntityOfPage: postUrl,
+  };
 
   return (
     <>
@@ -42,20 +60,21 @@ export default async function BlogPostPage({ params }: PageProps) {
           <p className="eyebrow mt-8">{post.category}</p>
           <h1 className="type-page-title mt-4">{post.title}</h1>
           <p className="type-body-lg mt-5 text-muted">{post.excerpt}</p>
-          <p className="type-fine mt-5 text-muted">{post.date} · {post.readTime}</p>
+          <p className="type-fine mt-5 text-muted">
+            <time dateTime={post.datePublished}>{post.date}</time> · {post.readTime}
+          </p>
+          {post.tags.length > 0 ? (
+            <ul className="mt-5 flex flex-wrap gap-2" aria-label="Tags">
+              {post.tags.map((tag) => (
+                <li key={tag} className="rounded-full border border-[var(--border)] bg-cloud px-3 py-1 font-mono text-xs font-semibold uppercase tracking-[0.1em] text-muted">{tag}</li>
+              ))}
+            </ul>
+          ) : null}
         </div>
       </section>
       <article className="section">
         <div className="container-shell max-w-3xl">
-          {post.body.map((block, index) => (
-            <section key={index} className="mb-10">
-              {block.heading && <h2 className="type-subsection-title">{block.heading}</h2>}
-              <div className="type-body-lg mt-4 grid gap-4 text-muted">
-                {block.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-              </div>
-              {block.callout && <blockquote className="surface type-subsection-title mt-6 border-l-4 border-l-gold p-5 font-semibold">{block.callout}</blockquote>}
-            </section>
-          ))}
+          <MarkdownBody blocks={post.body} />
           <aside className="surface mt-12 p-6">
             <h2 className="type-card-title">Related next steps</h2>
             <div className="mt-5 flex flex-wrap gap-3">
@@ -66,7 +85,7 @@ export default async function BlogPostPage({ params }: PageProps) {
               ))}
             </div>
           </aside>
-                  <aside className="surface type-card-body mt-8 p-6 text-muted">
+          <aside className="surface type-card-body mt-8 p-6 text-muted">
             <p><strong>Written by <Link href="/about" className="prose-link">Jesel Cura</Link></strong></p>
             <p>Fractional Customer Success &amp; Operations Consultant</p>
             <p className="mt-3">Articles are based on hands-on experience supporting customer success, ecommerce operations, SOP documentation, CRM organization, and remote team workflows. Examples may be anonymized to protect client confidentiality.</p>

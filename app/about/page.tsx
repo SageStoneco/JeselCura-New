@@ -3,7 +3,7 @@ import Link from "next/link";
 import { CTA } from "@/components/CTA";
 import { Eyebrow } from "@/components/Eyebrow";
 import { JsonLd } from "@/components/JsonLd";
-import { audiences, brand, calmSystemsFramework, experience, pageMetadata } from "@/content/site";
+import { audiences, brand, calmSystemsFramework, experience, pageMetadata, ventures } from "@/content/site";
 import { createMetadata } from "@/lib/metadata";
 
 export const metadata = createMetadata(pageMetadata.about);
@@ -28,8 +28,12 @@ export default function AboutPage() {
                 onboarding, support workflows, SOPs, CRM visibility, reporting, and recurring customer-facing processes.
               </p>
               <p>
-                I have spent {years}+ years inside the work rather than advising from outside it: currently as Director of
-                Operations at Sage Stone Inc., and before that leading business development and property operations at Seeto
+                I have spent {years}+ years inside the work rather than advising from outside it: currently as founder and
+                Director of Operations at{" "}
+                <a href={ventures.sagestone.url} target="_blank" rel="noopener" className="prose-link">
+                  {ventures.sagestone.anchor}
+                </a>
+                , and before that leading business development and property operations at Seeto
                 Realty, running ecommerce and payment operations at MintAds, and leading a remote support team at Ethos Support.
               </p>
               <p>

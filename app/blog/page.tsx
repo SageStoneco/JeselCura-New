@@ -18,6 +18,9 @@ export default function BlogPage() {
           <p className="type-body-lg mt-5 text-muted">
             Practical resources for onboarding, support operations, SOPs, Shopify workflows, CRM cleanup, and retention routines.
           </p>
+          <p className="type-fine mt-4 text-muted">
+            Follow new posts with the <a href="/rss.xml" className="prose-link">RSS feed</a>.
+          </p>
         </div>
       </section>
       <section className="section">
@@ -48,7 +51,7 @@ export default function BlogPage() {
               <p className="eyebrow">{post.category}</p>
               <h2 className="type-blog-title mt-3">{post.title}</h2>
               <p className="type-card-body mt-3 flex-1 text-muted">{post.excerpt}</p>
-              <p className="type-fine mt-5 text-muted">{post.date} · {post.readTime}</p>
+              <p className="type-fine mt-5 text-muted"><time dateTime={post.datePublished}>{post.date}</time> · {post.readTime}</p>
               <Link href={`/blog/${post.slug}`} className="mt-5 inline-flex font-bold text-plum hover:text-coral-deep">
                 Read post
               </Link>

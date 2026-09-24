@@ -25,7 +25,7 @@ export function createMetadata({
   return {
     title,
     description,
-    alternates: { canonical: url },
+    alternates: { canonical: url, types: { "application/rss+xml": absoluteUrl("/rss.xml") } },
     robots: noindex ? { index: false, follow: false } : { index: true, follow: true },
     icons: {
       icon: [

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { BookCall } from "@/components/BookCall";
-import { brand, contactInfo, navLinks } from "@/content/site";
+import { brand, contactInfo, navLinks, ventures } from "@/content/site";
 import { primaryServices } from "@/content/services";
 
 export function Footer() {
@@ -13,6 +13,18 @@ export function Footer() {
           <p className="footer-text mt-5 max-w-sm text-lavender">
             Fractional customer success and operations consulting for SaaS, Shopify, and ecommerce teams that need clearer onboarding, support workflows, SOPs, and handoffs.
           </p>
+          <div className="pt-6">
+            <p className="footer-text font-bold text-cloud">Also founder of</p>
+            <ul className="footer-text mt-2 grid gap-1.5 font-medium text-lavender">
+              {[ventures.sagestone, ventures.kuha].map((venture) => (
+                <li key={venture.url}>
+                  <a href={venture.url} target="_blank" rel="noopener" className="underline decoration-coral/60 decoration-2 underline-offset-4 transition-colors hover:text-coral">
+                    {venture.anchor}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
         <div>
           <h2 className="footer-text font-bold tracking-normal text-cloud">Explore</h2>

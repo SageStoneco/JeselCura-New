@@ -40,7 +40,9 @@ export function GET() {
     "",
   ];
 
-  for (const route of canonicalRoutes) {
+  // New posts in content/blog appear here without being added to canonicalRoutes.
+  const routes = [...new Set<string>([...canonicalRoutes, ...blogPosts.map((post) => `/blog/${post.slug}`)])];
+  for (const route of routes) {
     lines.push(`- ${site.url}${route === "/" ? "/" : route}`);
     const description = describe(route);
     if (description) lines.push(`  - ${description}`);

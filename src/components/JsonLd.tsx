@@ -2,7 +2,7 @@ import { blogPosts } from "@/content/blog";
 import { caseStudies } from "@/content/case-studies";
 import { kuha } from "@/content/kuha";
 import { primaryServices } from "@/content/services";
-import { experience, faqItems as siteFaqItems, site, contactInfo } from "@/content/site";
+import { experience, faqItems as siteFaqItems, site, contactInfo, ventures } from "@/content/site";
 import { absoluteUrl } from "@/lib/utils";
 
 type FaqItem = { q: string; a: string };
@@ -34,6 +34,7 @@ const person = {
   jobTitle: contactInfo.role,
   email: contactInfo.email,
   sameAs: [contactInfo.linkedin],
+  worksFor: { "@id": `${ventures.sagestone.url}/#organization` },
   knowsAbout: [
     "Customer Success Operations",
     "Fractional Customer Success",
@@ -46,6 +47,16 @@ const person = {
     "Customer Retention",
     "Remote Team Operations",
   ],
+};
+
+const sagestone = {
+  "@type": "Organization",
+  "@id": `${ventures.sagestone.url}/#organization`,
+  name: ventures.sagestone.name,
+  legalName: ventures.sagestone.legalName,
+  url: `${ventures.sagestone.url}/`,
+  description: ventures.sagestone.description,
+  founder: { "@id": `${site.url}/#person` },
 };
 
 const website = {
@@ -106,7 +117,7 @@ function breadcrumbSchema(crumbs: Crumb[]) {
 
 export function JsonLd({ variant = "home", path, title, description, faqItems, breadcrumbs }: JsonLdProps) {
   const pagePath = breadcrumbs?.at(-1)?.path ?? path ?? "/";
-  const graph: object[] = [website, organization, person, professionalService, webPageSchema(pagePath, title)];
+  const graph: object[] = [website, organization, person, sagestone, professionalService, webPageSchema(pagePath, title)];
 
   if (variant === "faq") graph.push(faqSchema(faqItems ?? siteFaqItems));
   if (variant === "caseStudies") {
