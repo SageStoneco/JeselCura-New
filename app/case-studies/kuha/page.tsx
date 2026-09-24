@@ -138,6 +138,8 @@ export default function KuhaCaseStudyPage() {
               <Screenshot key={shot.src} shot={shot} />
             ))}
           </div>
+          {/* TODO(jesel): drop this note once the images are real product captures. */}
+          <p className="type-fine mt-6 text-muted">Screens recreated in the Kuha brand system with sample event details.</p>
         </div>
       </section>
 
