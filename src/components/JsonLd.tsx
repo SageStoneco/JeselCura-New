@@ -2,7 +2,7 @@ import { blogPosts } from "@/content/blog";
 import { caseStudies } from "@/content/case-studies";
 import { kuha } from "@/content/kuha";
 import { primaryServices } from "@/content/services";
-import { experience, faqItems as siteFaqItems, site, contactInfo, ventures } from "@/content/site";
+import { experience, faqItems as siteFaqItems, site, contactInfo, podcast, ventures } from "@/content/site";
 import { absoluteUrl } from "@/lib/utils";
 
 type FaqItem = { q: string; a: string };
@@ -33,7 +33,7 @@ const person = {
   url: `${site.url}/`,
   jobTitle: contactInfo.role,
   email: contactInfo.email,
-  sameAs: [contactInfo.linkedin],
+  sameAs: [contactInfo.linkedin, contactInfo.upwork],
   worksFor: { "@id": `${ventures.sagestone.url}/#organization` },
   knowsAbout: [
     "Customer Success Operations",
@@ -160,6 +160,16 @@ export function JsonLd({ variant = "home", path, title, description, faqItems, b
       serviceType: title,
     });
     if (faqItems?.length) graph.push(faqSchema(faqItems));
+  }
+  if (variant === "about" || variant === "blog") {
+    graph.push({
+      "@type": "PodcastSeries",
+      "@id": `${podcast.url}#podcast`,
+      name: podcast.name,
+      description: podcast.description,
+      url: podcast.url,
+      author: { "@id": `${site.url}/#person` },
+    });
   }
   if (variant === "about" || variant === "experience") {
     graph.push({

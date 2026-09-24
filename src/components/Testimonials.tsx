@@ -1,6 +1,6 @@
 import { Eyebrow } from "@/components/Eyebrow";
 import { Stars } from "@/components/Icon";
-import { endorsements, featuredTestimonial, shortPraise, testimonials, testimonialsSource, type Testimonial } from "@/content/testimonials";
+import { endorsements, featuredTestimonial, shortPraise, testimonials, testimonialsSource, upworkProfile, type Testimonial } from "@/content/testimonials";
 
 function Caption({ item }: { item: Testimonial }) {
   return (
@@ -32,7 +32,12 @@ export function Testimonials() {
           <h2 id="testimonials-title" className="type-section-title mt-3 text-cloud">
             In clients&rsquo; words
           </h2>
-          <p className="type-body-lg mt-5 text-lavender">{testimonialsSource}</p>
+          <p className="type-body-lg mt-5 text-lavender">
+            {testimonialsSource}{" "}
+            <a href={upworkProfile} target="_blank" rel="noopener" className="font-semibold text-cloud underline decoration-coral decoration-2 underline-offset-4 transition-colors hover:text-gold">
+              See the full profile on Upwork
+            </a>
+          </p>
         </div>
 
         <div className="mt-12 grid gap-6 lg:grid-cols-[1.2fr_1fr] lg:items-start">

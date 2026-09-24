@@ -1,3 +1,5 @@
+import type { IconName } from "@/lib/icons";
+
 export type ServicePage = {
   slug: string;
   title: string;
@@ -8,6 +10,10 @@ export type ServicePage = {
   bestFor: string;
   summary: string;
   priority?: boolean;
+  /** Line icon used in the Services menu and on service cards. */
+  icon?: IconName;
+  /** One short line for the Services menu. */
+  navBlurb?: string;
   heroSubtitle?: string;
   microcopy?: string;
   whoFor?: string[];
@@ -20,6 +26,8 @@ export type ServicePage = {
 export const services: ServicePage[] = [
   {
     slug: "fractional-customer-success-manager",
+    icon: "compass",
+    navBlurb: "Senior CS and ops leadership, part time",
     title: "Fractional customer success & operations for lean SaaS teams.",
     shortTitle: "Fractional Customer Success & Operations",
     metadataTitle: "Fractional Customer Success & Operations | Jesel Cura",
@@ -48,6 +56,8 @@ export const services: ServicePage[] = [
 
   {
     slug: "customer-success-operations-consultant",
+    icon: "signal",
+    navBlurb: "Ownership, handoffs, and CS rhythms",
     title: "Customer Success Operations Consultant for Workflow and Systems Cleanup",
     shortTitle: "CS Operations Consulting",
     metadataTitle: "Customer Success Operations Consultant | Jesel Cura",
@@ -63,6 +73,8 @@ export const services: ServicePage[] = [
   },
   {
     slug: "shopify-operations-support",
+    icon: "bag",
+    navBlurb: "Order issues, returns, and support SOPs",
     title: "Shopify Operations Support for Growing Ecommerce Teams",
     shortTitle: "Shopify & Ecommerce Operations Support",
     metadataTitle: "Shopify Operations Support | Jesel Cura",
@@ -90,6 +102,8 @@ export const services: ServicePage[] = [
   },
   {
     slug: "customer-onboarding-workflows",
+    icon: "flag",
+    navBlurb: "Signup to first value, with clear owners",
     title: "Customer Onboarding Workflow Consulting",
     shortTitle: "Onboarding Workflow Cleanup",
     metadataTitle: "Customer Onboarding Workflow Consulting | Jesel Cura",
@@ -117,6 +131,8 @@ export const services: ServicePage[] = [
   },
   {
     slug: "sop-consulting",
+    icon: "clipboard",
+    navBlurb: "Documentation your team actually uses",
     title: "SOP Consulting for Small Teams",
     shortTitle: "SOP Consulting",
     metadataTitle: "SOP Consulting for Small Teams | Jesel Cura",
@@ -144,6 +160,8 @@ export const services: ServicePage[] = [
   },
   {
     slug: "crm-workflow-cleanup",
+    icon: "layers",
+    navBlurb: "Stages that show the next action",
     title: "CRM Workflow Cleanup for Customer Success and Operations Teams",
     shortTitle: "CRM Workflow Cleanup",
     metadataTitle: "CRM Workflow Cleanup for CS Teams | Jesel Cura",
@@ -159,6 +177,8 @@ export const services: ServicePage[] = [
   },
   {
     slug: "support-operations-consulting",
+    icon: "headset",
+    navBlurb: "Triage, escalation, and follow-up",
     title: "Support Operations Consulting for Lean Teams",
     shortTitle: "Support Operations Consulting",
     metadataTitle: "Support Operations Consulting for Lean Teams | Jesel Cura",
@@ -174,6 +194,8 @@ export const services: ServicePage[] = [
   },
   {
     slug: "ecommerce-operations-consultant",
+    icon: "trend",
+    navBlurb: "Back-office systems before you scale",
     title: "Ecommerce Operations Consultant for Growing Teams",
     shortTitle: "Ecommerce Operations Consultant",
     metadataTitle: "Ecommerce Operations Consultant | Jesel Cura",
@@ -189,6 +211,8 @@ export const services: ServicePage[] = [
   },
   {
     slug: "operations-audit",
+    icon: "search",
+    navBlurb: "Map the friction, get a 30/60/90 plan",
     title: "Customer Success and Operations Audit",
     shortTitle: "Operations Audit",
     metadataTitle: "SaaS and Ecommerce Operations Audit | Jesel Cura",

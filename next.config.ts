@@ -10,6 +10,9 @@ import type { NextConfig } from "next";
    under Cal.com's own policy inside that frame, not this one. */
 const CAL_EMBED_HOST = "https://app.cal.com";
 const CAL_BOOKING_HOST = "https://cal.com";
+/* The podcast section frames Spotify's show player. Its audio and artwork load
+   inside that frame under Spotify's own policy. */
+const SPOTIFY_EMBED_HOST = "https://open.spotify.com";
 
 const contentSecurityPolicy = [
   "default-src 'self'",
@@ -18,7 +21,7 @@ const contentSecurityPolicy = [
   "font-src 'self'",
   "img-src 'self' data: blob: https://www.jeselcura.me",
   `connect-src 'self' ${CAL_EMBED_HOST} ${CAL_BOOKING_HOST}`,
-  `frame-src ${CAL_EMBED_HOST} ${CAL_BOOKING_HOST}`,
+  `frame-src ${CAL_EMBED_HOST} ${CAL_BOOKING_HOST} ${SPOTIFY_EMBED_HOST}`,
   "frame-ancestors 'self'",
   "base-uri 'self'",
   "form-action 'self'",

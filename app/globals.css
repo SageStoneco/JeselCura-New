@@ -128,11 +128,14 @@ img {
   max-width: 100%;
 }
 
-button,
-input,
-select,
-textarea {
-  font: inherit;
+/* Layered so font-weight and size utilities on form controls still apply. */
+@layer base {
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
 }
 
 nav,
@@ -372,7 +375,9 @@ summary:focus-visible {
   line-height: 1.5;
 }
 
-.site-nav a {
+/* Top-level items only; the Services menu sets its own sizes. */
+.site-nav > a,
+.site-nav > div > button {
   font-size: var(--text-nav);
   line-height: 1.3;
 }
@@ -423,7 +428,7 @@ summary:focus-visible {
 
 /* WCAG 2.2 AA target size (2.5.8) is 24x24. Nav and footer type stays small;
    the hit area grows around it. */
-.site-nav a,
+.site-nav > a,
 .site-nav-mobile a,
 .footer-text a,
 .tap-target {
@@ -631,6 +636,85 @@ summary:focus-visible {
   }
 }
 
+/* Navigation. Links carry a Signal Ring underline (coral, gold, teal) that
+   draws in from the left on hover and stays drawn on the current page. */
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -7px;
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--coral) 0 33.34%, var(--gold) 33.34% 66.67%, var(--teal) 66.67%);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 340ms var(--ease-out-quint);
+}
+
+.nav-link:hover::after,
+.nav-link[aria-current="page"]::after,
+.nav-link[aria-expanded="true"]::after {
+  transform: scaleX(1);
+}
+
+/* Items inside an opening menu arrive one after another. The animation
+   restarts each time the menu goes from hidden to shown. */
+.menu-stagger > * {
+  animation: menu-item-in 420ms var(--ease-out-quint) both;
+  animation-delay: calc(60ms + var(--i, 0) * 45ms);
+}
+
+@keyframes menu-item-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+.mobile-sheet {
+  animation: sheet-in 360ms var(--ease-out-expo) both;
+}
+
+@keyframes sheet-in {
+  from {
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* Hamburger that folds into an X. */
+.menu-toggle-lines {
+  position: relative;
+  display: block;
+  width: 20px;
+  height: 14px;
+}
+
+.menu-toggle-lines > span {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: transform 320ms var(--ease-out-quint), opacity 200ms ease, width 320ms var(--ease-out-quint);
+}
+
+.menu-toggle-lines > span:nth-child(1) { top: 0; }
+.menu-toggle-lines > span:nth-child(2) { top: 6px; width: 70%; }
+.menu-toggle-lines > span:nth-child(3) { top: 12px; }
+
+.menu-toggle-lines[data-open] > span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.menu-toggle-lines[data-open] > span:nth-child(2) { opacity: 0; transform: translateX(-6px); }
+.menu-toggle-lines[data-open] > span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
 /* 3. Scroll-linked motion, only where scroll timelines exist. Elsewhere the
    classes below do nothing and the content is static. */
 .read-progress {
@@ -750,6 +834,11 @@ summary:focus-visible {
   }
 
   .icon-draw :is(path, circle, rect) {
+    animation: none !important;
+  }
+
+  .menu-stagger > *,
+  .mobile-sheet {
     animation: none !important;
   }
 

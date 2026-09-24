@@ -17,7 +17,7 @@ const TOPICS = [
 const ENGAGEMENTS = ["Not sure yet", "Project-based", "Monthly retainer", "Fractional partnership"];
 
 const inputClass =
-  "rounded-lg border border-[var(--border)] bg-white px-4 py-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-plum";
+  "w-full min-w-0 rounded-lg border border-[var(--border)] bg-white px-4 py-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-plum";
 
 export function ContactForm({ email }: { email: string }) {
   const formRef = useRef<HTMLFormElement>(null);
@@ -101,7 +101,7 @@ export function ContactForm({ email }: { email: string }) {
   }
 
   return (
-    <form ref={formRef} onSubmit={handleSubmit} className="surface grid gap-5 p-6" noValidate>
+    <form ref={formRef} onSubmit={handleSubmit} className="surface grid min-w-0 grid-cols-1 gap-5 p-6" noValidate>
       <input
         type="text"
         id="company_hp"
@@ -112,28 +112,28 @@ export function ContactForm({ email }: { email: string }) {
         className="absolute left-[-9999px] h-0 w-0 opacity-0"
       />
 
-      <div className="grid gap-5 sm:grid-cols-2">
-        <label htmlFor="name" className="type-card-body grid gap-2 font-semibold">
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+        <label htmlFor="name" className="type-card-body grid min-w-0 gap-2 font-semibold">
           Full name
           <input id="name" name="name" required autoComplete="name" className={inputClass} {...a11y("name")} />
           {fieldError("name")}
         </label>
-        <label htmlFor="email" className="type-card-body grid gap-2 font-semibold">
+        <label htmlFor="email" className="type-card-body grid min-w-0 gap-2 font-semibold">
           Email address
           <input id="email" name="email" type="email" required autoComplete="email" className={inputClass} {...a11y("email")} />
           {fieldError("email")}
         </label>
-        <label htmlFor="company" className="type-card-body grid gap-2 font-semibold">
+        <label htmlFor="company" className="type-card-body grid min-w-0 gap-2 font-semibold">
           Company / business
           <input id="company" name="company" autoComplete="organization" className={inputClass} {...a11y("company")} />
           {fieldError("company")}
         </label>
-        <label htmlFor="website" className="type-card-body grid gap-2 font-semibold">
+        <label htmlFor="website" className="type-card-body grid min-w-0 gap-2 font-semibold">
           Website
           <input id="website" name="website" autoComplete="url" className={inputClass} {...a11y("website")} />
           {fieldError("website")}
         </label>
-        <label htmlFor="topic" className="type-card-body grid gap-2 font-semibold">
+        <label htmlFor="topic" className="type-card-body grid min-w-0 gap-2 font-semibold">
           What do you need help with?
           <select id="topic" name="topic" required className={inputClass} defaultValue="" {...a11y("topic")}>
             <option value="">Select a focus area</option>
@@ -143,7 +143,7 @@ export function ContactForm({ email }: { email: string }) {
           </select>
           {fieldError("topic")}
         </label>
-        <label htmlFor="budget" className="type-card-body grid gap-2 font-semibold">
+        <label htmlFor="budget" className="type-card-body grid min-w-0 gap-2 font-semibold">
           Engagement type
           <select id="budget" name="budget" className={inputClass} defaultValue="">
             <option value="">Select engagement type</option>
@@ -154,7 +154,7 @@ export function ContactForm({ email }: { email: string }) {
         </label>
       </div>
 
-      <label htmlFor="message" className="type-card-body grid gap-2 font-semibold">
+      <label htmlFor="message" className="type-card-body grid min-w-0 gap-2 font-semibold">
         Message
         <span className="type-fine font-medium text-muted">
           Share the workflow, customer experience, or support issue you want to clean up.

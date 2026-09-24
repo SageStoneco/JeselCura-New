@@ -1,6 +1,7 @@
+import Image from "next/image";
 import { CTA } from "@/components/CTA";
 import { JsonLd } from "@/components/JsonLd";
-import { experience, pageMetadata } from "@/content/site";
+import { brand, experience, pageMetadata } from "@/content/site";
 import { createMetadata } from "@/lib/metadata";
 
 export const metadata = createMetadata(pageMetadata.experience);
@@ -10,12 +11,25 @@ export default function ExperiencePage() {
     <>
       <JsonLd variant="experience" path="/experience" title={pageMetadata.experience.title} />
       <section className="section section-soft">
-        <div className="container-shell max-w-4xl text-center">
-          <p className="eyebrow justify-center">Experience</p>
+        <div className="container-shell grid items-center gap-10 lg:grid-cols-[1.15fr_0.85fr]">
+          <div>
+          <p className="eyebrow">Experience</p>
           <h1 className="type-page-title mt-4">Experience Across Operations, Customer Success, Ecommerce, and Real Estate</h1>
           <p className="type-body-lg mt-5 text-muted">
             A practical background across operations leadership, customer support and success, workflow improvement, documentation, team coordination, and business support.
           </p>
+          </div>
+          <div className="surface mx-auto w-full max-w-[400px] overflow-hidden p-3">
+            <Image
+              src={brand.portraits.remoteOffice.src}
+              alt={brand.portraits.remoteOffice.alt}
+              width={brand.portraits.remoteOffice.width}
+              height={brand.portraits.remoteOffice.height}
+              priority
+              sizes="(min-width: 1024px) 400px, 92vw"
+              className="hero-photo aspect-[4/5] w-full rounded-[10px] object-cover object-[50%_28%]"
+            />
+          </div>
         </div>
       </section>
       <section className="section">

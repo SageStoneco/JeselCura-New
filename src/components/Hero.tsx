@@ -45,14 +45,14 @@ export function Hero() {
             <SignalRing className="ring-draw absolute -right-5 -top-5 h-20 w-20" />
             <div className="hero-photo overflow-hidden rounded-[18px]">
               <Image
-                src={brand.portrait}
-                alt="Jesel Cura professional portrait"
-                width={834}
-                height={1400}
+                src={brand.portraits.window.src}
+                alt={brand.portraits.window.alt}
+                width={brand.portraits.window.width}
+                height={brand.portraits.window.height}
                 priority
                 quality={75}
                 sizes="(min-width: 1024px) 38vw, 92vw"
-                className="aspect-[4/5] w-full object-cover object-[50%_33%]"
+                className="aspect-[4/5] w-full object-cover object-[50%_28%]"
               />
             </div>
             <div style={delay(900)} className="hero-reveal type-fine absolute bottom-6 left-6 max-w-[260px] rounded-[16px] bg-cloud p-4 font-semibold text-plum shadow-[0_18px_50px_rgba(31,16,51,0.28)] sm:bottom-7 sm:left-7">

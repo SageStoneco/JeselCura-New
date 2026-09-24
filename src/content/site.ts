@@ -15,6 +15,7 @@ export const contactInfo = {
   location: "Remote, working across global time zones",
   calendar: "https://cal.com/jeselcura",
   linkedin: "https://www.linkedin.com/in/jeselcura",
+  upwork: "https://www.upwork.com/freelancers/jeselcura",
 };
 
 /**
@@ -34,6 +35,22 @@ export const ventures = {
     url: "https://www.kuha.app",
     anchor: "Kuha, QR code photo sharing for events",
   },
+} as const;
+
+/**
+ * Jesel's podcast. The show page and the player both come from Spotify, so
+ * episodes stay current without a redeploy. The description paraphrases the
+ * show's own listing; there are no listener numbers here on purpose.
+ */
+export const podcast = {
+  name: "The Young and Adulting Podcast with Jess!",
+  shortName: "Young and Adulting",
+  url: "https://open.spotify.com/show/69T2Tyr3yLJ1WPFuJtMLHK",
+  embedUrl: "https://open.spotify.com/embed/show/69T2Tyr3yLJ1WPFuJtMLHK?utm_source=generator&theme=0",
+  anchor: "The Young and Adulting Podcast with Jess on Spotify",
+  description:
+    "My podcast about the stretch between your teens and grown-up life. Relatable stories, practical tips, and honest conversations about new responsibilities, career choices, money, relationships, and personal growth.",
+  topics: ["Career choices", "Money", "Relationships", "Personal growth"],
 } as const;
 
 /**
@@ -59,13 +76,19 @@ export const brand = {
   iconMarkCloud: "/brand/jeselcura-icon-mark-cloud.svg",
   wordmarkTagline: "/brand/jeselcura-logo-light.svg",
   monogram: "/brand/jeselcura-icon-mark.svg",
-  portrait: "/images/jess-portrait.jpg",
-  casualPortrait: "/images/jess-casual.jpg",
+  // Portraits, 3:4-ish WebP at 1000px wide. Alt text lives with each image.
+  portraits: {
+    window: { src: "/images/jesel-portrait-window.webp", width: 1000, height: 1334, alt: "Jesel Cura smiling by a sunlit window in a navy blazer" },
+    desk: { src: "/images/jesel-portrait-desk.webp", width: 1000, height: 1331, alt: "Jesel Cura at a desk with a laptop and notebook, smiling at the camera" },
+    whiteboard: { src: "/images/jesel-portrait-whiteboard.webp", width: 941, height: 1672, alt: "Jesel Cura with arms crossed in front of a whiteboard mapping vision, strategy, and execution" },
+    remoteOffice: { src: "/images/jesel-portrait-remote-office.webp", width: 1000, height: 1502, alt: "Jesel Cura in a remote-team office with a world map and a video call on screen" },
+  },
 };
 
+/** Primary navigation. The logo is the way home, so Home is not listed here. */
 export const navLinks = [
-  { label: "Home", href: "/" },
   { label: "Services", href: "/services" },
+  { label: "Operations Audit", href: "/operations-audit" },
   { label: "Case Studies", href: "/case-studies" },
   { label: "Resources", href: "/blog" },
   { label: "About", href: "/about" },
