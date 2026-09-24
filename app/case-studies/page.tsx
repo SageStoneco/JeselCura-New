@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { CTA } from "@/components/CTA";
 import { JsonLd } from "@/components/JsonLd";
+import { KuhaCard } from "@/components/KuhaCard";
 import { caseStudies } from "@/content/case-studies";
 import { pageMetadata } from "@/content/site";
 import { createMetadata } from "@/lib/metadata";
@@ -22,6 +23,7 @@ export default function CaseStudiesPage() {
       </section>
       <section className="section">
         <div className="container-shell grid gap-5 md:grid-cols-2">
+          <KuhaCard headingLevel="h2" className="p-6" />
           {caseStudies.map((study) => (
             <article key={study.slug} className="surface p-6">
               <p className="eyebrow">{study.category}</p>

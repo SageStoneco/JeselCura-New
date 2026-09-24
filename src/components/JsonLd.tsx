@@ -1,5 +1,6 @@
 import { blogPosts } from "@/content/blog";
 import { caseStudies } from "@/content/case-studies";
+import { kuha } from "@/content/kuha";
 import { primaryServices } from "@/content/services";
 import { experience, faqItems as siteFaqItems, site, contactInfo } from "@/content/site";
 import { absoluteUrl } from "@/lib/utils";
@@ -8,7 +9,7 @@ type FaqItem = { q: string; a: string };
 type Crumb = { name: string; path: string };
 
 type JsonLdProps = {
-  variant?: "home" | "faq" | "caseStudies" | "contact" | "service" | "breadcrumb" | "about" | "services" | "blog" | "experience";
+  variant?: "home" | "faq" | "caseStudies" | "contact" | "service" | "breadcrumb" | "about" | "services" | "blog" | "experience" | "creativeWork";
   path?: string;
   title?: string;
   description?: string;
@@ -120,7 +121,12 @@ export function JsonLd({ variant = "home", path, title, description, faqItems, b
           position: index + 1,
           name: study.title,
           url: `${site.url}/case-studies/${study.slug}`,
-        })),
+        })).concat({
+          "@type": "ListItem",
+          position: caseStudies.length + 1,
+          name: kuha.title,
+          url: absoluteUrl(kuha.path),
+        }),
       },
     });
   }
@@ -196,6 +202,32 @@ export function JsonLd({ variant = "home", path, title, description, faqItems, b
         url: absoluteUrl(`/blog/${post.slug}`),
         author: { "@id": `${site.url}/#person` },
       })),
+    });
+  }
+  if (variant === "creativeWork") {
+    // Founder case study. Only the Kuha page uses this today.
+    graph.push({
+      "@type": "CreativeWork",
+      "@id": `${absoluteUrl(pagePath)}#case-study`,
+      name: title,
+      headline: title,
+      description,
+      url: absoluteUrl(pagePath),
+      inLanguage: "en",
+      image: absoluteUrl(site.defaultImage),
+      author: { "@type": "Person", "@id": `${site.url}/#person`, name: contactInfo.name },
+      publisher: { "@id": `${site.url}/#organization` },
+      mainEntityOfPage: { "@id": `${absoluteUrl(pagePath)}#webpage` },
+      about: {
+        "@type": "SoftwareApplication",
+        name: kuha.name,
+        url: kuha.url,
+        description: kuha.summary,
+        applicationCategory: "MultimediaApplication",
+        operatingSystem: "Web",
+        creator: { "@id": `${site.url}/#person` },
+        offers: { "@type": "AggregateOffer", priceCurrency: "PHP", lowPrice: 0, highPrice: 1999 },
+      },
     });
   }
   if (breadcrumbs?.length) graph.push(breadcrumbSchema(breadcrumbs));

@@ -4,6 +4,7 @@ import { Eyebrow } from "@/components/Eyebrow";
 import { FAQAccordion } from "@/components/FAQAccordion";
 import { Hero } from "@/components/Hero";
 import { JsonLd } from "@/components/JsonLd";
+import { KuhaCard } from "@/components/KuhaCard";
 import { SectionReveal } from "@/components/SectionReveal";
 import { ServiceCard } from "@/components/ServiceCard";
 import { TrackRecord } from "@/components/TrackRecord";
@@ -93,6 +94,7 @@ export default function HomePage() {
             </Link>
           </div>
           <div className="mt-10 grid gap-5 md:grid-cols-2">
+            <KuhaCard />
             {caseStudies.map((study) => (
               <article key={study.slug} className="surface p-7">
                 <p className="eyebrow">{study.category}</p>
