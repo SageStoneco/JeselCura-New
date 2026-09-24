@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { CTA } from "@/components/CTA";
 import { JsonLd } from "@/components/JsonLd";
+import { ReadProgress } from "@/components/ReadProgress";
 import { kuha, type KuhaScreenshot } from "@/content/kuha";
 import { createMetadata } from "@/lib/metadata";
 
@@ -62,6 +63,7 @@ export default function KuhaCaseStudyPage() {
 
   return (
     <>
+      <ReadProgress />
       <JsonLd
         variant="creativeWork"
         title={kuha.title}
@@ -136,7 +138,7 @@ export default function KuhaCaseStudyPage() {
             </h2>
             <p className="type-body-lg mt-5 text-muted">{kuha.solution.intro}</p>
           </div>
-          <ul className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <ul className="stagger mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {kuha.solution.features.map((feature) => (
               <li key={feature.title} className="surface p-6">
                 <h3 className="type-card-title-sm">{feature.title}</h3>
@@ -208,7 +210,7 @@ export default function KuhaCaseStudyPage() {
           {results.length > 0 ? (
             <ul className="mt-10 grid gap-5 md:grid-cols-3">
               {results.map((item) => (
-                <li key={item.label} className="surface border-l-[3px] border-l-teal p-6">
+                <li key={item.label} className="surface p-6">
                   <p className="font-mono text-3xl font-semibold text-plum tabular-nums">{item.value}</p>
                   <p className="font-mono mt-2 text-xs font-semibold uppercase tracking-[0.14em] text-muted">{item.label}</p>
                   {item.story ? <p className="type-card-body mt-3 text-muted">{item.story}</p> : null}
@@ -222,7 +224,7 @@ export default function KuhaCaseStudyPage() {
           )}
           {results.length > 0 ? <p className="type-fine mt-5 text-muted">{kuha.resultsSource}</p> : null}
           <div className="mt-16"><h3 className="type-card-title">What hosts and guests say</h3></div>
-          <figure className="surface mt-6 border-l-[3px] border-l-gold bg-lavender/45 p-7 md:p-9">
+          <figure className="surface mt-6 border-gold/50 bg-lavender/45 p-7 md:p-9">
             <blockquote lang={kuha.testimonials[0].lang}>
               <p className="font-heading text-xl leading-snug text-plum md:text-2xl">&ldquo;{kuha.testimonials[0].quote}&rdquo;</p>
             </blockquote>

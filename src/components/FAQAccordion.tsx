@@ -34,10 +34,10 @@ export function FAQAccordion({
                 onClick={() => setOpenItems((current) => ({ ...current, [index]: !isOpen }))}
               >
                 {item.q}
-                <span aria-hidden className="text-xl leading-none text-coral-deep">{isOpen ? "−" : "+"}</span>
+                <span aria-hidden className={`text-xl leading-none text-coral-deep transition-transform duration-300 ease-[var(--ease-out-quint)] ${isOpen ? "rotate-45" : ""}`}>+</span>
               </button>
             </Heading>
-            <div id={answerId} role="region" aria-labelledby={buttonId} hidden={!isOpen} className="type-card-body px-5 pb-5 text-muted">
+            <div id={answerId} role="region" aria-labelledby={buttonId} hidden={!isOpen} className="pop-in type-card-body px-5 pb-5 text-muted">
               <p>{item.a}</p>
             </div>
           </article>

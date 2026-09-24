@@ -84,28 +84,33 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-h1,
-h2,
-h3,
-h4 {
-  margin: 0;
-  font-family: var(--font-heading);
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: -0.04em;
-}
+/* Element resets live in @layer base so Tailwind spacing utilities (mt-4, ...)
+   on headings and paragraphs actually apply. Unlayered, these margin: 0 rules
+   beat every utility and headings sat flush against the text below them. */
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4 {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.04em;
+  }
 
-h1 {
-  font-weight: 800;
-  letter-spacing: -0.038em;
-}
+  h1 {
+    font-weight: 800;
+    letter-spacing: -0.038em;
+  }
 
-h3 {
-  letter-spacing: -0.025em;
-}
+  h3 {
+    letter-spacing: -0.025em;
+  }
 
-p {
-  margin: 0;
+  p {
+    margin: 0;
+  }
 }
 
 /* In @layer base so Tailwind colour utilities (text-muted, text-coral, ...) win
@@ -205,6 +210,7 @@ textarea {
   }
 }
 
+@layer components {
 .surface {
   border: 1px solid var(--border);
   border-radius: 14px;
@@ -266,6 +272,7 @@ summary:focus-visible {
   border-color: rgba(31, 16, 51, 0.2);
   background: #ffffff;
   color: var(--foreground);
+}
 }
 
 .section {
@@ -425,47 +432,293 @@ summary:focus-visible {
   min-height: 24px;
 }
 
+/* ------------------------------------------------------------------------
+   Motion system
+   One orchestrated entrance in the hero, scroll-linked reveals that only run
+   where the browser supports scroll timelines, and small feedback moments.
+   Every keyframe animates FROM a hidden state TO the element's resting style,
+   so with animations off (reduced motion, no support, headless renderers) the
+   content is simply there. Nothing waits on JavaScript to become visible.
+   ------------------------------------------------------------------------ */
+
+:root {
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* 1. Hero entrance. --d is the delay in ms, set inline per element. */
 .hero-reveal {
-  animation: heroFadeUp 620ms ease both;
+  animation: hero-rise 760ms var(--ease-out-expo) both;
+  animation-delay: calc(var(--d, 0) * 1ms);
 }
 
-.hero-reveal-delay-1 {
-  animation-delay: 110ms;
-}
-
-.hero-reveal-delay-2 {
-  animation-delay: 180ms;
-}
-
-@keyframes heroFadeUp {
+@keyframes hero-rise {
   from {
     opacity: 0;
-    transform: translateY(16px);
+    transform: translateY(22px);
+    filter: blur(6px);
+  }
+}
+
+/* The emphasized phrase gets a Golden Pulse underline that draws in once the
+   headline has landed. background-size works across wrapped lines. */
+.signal-underline {
+  background-image: linear-gradient(var(--gold), var(--gold));
+  background-repeat: no-repeat;
+  background-position: 0 94%;
+  background-size: 100% 0.11em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  animation: underline-draw 900ms var(--ease-out-quint) 700ms both;
+}
+
+@keyframes underline-draw {
+  from {
+    background-size: 0% 0.11em;
+  }
+}
+
+/* Portrait: the photo wipes up inside its frame and settles from a slight zoom. */
+.hero-photo {
+  animation: photo-wipe 1100ms var(--ease-out-expo) 260ms both;
+}
+
+.hero-photo img {
+  animation: photo-settle 1400ms var(--ease-out-expo) 260ms both;
+}
+
+@keyframes photo-wipe {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+}
+
+@keyframes photo-settle {
+  from {
+    transform: scale(1.08);
+  }
+}
+
+/* The Signal Ring draws itself arc by arc, always coral -> gold -> teal. Paths
+   use pathLength="1" so the dash maths is the same for every arc. */
+.ring-draw path {
+  stroke-dasharray: 1;
+  animation: ring-draw 560ms var(--ease-out-quint) both;
+}
+
+.ring-draw path:nth-child(1) {
+  animation-delay: calc(var(--ring-delay, 700) * 1ms);
+}
+
+.ring-draw path:nth-child(2) {
+  animation-delay: calc((var(--ring-delay, 700) + 220) * 1ms);
+}
+
+.ring-draw path:nth-child(3) {
+  animation-delay: calc((var(--ring-delay, 700) + 440) * 1ms);
+}
+
+@keyframes ring-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+/* 2. Micro-interactions. */
+.button:active {
+  transform: translateY(0) scale(0.97);
+  transition-duration: 90ms;
+}
+
+@media (hover: hover) {
+  .lift {
+    transition: translate 280ms var(--ease-out-quint), box-shadow 280ms var(--ease-out-quint), border-color 280ms var(--ease-out-quint);
   }
 
+  .lift:hover,
+  .lift:focus-within {
+    translate: 0 -4px;
+    box-shadow: var(--shadow-lift);
+    border-color: rgba(255, 93, 115, 0.45);
+  }
+}
+
+/* Arrow that nudges forward when its card or link is hovered. */
+.arrow-link::after {
+  content: "\2192";
+  display: inline-block;
+  margin-left: 0.4em;
+  transition: transform 240ms var(--ease-out-quint);
+}
+
+.arrow-link:hover::after,
+.group:hover .arrow-link::after {
+  transform: translateX(4px);
+}
+
+/* Menus and disclosures fade in when they appear instead of snapping. */
+.pop-in {
+  transition: opacity 220ms var(--ease-out-quint), transform 220ms var(--ease-out-quint);
+}
+
+@starting-style {
+  .pop-in {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+/* Icons redraw their strokes when the card around them is hovered. */
+@media (hover: hover) {
+  .group:hover .icon-draw :is(path, circle, rect) {
+    stroke-dasharray: 1;
+    animation: icon-redraw 700ms var(--ease-out-quint) both;
+  }
+}
+
+@keyframes icon-redraw {
+  from {
+    stroke-dashoffset: 1;
+  }
   to {
-    opacity: 1;
-    transform: translateY(0);
+    stroke-dashoffset: 0;
   }
 }
 
-/* SSR/crawler-safe reveal: visible by default; the hidden->visible transition
-   is armed only when JS is active (html.js set before first paint in layout). */
-.reveal {
-  opacity: 1;
-  transform: none;
+/* Praise ribbon: a slow, seamless loop of short client quotes and endorsements.
+   Pauses on hover; with reduced motion it becomes a static, wrapped list. */
+.praise-ribbon {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
 }
 
-.js .reveal {
-  opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 620ms cubic-bezier(0.22, 1, 0.36, 1), transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: opacity, transform;
+.praise-track {
+  display: flex;
+  width: max-content;
+  animation: praise-scroll 70s linear infinite;
 }
 
-.js .reveal.is-visible {
-  opacity: 1;
-  transform: translateY(0);
+.praise-ribbon:hover .praise-track {
+  animation-play-state: paused;
+}
+
+.praise-list {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.praise-list li {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.praise-list li::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  margin-inline: 2.5rem;
+  border-radius: 999px;
+  background: var(--teal);
+}
+
+@keyframes praise-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* 3. Scroll-linked motion, only where scroll timelines exist. Elsewhere the
+   classes below do nothing and the content is static. */
+.read-progress {
+  display: none;
+}
+
+@supports (animation-timeline: view()) {
+  /* Cards in a grid rise in as a list, each a beat after its neighbour. */
+  .stagger > * {
+    animation: rise-in var(--ease-out-quint) both;
+    animation-timeline: view();
+    animation-range: entry calc(4% + var(--i, 0) * 6%) cover calc(24% + var(--i, 0) * 4%);
+  }
+
+  .stagger > :nth-child(2) { --i: 1; }
+  .stagger > :nth-child(3) { --i: 2; }
+  .stagger > :nth-child(4) { --i: 3; }
+  .stagger > :nth-child(5) { --i: 4; }
+  .stagger > :nth-child(6) { --i: 5; }
+
+  @keyframes rise-in {
+    from {
+      opacity: 0;
+      transform: translateY(32px);
+    }
+  }
+
+  /* Timeline rows: the hairline draws left to right as each role scrolls in. */
+  .rule-draw > * {
+    border-top-color: transparent;
+    background: linear-gradient(var(--border), var(--border)) no-repeat top left / 100% 1px;
+    animation: rule-draw var(--ease-out-quint) both;
+    animation-timeline: view();
+    animation-range: entry 10% cover 32%;
+  }
+
+  @keyframes rule-draw {
+    from {
+      background-size: 0% 1px;
+      opacity: 0.2;
+    }
+  }
+
+  /* A ring that draws as its section scrolls into view (CTA band). */
+  .ring-on-view path {
+    stroke-dasharray: 1;
+    animation: ring-draw var(--ease-out-quint) both;
+    animation-timeline: view();
+  }
+
+  .ring-on-view path:nth-child(1) { animation-range: entry 20% cover 40%; }
+  .ring-on-view path:nth-child(2) { animation-range: entry 35% cover 50%; }
+  .ring-on-view path:nth-child(3) { animation-range: entry 50% cover 60%; }
+
+  /* The header picks up a soft shadow once the page scrolls under it. */
+  .site-header {
+    animation: header-lift linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 96px;
+  }
+
+  @keyframes header-lift {
+    to {
+      box-shadow: 0 12px 32px rgba(31, 16, 51, 0.09);
+    }
+  }
+
+  /* Reading progress on long-form pages, filled in Signal Ring order. */
+  .read-progress {
+    display: block;
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 60;
+    height: 3px;
+    pointer-events: none;
+    background: linear-gradient(90deg, var(--coral) 0 33.34%, var(--gold) 33.34% 66.67%, var(--teal) 66.67%);
+    animation: read-progress linear both;
+    animation-timeline: scroll(root);
+  }
+
+  @keyframes read-progress {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -478,14 +731,56 @@ summary:focus-visible {
     animation-iteration-count: 1 !important;
   }
 
-  .reveal,
-  .js .reveal {
-    opacity: 1;
-    transform: none;
+  /* Scroll-linked animations ignore duration, so switch them off outright.
+     Every one of them rests on its visible state. */
+  .stagger > *,
+  .rule-draw > *,
+  .ring-on-view path,
+  .hero-reveal,
+  .hero-photo,
+  .hero-photo img,
+  .signal-underline,
+  .ring-draw path {
+    animation: none !important;
   }
 
-  .hero-reveal {
-    animation: none;
+  .lift:hover,
+  .lift:focus-within {
+    translate: none;
+  }
+
+  .icon-draw :is(path, circle, rect) {
+    animation: none !important;
+  }
+
+  .praise-ribbon {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .praise-track {
+    animation: none !important;
+    width: auto;
+    justify-content: center;
+  }
+
+  .praise-list {
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 0.75rem;
+  }
+
+  .praise-list[aria-hidden] {
+    display: none;
+  }
+
+  .praise-list li {
+    white-space: normal;
+    text-align: center;
+  }
+
+  .praise-list li::after {
+    margin-inline: 1.25rem;
   }
 }
 
@@ -498,7 +793,13 @@ summary:focus-visible {
     padding-block: 4rem;
   }
 
-  .button {
-    width: 100%;
+}
+
+/* Full-width buttons on phones, layered so a w-auto utility can still opt out. */
+@layer components {
+  @media (max-width: 640px) {
+    .button {
+      width: 100%;
+    }
   }
 }

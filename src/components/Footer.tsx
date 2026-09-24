@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { BookCall } from "@/components/BookCall";
+import { Icon } from "@/components/Icon";
 import { brand, contactInfo, navLinks, ventures } from "@/content/site";
 import { primaryServices } from "@/content/services";
 
@@ -64,11 +65,15 @@ export function Footer() {
           <h2 className="footer-text font-bold tracking-normal text-cloud">Get in touch</h2>
           <ul className="footer-text mt-4 grid gap-2.5 font-medium text-lavender">
             <li>
-              <a href={`mailto:${contactInfo.email}`} className="transition-colors hover:text-coral">
+              <a href={`mailto:${contactInfo.email}`} className="gap-2 transition-colors hover:text-coral">
+                <Icon name="mail" className="size-4 text-gold" />
                 {contactInfo.email}
               </a>
             </li>
-            <li>{contactInfo.location}</li>
+            <li className="flex items-start gap-2">
+              <Icon name="pin" className="mt-0.5 size-4 text-gold" />
+              {contactInfo.location}
+            </li>
             <li>
               <Link href="/contact" className="font-semibold text-coral hover:text-gold">
                 Send a message

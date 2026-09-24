@@ -1,3 +1,5 @@
+import type { IconName } from "@/lib/icons";
+
 export const site = {
   name: "Jesel Cura",
   url: "https://www.jeselcura.me",
@@ -145,18 +147,22 @@ export const credibility = {
 
 export const audiences = [
   {
+    icon: "user" as IconName,
     title: "Founder-led teams",
     body: "For teams where customer follow-up, onboarding, and support still depend too much on the founder.",
   },
   {
+    icon: "headset" as IconName,
     title: "Lean CS and support teams",
     body: "For teams that need clearer ownership, reusable templates, and workflows that are easier to run.",
   },
   {
+    icon: "bag" as IconName,
     title: "Shopify and ecommerce operators",
     body: "For brands handling order issues, customer questions, returns, and post-purchase follow-up reactively.",
   },
   {
+    icon: "trend" as IconName,
     title: "SaaS teams preparing to scale",
     body: "For SaaS teams that need onboarding, CRM visibility, and lifecycle routines before more headcount.",
   },
@@ -177,18 +183,22 @@ export const outcomeMetrics: { label: string; value: string; story: string }[] =
 
 export const workStarts = [
   {
+    icon: "phone" as IconName,
     title: "Initial call",
     body: "Spend 30 to 45 minutes mapping what is happening in your customer operations and where the pressure is showing up.",
   },
   {
+    icon: "search" as IconName,
     title: "Audit",
     body: "Review the recurring onboarding, support, SOP, CRM, and handoff moments that slow the team down.",
   },
   {
+    icon: "layers" as IconName,
     title: "Design and prioritize",
     body: "Name the trigger, owner, next action, tools, and definition of done for the work that repeats.",
   },
   {
+    icon: "check-circle" as IconName,
     title: "Implement and adjust",
     body: "Create SOPs, templates, checklists, CRM views, and routines your team can maintain in the real workflow.",
   },
@@ -242,14 +252,17 @@ export const faqItems = [
 
 export const proofPoints = [
   {
+    icon: "eye" as IconName,
     title: "Recurring work becomes visible",
     body: "Customer status, handoffs, blockers, and next actions move out of memory and into lightweight systems the team can trust.",
   },
   {
+    icon: "repeat" as IconName,
     title: "Teams stop reinventing the same answer",
     body: "Support responses, onboarding steps, SOPs, and customer updates become easier to reuse without making the experience feel robotic.",
   },
   {
+    icon: "signal" as IconName,
     title: "Founders get cleaner operating signal",
     body: "The team can see what is slipping, what needs escalation, and where customer friction keeps repeating.",
   },

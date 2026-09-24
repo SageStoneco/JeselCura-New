@@ -2,6 +2,7 @@ import Link from "next/link";
 import { BookCall } from "@/components/BookCall";
 import { ContactForm } from "@/components/ContactForm";
 import { JsonLd } from "@/components/JsonLd";
+import { TestimonialPair } from "@/components/Testimonials";
 import { bookingCta, contactInfo, pageMetadata } from "@/content/site";
 import { createMetadata } from "@/lib/metadata";
 
@@ -37,8 +38,12 @@ export default function ContactPage() {
               <p><strong className="text-plum">LinkedIn:</strong> <a href={contactInfo.linkedin} className="prose-link">Connect with me</a></p>
               <p><strong className="text-plum">Location:</strong> {contactInfo.location}</p>
             </div>
+            <h2 className="type-card-title mt-8">What clients say</h2>
+            <div className="mt-4">
+              <TestimonialPair />
+            </div>
           </aside>
-          <div className="grid gap-4">
+          <div className="grid content-start gap-4">
             <h2 className="type-subsection-title">Or send a message</h2>
             <ContactForm email={contactInfo.email} />
           </div>

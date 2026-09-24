@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { CTA } from "@/components/CTA";
 import { JsonLd } from "@/components/JsonLd";
+import { ReadProgress } from "@/components/ReadProgress";
 import { caseStudies, getCaseStudy } from "@/content/case-studies";
 import { createMetadata } from "@/lib/metadata";
 
@@ -29,6 +30,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
 
   return (
     <>
+      <ReadProgress />
       <JsonLd variant="breadcrumb" breadcrumbs={[{ name: "Home", path: "/" }, { name: "Case Studies", path: "/case-studies" }, { name: study.title, path: `/case-studies/${study.slug}` }]} />
       <section className="section section-soft">
         <div className="container-shell max-w-4xl">
@@ -54,7 +56,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
           <article className="surface p-6"><h2 className="type-card-title">Lessons for similar teams</h2><ul className="marker-list type-card-body mt-4 grid gap-3 text-muted">{study.learnings.map((item) => <li key={item}>{item}</li>)}</ul></article>
           <article className="surface p-6"><h2 className="type-card-title">What was changed</h2><ul className="marker-list type-card-body mt-4 grid gap-3 text-muted">{study.changed.map((item) => <li key={item}>{item}</li>)}</ul></article>
           <article className="surface p-6"><h2 className="type-card-title">Deliverables</h2><ul className="marker-list type-card-body mt-4 grid gap-3 text-muted">{study.deliverables.map((item) => <li key={item}>{item}</li>)}</ul></article>
-          <article className="surface border-l-[3px] border-l-teal p-6"><h2 className="type-card-title">Outcome</h2><p className="type-card-body mt-4 text-muted">{study.outcome}</p></article>
+          <article className="surface border-teal/40 bg-teal/[0.07] p-6"><h2 className="type-card-title">Outcome</h2><p className="type-card-body mt-4 text-muted">{study.outcome}</p></article>
           <article className="surface p-6 lg:col-span-2"><h2 className="type-card-title">Related service and next step</h2><div className="mt-5 flex flex-wrap gap-3">{study.relatedLinks.map((link) => <Link key={link.href} href={link.href} className="button button-secondary">{link.label}</Link>)}<Link href="/operations-audit" className="button button-secondary">Start with a customer success operations audit</Link></div></article>
         </div>
       </section>
