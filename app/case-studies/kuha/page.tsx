@@ -210,6 +210,23 @@ export default function KuhaCaseStudyPage() {
             </p>
           )}
           {results.length > 0 ? <p className="type-fine mt-5 text-muted">{kuha.resultsSource}</p> : null}
+          <div className="mt-16"><h3 className="type-card-title">What hosts and guests say</h3></div>
+          <figure className="surface mt-6 border-l-[3px] border-l-gold bg-lavender/45 p-7 md:p-9">
+            <blockquote lang={kuha.testimonials[0].lang}>
+              <p className="font-heading text-xl leading-snug text-plum md:text-2xl">&ldquo;{kuha.testimonials[0].quote}&rdquo;</p>
+            </blockquote>
+            <figcaption className="mt-5 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-muted">{kuha.testimonials[0].author}</figcaption>
+          </figure>
+          <div className="mt-5 gap-5 md:columns-2 lg:columns-3">
+            {kuha.testimonials.slice(1).map((item) => (
+              <figure key={item.quote} className="surface mb-5 break-inside-avoid p-6">
+                <blockquote lang={item.lang}>
+                  <p className="type-card-body text-plum">&ldquo;{item.quote}&rdquo;</p>
+                </blockquote>
+                <figcaption className="mt-4 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-muted">{item.author}</figcaption>
+              </figure>
+            ))}
+          </div>
           <div className="mt-10 flex flex-wrap gap-3">
             <a href={kuha.url} {...external} className="button button-primary px-7">
               Visit Kuha

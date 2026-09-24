@@ -16,6 +16,13 @@ export type KuhaScreenshot = {
   height: number;
 };
 
+export type KuhaTestimonial = {
+  quote: string;
+  author: string;
+  /** Set for Taglish quotes so screen readers switch pronunciation. */
+  lang?: string;
+};
+
 export type KuhaResult = {
   label: string;
   /** null until a real number is supplied. Tiles with no value are not rendered. */
@@ -107,12 +114,47 @@ export const kuha = {
     ],
   },
   // TODO(jesel): replace each null with a real figure. Tiles stay hidden until they have a value.
-  // All-time figures from Kuha's payment dashboard, as of 24 September 2026.
-  // TODO(jesel): add events hosted and photos uploaded if you want usage alongside revenue.
+  // From Kuha's payment dashboard, as of 24 September 2026. Revenue is left off on purpose.
   results: [
-    { label: "Paid orders", value: "34", story: "From event hosts since sales opened." },
-    { label: "Revenue to date", value: "₱11,436", story: "An average of ₱681 per order, inside the ₱499 to ₱1,999 album pricing." },
-    { label: "Refunds", value: "0", story: "No refunds issued across all 34 orders." },
+    { label: "Paid bookings", value: "34", story: "Hosts who chose Kuha to collect the photos from their celebration." },
+    { label: "Refund-free", value: "100%", story: "Not one of the 34 bookings has been refunded." },
+    { label: "Apps guests install", value: "0", story: "Every guest uploads from the phone browser they already have." },
   ] as KuhaResult[],
-  resultsSource: "All-time figures from Kuha's payment dashboard, as of September 2026.",
+  resultsSource: "Booking figures as of September 2026.",
+  // Supplied by Jesel as real customer quotes. Em dashes swapped for plain punctuation (repo rule).
+  testimonials: [
+    {
+      quote: "Our photographer captured the big moments, but Kuha helped us see our wedding through our guests' eyes: the laughs at their tables, little candid moments, and photos we never knew were being taken. Those ended up being some of our favorites.",
+      author: "Newlywed Couple",
+    },
+    {
+      quote: "Kuha made collecting our wedding photos so easy. Our guests just scanned the QR code and uploaded their photos. No app, no account, no complicated instructions. We ended up with so many candid moments we would have otherwise missed.",
+      author: "Wedding Host",
+    },
+    {
+      quote: "What we loved most was how simple it was for everyone. Even our older relatives were able to scan the QR code and upload photos without needing to download anything. Super convenient!",
+      author: "Kuha User",
+    },
+    {
+      quote: "Before Kuha, I thought we'd have to message everyone after the event just to get their photos. Instead, everything was already in one gallery. It made reliving the celebration so much easier.",
+      author: "Event Host",
+    },
+    {
+      quote: "The live slideshow was such a fun addition to our event. Seeing everyone's photos appear throughout the celebration made the experience more interactive, and our guests really enjoyed it.",
+      author: "Wedding Host",
+    },
+    {
+      quote: "We loved having the invitation, RSVP tracking, and guest photos all connected in one place. It looked professional, was easy to share, and saved us so much time organizing everything.",
+      author: "Event Organizer",
+    },
+    {
+      quote: "Ang dali gamitin ng Kuha! We just shared the QR code and our guests started uploading right away. Hindi na namin kailangan mangulit after the event para makahingi ng pictures. Everything was already there.",
+      author: "Event Host",
+      lang: "fil",
+    },
+    {
+      quote: "Scan. Upload. Done. Our guests didn't need an app or an account, and we got all the candid photos from our event in one place. Kuha made it incredibly easy.",
+      author: "Kuha User",
+    },
+  ] as KuhaTestimonial[],
 } as const;
