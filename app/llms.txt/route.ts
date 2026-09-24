@@ -1,6 +1,7 @@
 import { blogPosts } from "@/content/blog";
 import { caseStudies } from "@/content/case-studies";
 import { services } from "@/content/services";
+import { kuha } from "@/content/kuha";
 import { canonicalRoutes } from "@/content/routes";
 import { pageMetadata, site } from "@/content/site";
 
@@ -23,6 +24,8 @@ function describe(route: string): string | undefined {
 
   const study = caseStudies.find((entry) => `/case-studies/${entry.slug}` === route);
   if (study) return study.metadataDescription ?? study.excerpt;
+
+  if (route === kuha.path) return kuha.metadataDescription;
 
   return undefined;
 }

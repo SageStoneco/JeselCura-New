@@ -24,6 +24,7 @@ export const canonicalRoutes = [
   "/blog/shopify-customer-support-workflow-checklist",
   "/case-studies/saas-onboarding-workflow-case-study",
   "/case-studies/shopify-support-operations-case-study",
+  "/case-studies/kuha",
 ] as const;
 
 export type CanonicalRoute = (typeof canonicalRoutes)[number];
