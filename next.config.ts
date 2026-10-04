@@ -16,11 +16,11 @@ const SPOTIFY_EMBED_HOST = "https://open.spotify.com";
 
 const contentSecurityPolicy = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline' ${CAL_EMBED_HOST}`,
+  `script-src 'self' 'unsafe-inline' ${CAL_EMBED_HOST} https://www.googletagmanager.com`,
   "style-src 'self' 'unsafe-inline'",
   "font-src 'self'",
-  "img-src 'self' data: blob: https://www.jeselcura.me",
-  `connect-src 'self' ${CAL_EMBED_HOST} ${CAL_BOOKING_HOST}`,
+  "img-src 'self' data: blob: https://www.jeselcura.me https://*.google-analytics.com https://www.googletagmanager.com",
+  `connect-src 'self' ${CAL_EMBED_HOST} ${CAL_BOOKING_HOST} https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com`,
   `frame-src ${CAL_EMBED_HOST} ${CAL_BOOKING_HOST} ${SPOTIFY_EMBED_HOST}`,
   "frame-ancestors 'self'",
   "base-uri 'self'",
