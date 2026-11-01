@@ -1,5 +1,16 @@
 # Week 3–4 SEO Content Publishing Plan
 
+## Current status (2026-11-01)
+
+The case-studies hub, both planned case studies, and the two article topics are
+implemented. The SaaS article's current canonical path is
+`/blog/improve-saas-customer-onboarding`; use the route source for current slugs.
+All 27 current sitemap routes returned HTTP 200 in the production route check.
+Search Console submission and indexing status remain unverified.
+
+This document preserves the original content brief. Sitemap and robots are now
+App Router routes; do not add static files that shadow them.
+
 ## Week 3: Case studies
 
 ### Case Studies hub
@@ -49,7 +60,7 @@ Example BlogPosting JSON-LD:
 2. Check title tags and meta descriptions against character limits.
 3. Confirm canonical tags point to the final public URLs.
 4. Add contextual internal links from service pages, blog posts, case studies, FAQ, and homepage sections.
-5. Update `public/sitemap.xml` with all new URLs.
+5. Add new canonical URLs to `src/content/routes.ts`; `app/sitemap.ts` generates the sitemap.
 6. Submit the sitemap in Google Search Console.
 7. Inspect each new URL in Google Search Console.
 8. Request indexing where appropriate.

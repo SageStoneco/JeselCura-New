@@ -4,6 +4,19 @@ Date: 2026-07-13
 Reference for inspiration (structure/trust patterns only, not content): revaya.com
 Scope: jeselcura.me (Next.js App Router site, post brand-kit rebrand)
 
+## Current status (2026-11-01)
+
+This July audit is retained as a historical assessment, not the current backlog.
+The latest homepage renders the trust strip and supplied Upwork testimonials,
+uses a consolidated benefits section, and includes a personal introduction.
+The footer links Experience and FAQ. Kuha's case study includes real screenshots,
+results, and customer quotes. The podcast page and homepage band are also live.
+The claims below that testimonials are absent, TrustStrip is unused, or
+Experience is orphaned describe the July snapshot and are superseded.
+
+Current verification and outstanding external checks are tracked in
+[SEO strategy](seo-strategy-2026.md#remaining-verification).
+
 ## Method
 
 Compared the current site's page structure, conversion flow, and trust signals
