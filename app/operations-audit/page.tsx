@@ -3,7 +3,7 @@ import { BookCall } from "@/components/BookCall";
 import { CTA } from "@/components/CTA";
 import { FAQAccordion } from "@/components/FAQAccordion";
 import { JsonLd } from "@/components/JsonLd";
-import { pageMetadata } from "@/content/site";
+import { auditOffer, pageMetadata } from "@/content/site";
 import { createMetadata } from "@/lib/metadata";
 import { Emph, GlancePanel, PageHero } from "@/components/PageHero";
 
@@ -11,7 +11,15 @@ export const metadata = createMetadata(pageMetadata.operationsAudit);
 
 const auditFaq = [
   { q: "What is included in the audit?", a: "The audit reviews onboarding, lifecycle stages, CRM visibility, support routing, escalation paths, handoffs, SOP quality, reporting routines, role ownership, tool gaps, and founder dependency, then turns the findings into prioritized recommendations." },
-  { q: "How long does the audit take?", a: "Most customer success operations audits are scoped as a focused diagnostic engagement. Timing depends on the number of workflows, tools, and stakeholders involved, and is confirmed after discovery." },
+  {
+    q: "How long does the audit take?",
+    a: auditOffer.duration
+      ? `The standard audit runs ${auditOffer.duration}, from kickoff to the roadmap handover. Larger teams with many tools or stakeholders may need longer, and that is agreed before work starts.`
+      : "Most customer success operations audits are scoped as a focused diagnostic engagement. Timing depends on the number of workflows, tools, and stakeholders involved, and is confirmed after discovery.",
+  },
+  ...(auditOffer.fee
+    ? [{ q: "How much does the audit cost?", a: `The audit is a fixed fee${auditOffer.feeFrom ? " starting at" : " of"} ${auditOffer.fee}, agreed in writing before work starts. If you continue into implementation, that is scoped separately.` }]
+    : []),
   { q: "What systems can you review?", a: "I can review the systems your team already uses for CRM records, support inboxes, ticket routing, ecommerce operations, documentation, customer communication, reporting, and remote team coordination." },
   { q: "Do you also implement the recommendations?", a: "Yes. The audit can stand alone as a roadmap, or it can lead into implementation support for SOPs, CRM cleanup, onboarding workflows, templates, reporting routines, and support operations." },
   { q: "Is the audit suitable for a small team?", a: "Yes. The audit is designed for lean teams that need clearer ownership and repeatable customer operations before adding more headcount or software." },
@@ -31,7 +39,7 @@ const sections = [
 export default function OperationsAuditPage() {
   return (
     <>
-      <JsonLd variant="service" path="/operations-audit" title="Customer Success Operations Audit for SaaS & Ecommerce" description={pageMetadata.operationsAudit.description} faqItems={auditFaq} breadcrumbs={[{ name: "Home", path: "/" }, { name: "Operations Audit", path: "/operations-audit" }]} />
+      <JsonLd variant="service" path="/operations-audit" priceUsd={auditOffer.priceUsd} title="Customer Success Operations Audit for SaaS & Ecommerce" description={pageMetadata.operationsAudit.description} faqItems={auditFaq} breadcrumbs={[{ name: "Home", path: "/" }, { name: "Operations Audit", path: "/operations-audit" }]} />
       <PageHero
         eyebrow="Customer success operations audit"
         title={<>Customer Success <Emph>Operations Audit</Emph> for SaaS, Shopify &amp; Ecommerce Teams</>}
@@ -39,13 +47,21 @@ export default function OperationsAuditPage() {
         actions={
           <>
             <BookCall location="operations-audit-hero" />
-            <Link href="/contact" className="button button-secondary">Send a message instead</Link>
+            <Link href="/health-check" className="button button-secondary">Take the free Health Check first</Link>
           </>
         }
         aside={
           <GlancePanel
-            label="How the audit runs"
-            items={auditSteps.map((step) => ({ title: step }))}
+            label="The audit at a glance"
+            numbered={false}
+            items={[
+              ...(auditOffer.duration ? [{ title: auditOffer.duration, body: "Kickoff to roadmap handover" }] : []),
+              ...(auditOffer.fee ? [{ title: `${auditOffer.feeFrom ? "From " : ""}${auditOffer.fee}`, body: "Fixed fee, agreed before work starts" }] : []),
+              { title: "30-, 60-, and 90-day roadmap", body: "Prioritized fixes with an owner for each" },
+              { title: "Workflow map and risk matrix", body: "How customer work moves today and what to fix first" },
+              { title: "Remote, across time zones", body: "Walkthroughs, tool access, and async input" },
+              { title: "Stands alone or leads into implementation", body: "No obligation to continue" },
+            ]}
           />
         }
       />

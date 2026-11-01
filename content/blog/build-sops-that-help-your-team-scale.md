@@ -4,7 +4,7 @@ category: "SOPs and process improvement"
 tags: [SOPs, Documentation, Scaling teams]
 date: 2026-07-05
 readTime: "7 min read"
-excerpt: "A practical guide to building SOPs for scaling teams without creating documentation nobody uses."
+excerpt: "How to build SOPs for a scaling team: pick the workflows that repeat, write them the way the work really happens, and keep them current so people use them."
 related:
   - "Explore SOP consulting | /sop-consulting"
   - "Compare services | /services"

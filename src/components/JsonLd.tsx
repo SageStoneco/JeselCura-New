@@ -9,12 +9,14 @@ type FaqItem = { q: string; a: string };
 type Crumb = { name: string; path: string };
 
 type JsonLdProps = {
-  variant?: "home" | "faq" | "caseStudies" | "contact" | "service" | "breadcrumb" | "about" | "services" | "blog" | "experience" | "creativeWork";
+  variant?: "home" | "faq" | "caseStudies" | "contact" | "service" | "breadcrumb" | "about" | "services" | "blog" | "experience" | "creativeWork" | "article";
   path?: string;
   title?: string;
   description?: string;
   faqItems?: FaqItem[];
   breadcrumbs?: Crumb[];
+  /** Service price for schema.org offers, when the price is public. */
+  priceUsd?: number;
 };
 
 const organization = {
@@ -115,7 +117,7 @@ function breadcrumbSchema(crumbs: Crumb[]) {
   };
 }
 
-export function JsonLd({ variant = "home", path, title, description, faqItems, breadcrumbs }: JsonLdProps) {
+export function JsonLd({ variant = "home", path, title, description, faqItems, breadcrumbs, priceUsd }: JsonLdProps) {
   const pagePath = breadcrumbs?.at(-1)?.path ?? path ?? "/";
   const graph: object[] = [website, organization, person, sagestone, professionalService, webPageSchema(pagePath, title)];
 
@@ -158,6 +160,7 @@ export function JsonLd({ variant = "home", path, title, description, faqItems, b
       provider: { "@id": `${site.url}/#professional-service` },
       areaServed: "Worldwide",
       serviceType: title,
+      ...(priceUsd ? { offers: { "@type": "Offer", price: priceUsd, priceCurrency: "USD", url: absoluteUrl(pagePath) } } : {}),
     });
     if (faqItems?.length) graph.push(faqSchema(faqItems));
   }
@@ -250,6 +253,22 @@ export function JsonLd({ variant = "home", path, title, description, faqItems, b
         creator: { "@id": `${site.url}/#person` },
         offers: { "@type": "AggregateOffer", priceCurrency: "PHP", lowPrice: 0, highPrice: 1999 },
       },
+    });
+  }
+  if (variant === "article") {
+    // Client case studies: an Article written by Jesel about one engagement.
+    graph.push({
+      "@type": "Article",
+      "@id": `${absoluteUrl(pagePath)}#article`,
+      headline: title,
+      description,
+      url: absoluteUrl(pagePath),
+      inLanguage: "en",
+      image: absoluteUrl(`/og?title=${encodeURIComponent(title ?? site.name)}`),
+      author: { "@type": "Person", "@id": `${site.url}/#person`, name: contactInfo.name },
+      publisher: { "@id": `${site.url}/#organization` },
+      mainEntityOfPage: { "@id": `${absoluteUrl(pagePath)}#webpage` },
+      about: { "@id": `${site.url}/#professional-service` },
     });
   }
   if (breadcrumbs?.length) graph.push(breadcrumbSchema(breadcrumbs));

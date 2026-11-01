@@ -6,7 +6,6 @@ import { Hero } from "@/components/Hero";
 import { Icon } from "@/components/Icon";
 import { JsonLd } from "@/components/JsonLd";
 import { KuhaCard } from "@/components/KuhaCard";
-import { PodcastBand } from "@/components/PodcastBand";
 import { SectionReveal } from "@/components/SectionReveal";
 import { ServiceCard } from "@/components/ServiceCard";
 import { Testimonials } from "@/components/Testimonials";
@@ -103,7 +102,6 @@ export default function HomePage() {
             </Link>
           </div>
           <div className="stagger mt-10 grid gap-5 md:grid-cols-2">
-            <KuhaCard />
             {caseStudies.map((study) => (
               <article key={study.slug} className="surface lift group p-7">
                 <p className="eyebrow">{study.category}</p>
@@ -115,15 +113,19 @@ export default function HomePage() {
                 </Link>
               </article>
             ))}
+            {/* Client work first. Kuha is a founder project, and its album
+                pricing read as a consulting rate when it led this grid. */}
+            <KuhaCard showPricing={false} />
           </div>
         </div>
       </section>
 
-      <Testimonials />
-
+      {/* Seniority before reviews: the operating roles frame the earlier
+          freelance feedback instead of the other way round. The podcast band
+          moved to /about and the footer so the homepage stays on one offer. */}
       <TrackRecord />
 
-      <PodcastBand />
+      <Testimonials />
 
       <section className="section section-soft">
         <div className="container-shell grid gap-10 lg:grid-cols-[0.85fr_1.15fr]">

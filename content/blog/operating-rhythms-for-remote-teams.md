@@ -4,7 +4,7 @@ category: "Remote team leadership"
 tags: [Remote teams, Operating rhythm, Visibility]
 date: 2026-07-05
 readTime: "7 min read"
-excerpt: "How remote teams can use operating rhythms to clarify ownership, follow-ups, customer work, and weekly priorities."
+excerpt: "How remote teams use operating rhythms, weekly check-ins, and shared trackers to clarify ownership, follow-ups, and customer priorities across time zones."
 related:
   - "Review operations audit | /operations-audit"
   - "Improve support operations | /support-operations-consulting"

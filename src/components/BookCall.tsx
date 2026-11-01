@@ -1,6 +1,6 @@
 "use client";
 
-import { track } from "@vercel/analytics";
+import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 import { requestBooking } from "@/lib/booking-dialog";
 import { bookingCta, contactInfo } from "@/content/site";
@@ -35,7 +35,7 @@ export function BookCall({
       href={contactInfo.calendar}
       data-book-cta=""
       onClick={(event) => {
-        track("book_call_click", { location });
+        trackEvent("book_call_click", { location });
         // Let modified clicks (new tab, new window, download) behave normally.
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
         if (requestBooking(location, event.currentTarget)) event.preventDefault();

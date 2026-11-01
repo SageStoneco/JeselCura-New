@@ -488,11 +488,14 @@ summary:focus-visible {
   animation-delay: calc(var(--d, 0) * 1ms);
 }
 
+/* Starts faint, not invisible, and without blur. Chrome does not count text at
+   opacity 0 as painted, so the old keyframe held the LCP (the headline) back
+   until the animation ended, and a blur filter on large type is costly on
+   mobile GPUs. The rise still reads; the headline now paints on first frame. */
 @keyframes hero-rise {
   from {
-    opacity: 0;
-    transform: translateY(22px);
-    filter: blur(6px);
+    opacity: 0.18;
+    transform: translateY(18px);
   }
 }
 

@@ -14,6 +14,14 @@ export type CaseStudy = {
    *  so both case studies advertised the same four outputs. */
   deliverables: string[];
   relatedLinks: { label: string; href: string }[];
+  /**
+   * Before/after numbers for the results strip. Leave empty until the figures
+   * are confirmed with the client (PRODUCT.md: never invent numbers). Ranges
+   * and approximations are fine ("~14 days"); anonymized is fine.
+   */
+  metrics?: { label: string; before: string; after: string; note?: string }[];
+  /** ISO date the engagement wrapped, used for Article schema. */
+  datePublished?: string;
 };
 
 export const caseStudies: CaseStudy[] = [

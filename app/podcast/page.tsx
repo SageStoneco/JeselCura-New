@@ -61,7 +61,7 @@ export default function PodcastPage() {
             <p className="pod-serif mt-5 text-[clamp(1.6rem,1.3rem+1vw,2.2rem)] leading-tight text-pod-foam">{podcast.tagline}</p>
             <p className="type-body-lg mt-5 max-w-[56ch] text-pod-pearl/90">{podcast.description}</p>
             <div className="mt-7 max-w-sm">
-              <p className="font-mono text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-pod-pearl/85">Adulting in progress&hellip;</p>
+              <p className="font-mono text-[0.75rem] font-semibold uppercase tracking-[0.18em] text-pod-pearl/85">Adulting in progress&hellip;</p>
               <div className="mt-2 flex items-center gap-3">
                 <span className="pod-progress flex-1 text-pod-pearl" role="presentation"><span style={{ width: "63%" }} /></span>
                 <span className="pod-display text-xl">63%</span>
@@ -126,7 +126,7 @@ export default function PodcastPage() {
               <li key={topic.title} className={`flex flex-col justify-between gap-10 rounded-[22px] p-7 ${topicTones[index % topicTones.length]}`}>
                 <div className="flex items-start justify-between gap-3">
                   <span className="pod-display text-5xl">{String(index + 1).padStart(2, "0")}</span>
-                  <span className="rounded-full bg-white/30 px-3 py-1 font-mono text-[0.65rem] font-semibold uppercase tracking-[0.14em]">{topic.pillar}</span>
+                  <span className="rounded-full bg-white/30 px-3 py-1 font-mono text-[0.75rem] font-semibold uppercase tracking-[0.14em]">{topic.pillar}</span>
                 </div>
                 <div>
                   <h3 className="font-sans text-xl font-bold tracking-tight">{topic.title}</h3>

@@ -34,7 +34,7 @@ export function PodcastBand() {
             </p>
             <p className="pod-serif mt-4 text-[1.6rem] leading-tight text-pod-foam">{podcast.tagline}</p>
             <div className="mt-7 max-w-sm">
-              <p className="font-mono text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-pod-pearl/85">Adulting in progress&hellip;</p>
+              <p className="font-mono text-[0.75rem] font-semibold uppercase tracking-[0.18em] text-pod-pearl/85">Adulting in progress&hellip;</p>
               <div className="mt-2 flex items-center gap-3">
                 <span className="pod-progress flex-1 text-pod-pearl" role="presentation"><span style={{ width: "63%" }} /></span>
                 <span className="pod-display text-xl">63%</span>

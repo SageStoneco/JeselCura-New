@@ -1,6 +1,6 @@
 import { Eyebrow } from "@/components/Eyebrow";
 import { Stars } from "@/components/Icon";
-import { endorsements, featuredTestimonial, shortPraise, testimonials, testimonialsSource, upworkProfile, type Testimonial } from "@/content/testimonials";
+import { endorsements, featuredTestimonial, operatorTestimonials, shortPraise, testimonials, testimonialsSource, upworkProfile, type Testimonial } from "@/content/testimonials";
 
 function Caption({ item }: { item: Testimonial }) {
   return (
@@ -40,7 +40,28 @@ export function Testimonials() {
           </p>
         </div>
 
-        <div className="mt-12 grid gap-6 lg:grid-cols-[1.2fr_1fr] lg:items-start">
+        {operatorTestimonials.length ? (
+          <div className="stagger mt-12 grid gap-6 md:grid-cols-2">
+            {operatorTestimonials.map((item) => (
+              <figure key={item.name} className="rounded-[18px] border border-white/12 bg-white/[0.06] p-7 md:p-9">
+                <blockquote>
+                  <p className="font-heading text-[clamp(1.15rem,1rem+0.6vw,1.5rem)] leading-snug text-cloud">&ldquo;{item.quote}&rdquo;</p>
+                </blockquote>
+                {item.outcome ? <p className="mt-4 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-gold">{item.outcome}</p> : null}
+                <figcaption className="mt-5 text-lavender">
+                  <span className="font-semibold text-cloud">{item.name}</span>
+                  <span className="block text-sm">{item.title}, {item.company}</span>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        ) : null}
+
+        {operatorTestimonials.length ? (
+          <h3 className="mt-14 font-mono text-sm font-semibold uppercase tracking-[0.14em] text-gold">Earlier freelance reviews</h3>
+        ) : null}
+
+        <div className={operatorTestimonials.length ? "mt-6 grid gap-6 lg:grid-cols-[1.2fr_1fr] lg:items-start" : "mt-12 grid gap-6 lg:grid-cols-[1.2fr_1fr] lg:items-start"}>
           <figure className="relative rounded-[18px] border border-white/12 bg-white/[0.04] p-7 md:p-10">
             <span aria-hidden className="block font-heading text-7xl leading-[0.6] text-gold">&ldquo;</span>
             <blockquote className="mt-4">

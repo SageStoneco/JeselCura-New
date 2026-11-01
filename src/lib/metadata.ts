@@ -15,12 +15,16 @@ export function createMetadata({
   title,
   description,
   path = "/",
-  image = site.defaultImage,
+  image,
   type = "website",
   noindex = false,
 }: MetadataInput): Metadata {
   const url = absoluteUrl(path);
-  const imageUrl = absoluteUrl(image);
+  /* The homepage keeps the designed og-image.png; every other page gets its own
+     title card from /og so shares are distinguishable in a feed. */
+  const imageUrl = absoluteUrl(
+    image ?? (path === "/" ? site.defaultImage : `/og?title=${encodeURIComponent(title)}`),
+  );
 
   return {
     title,

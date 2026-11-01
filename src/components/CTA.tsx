@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { BookCall } from "@/components/BookCall";
 import { Eyebrow } from "@/components/Eyebrow";
 import { SignalRing } from "@/components/SignalRing";
@@ -18,6 +19,13 @@ export function CTA({
           <Eyebrow className="text-gold">Next step</Eyebrow>
           <h2 className="type-section-title-compact mt-3 max-w-3xl">{title}</h2>
           <p className="type-body-lg mt-5 max-w-2xl text-lavender">{description}</p>
+          {/* A lower-commitment path for visitors not ready to talk yet. */}
+          <p className="type-card-body mt-4 text-lavender">
+            Not ready for a call?{" "}
+            <Link href="/health-check" className="font-semibold text-cloud underline decoration-coral decoration-2 underline-offset-4 hover:text-gold">
+              Take the 3-minute Ops Health Check
+            </Link>
+          </p>
         </div>
         <BookCall location={location} variant="invert" className="justify-self-start px-7 lg:justify-self-end" />
         {/* The Signal Ring draws itself, arc by arc, as the closing band scrolls in. */}

@@ -15,13 +15,20 @@ const CAL_BOOKING_HOST = "https://cal.com";
    inside that frame under Spotify's own policy. */
 const SPOTIFY_EMBED_HOST = "https://open.spotify.com";
 
+/* Ad pixels are opt-in. The LinkedIn Insight Tag loads from snap.licdn.com and
+   reports to px.ads.linkedin.com; both are allowed only when the partner ID is
+   configured, so an unused ad platform never widens the policy. */
+const LINKEDIN = process.env.NEXT_PUBLIC_LINKEDIN_PARTNER_ID
+  ? { script: " https://snap.licdn.com", img: " https://px.ads.linkedin.com", connect: " https://px.ads.linkedin.com" }
+  : { script: "", img: "", connect: "" };
+
 const contentSecurityPolicy = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline' ${CAL_EMBED_HOST} https://www.googletagmanager.com`,
+  `script-src 'self' 'unsafe-inline' ${CAL_EMBED_HOST} https://www.googletagmanager.com${LINKEDIN.script}`,
   "style-src 'self' 'unsafe-inline'",
   "font-src 'self'",
-  "img-src 'self' data: blob: https://www.jeselcura.me https://*.google-analytics.com https://www.googletagmanager.com",
-  `connect-src 'self' ${CAL_EMBED_HOST} ${CAL_BOOKING_HOST} https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com`,
+  `img-src 'self' data: blob: https://www.jeselcura.me https://*.google-analytics.com https://www.googletagmanager.com${LINKEDIN.img}`,
+  `connect-src 'self' ${CAL_EMBED_HOST} ${CAL_BOOKING_HOST} https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com${LINKEDIN.connect}`,
   `frame-src ${CAL_EMBED_HOST} ${CAL_BOOKING_HOST} ${SPOTIFY_EMBED_HOST}`,
   "frame-ancestors 'self'",
   "base-uri 'self'",
