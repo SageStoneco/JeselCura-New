@@ -40,12 +40,15 @@ export function PodcastBand() {
                 <span className="pod-display text-xl">63%</span>
               </div>
             </div>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <div className="mt-8 flex flex-col flex-wrap gap-3 sm:flex-row">
               <Link href="/podcast" className="pod-button bg-pod-mango text-pod-sea">
                 Explore the show
               </Link>
-              <a href={podcast.url} target="_blank" rel="noopener" className="pod-button border border-pod-pearl/40 text-pod-pearl hover:bg-white/10">
+              <a href="/spotify" target="_blank" rel="noopener" className="pod-button border border-pod-pearl/40 text-pod-pearl hover:bg-white/10">
                 Listen on Spotify
+              </a>
+              <a href="/apple" target="_blank" rel="noopener" className="pod-button border border-pod-pearl/40 text-pod-pearl hover:bg-white/10">
+                Apple Podcasts
               </a>
             </div>
           </div>
