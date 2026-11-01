@@ -7,7 +7,6 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { BookCall } from "@/components/BookCall";
 import { Icon } from "@/components/Icon";
 import { SignalRing } from "@/components/SignalRing";
-import { Wordmark } from "@/components/Wordmark";
 import { brand, contactInfo, navLinks } from "@/content/site";
 import { primaryServices, services } from "@/content/services";
 
@@ -86,7 +85,7 @@ export function Header() {
     <header className="site-header sticky top-0 z-50 border-b border-[var(--border)] bg-cloud">
       <div className="container-shell flex min-h-16 items-center justify-between gap-4 py-2">
         <Link href="/" aria-label="Jesel Cura home" className="flex min-h-12 shrink-0 items-center">
-          <Wordmark tone="dark" />
+          <Image src={brand.wordmarkPlumCompact} alt="Jesel Cura logo" width={507} height={98} priority unoptimized className="h-10 w-auto object-contain sm:h-11" />
         </Link>
 
         <nav className="site-nav hidden items-center gap-7 lg:flex" aria-label="Primary navigation">
