@@ -23,7 +23,7 @@ export default function NotFound() {
         <div>
           <p className="eyebrow">Page not found</p>
           <h1 className="type-page-title mt-4 text-plum">
-            This page is <span className="signal-underline text-coral-deep">not available</span>
+            This page is <span className="serif-accent text-coral-deep">not available</span>
           </h1>
           <p className="type-body-lg mt-5 text-muted">
             The page may have moved, or the route may no longer be published. These are the places most people are looking for:

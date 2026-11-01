@@ -1,60 +1,68 @@
 @import "tailwindcss";
 
 @theme {
-  /* JeselCura brand kit - Fraunces display, Inter body, IBM Plex Mono utility */
+  /* JeselCura brand kit "Moonlit Tide": Bricolage Grotesque display (condensed caps),
+     Instrument Serif italic accent, Inter body, IBM Plex Mono data voice. */
   --font-sans: var(--font-inter), "Plus Jakarta Sans", system-ui, sans-serif;
-  --font-heading: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  --font-heading: var(--font-display), "Arial Narrow", system-ui, sans-serif;
+  --font-serif: var(--font-serif-accent), Georgia, "Times New Roman", serif;
   --font-mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Brand palette - six colors, each with a job */
-  --color-plum: #1f1033;      /* Ink Plum - dark ground, headlines, footer */
-  --color-coral: #ff5d73;     /* Signal Coral - CTAs, links, ring lead */
-  --color-gold: #ffb627;      /* Golden Pulse - highlights, tags, hover */
-  --color-teal: #00b8a9;      /* Teal Clarity - data points, success */
-  --color-cloud: #fbf9ff;     /* Cloud White - light ground */
-  --color-lavender: #e8e1f5;  /* Soft Lavender - section tint, card surface */
-  --color-muted: #574f63;     /* plum-tinted muted text, AA on Cloud White */
+  /* Moonlit Tide palette, each colour with one job. The legacy names (plum,
+     cloud, lavender, gold, teal) are kept as aliases so every existing class
+     picks up the new palette; prefer the new names in new code. */
+  --color-sea: #0f2c4c;       /* Deep Sea - dark ground, headlines, footer (the achiever) */
+  --color-tide: #1b3f66;      /* Tide - raised surfaces on Deep Sea */
+  --color-coral: #ff6b57;     /* Sunset Coral - the one action colour: CTAs, links (outgoing) */
+  --color-mango: #ffb627;     /* Mango - highlights, tags, hover (jolly) */
+  --color-foam: #7fd6c2;      /* Seafoam - stickers, data, success (adventurous) */
+  --color-pearl: #f7f2e8;     /* Moon Pearl - light ground (Cancer's moon, home) */
+  --color-sand: #eee6d6;      /* Sand - section tint, card surface */
+  --color-muted: #4a5e78;     /* blue-slate muted text, 6:1 on Moon Pearl */
 
-  /* Signal Coral darkened until white text clears WCAG AA (4.5:1). The brand
-     coral stays the fill wherever the label can be Ink Plum; this is the
-     variant for coral-on-white-text surfaces. */
-  --color-coral-deep: #d62f49;
+  --color-plum: var(--color-sea);
+  --color-gold: var(--color-mango);
+  --color-teal: var(--color-foam);
+  --color-cloud: var(--color-pearl);
+  --color-lavender: var(--color-sand);
 
-  /* Teal Clarity is a marking colour: #00B8A9 as text on Cloud White is only
-     2.38:1. This is the variant for teal *type* (4.95:1). */
-  --color-teal-deep: #007b6f;
+  /* Sunset Coral is only 2.8:1 on Moon Pearl, so coral *type* uses this deeper
+     variant (5.3:1). The brand coral stays the fill wherever the label is Deep Sea. */
+  --color-coral-deep: #b8361f;
 
-  /* Podcast sub-brand: "Moonlit Tide" (The Young & Adulting Podcast).
-     Scoped by convention to `.pod` areas only - see DESIGN.md, Podcast. */
-  --color-pod-sea: #0f2c4c;    /* Deep Sea - podcast ground */
-  --color-pod-tide: #1b3f66;   /* Tide - raised surfaces on Deep Sea */
-  --color-pod-coral: #ff6b57;  /* Sunset Coral - podcast accent */
-  --color-pod-mango: #ffb627;  /* Mango - same hex as Golden Pulse */
-  --color-pod-foam: #7fd6c2;   /* Seafoam - stickers, labels */
-  --color-pod-pearl: #f7f2e8;  /* Moon Pearl - text on Deep Sea */
+  /* Seafoam as type on Moon Pearl would fail contrast; this is the type variant (4.9:1). */
+  --color-teal-deep: #1e7565;
+
+  /* Podcast tokens kept for existing .pod areas; same palette as above. */
+  --color-pod-sea: var(--color-sea);
+  --color-pod-tide: var(--color-tide);
+  --color-pod-coral: var(--color-coral);
+  --color-pod-mango: var(--color-mango);
+  --color-pod-foam: var(--color-foam);
+  --color-pod-pearl: var(--color-pearl);
 }
 
 :root {
   color-scheme: light;
-  --background: #fbf9ff;
-  --foreground: #1f1033;
-  --card: #ffffff;
-  --muted: #574f63;
-  --border: rgba(31, 16, 51, 0.14);
-  --plum: #1f1033;
-  --coral: #ff5d73;
-  --coral-deep: #d62f49;
-  --teal: #00b8a9;
-  --teal-deep: #007b6f;
-  --lavender: #e8e1f5;
-  --cloud: #fbf9ff;
+  --background: #f7f2e8;
+  --foreground: #0f2c4c;
+  --card: #fffdf8;
+  --muted: #4a5e78;
+  --border: rgba(15, 44, 76, 0.14);
+  --plum: #0f2c4c;
+  --coral: #ff6b57;
+  --coral-deep: #b8361f;
+  --teal: #7fd6c2;
+  --teal-deep: #1e7565;
+  --lavender: #eee6d6;
+  --cloud: #f7f2e8;
   --gold: #ffb627;
-  --shadow-soft: 0 22px 65px rgba(31, 16, 51, 0.1);
-  --shadow-lift: 0 30px 90px rgba(31, 16, 51, 0.14);
-  --text-hero: clamp(2.5rem, calc(1.75rem + 3.2vw), 4.25rem);
-  --text-page-title: clamp(2.15rem, calc(1.5rem + 2.2vw), 3.2rem);
-  --text-section-title: clamp(2.15rem, calc(1.45rem + 2.1vw), 3rem);
-  --text-section-title-compact: clamp(1.9rem, calc(1.4rem + 1.8vw), 2.65rem);
+  --shadow-soft: 0 22px 65px rgba(15, 44, 76, 0.1);
+  --shadow-lift: 0 30px 90px rgba(15, 44, 76, 0.16);
+  --text-hero: clamp(3.4rem, calc(1.9rem + 5.6vw), 7.25rem);
+  --text-page-title: clamp(2.9rem, calc(1.8rem + 3.9vw), 5.25rem);
+  --text-section-title: clamp(2.6rem, calc(1.6rem + 3.2vw), 4.75rem);
+  --text-section-title-compact: clamp(2.3rem, calc(1.6rem + 2.4vw), 3.5rem);
   --text-card-title: clamp(1.125rem, calc(1rem + 0.35vw), 1.375rem);
   --text-card-title-sm: clamp(1rem, calc(0.95rem + 0.25vw), 1.1875rem);
   --text-case-title: clamp(1.25rem, calc(1rem + 0.55vw), 1.5rem);
@@ -105,12 +113,11 @@ body {
     font-family: var(--font-heading);
     font-weight: 700;
     line-height: 1;
-    letter-spacing: -0.04em;
+    letter-spacing: -0.02em;
   }
 
   h1 {
     font-weight: 800;
-    letter-spacing: -0.038em;
   }
 
   h3 {
@@ -273,7 +280,7 @@ summary:focus-visible {
 .button-primary {
   background: var(--coral);
   color: var(--plum);
-  box-shadow: 0 16px 34px rgba(255, 93, 115, 0.28);
+  box-shadow: 0 16px 34px rgba(255, 107, 87, 0.28);
 }
 
 .button-primary:hover {
@@ -281,7 +288,7 @@ summary:focus-visible {
 }
 
 .button-secondary {
-  border-color: rgba(31, 16, 51, 0.2);
+  border-color: rgba(15, 44, 76, 0.2);
   background: #ffffff;
   color: var(--foreground);
 }
@@ -297,40 +304,55 @@ summary:focus-visible {
 
 .type-hero {
   font-size: var(--text-hero);
-  line-height: 0.98;
-  letter-spacing: -0.045em;
+  font-weight: 800;
+  font-stretch: 75%;
+  text-transform: uppercase;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
   padding-bottom: 0.14em;
   text-wrap: balance;
 }
 
 .type-page-title {
   font-size: var(--text-page-title);
-  line-height: 1;
-  letter-spacing: -0.04em;
+  font-weight: 800;
+  font-stretch: 75%;
+  text-transform: uppercase;
+  line-height: 0.92;
+  letter-spacing: -0.02em;
   padding-bottom: 0.08em;
   text-wrap: balance;
 }
 
 .type-section-title {
   font-size: var(--text-section-title);
-  line-height: 1.02;
-  letter-spacing: -0.04em;
+  font-weight: 800;
+  font-stretch: 75%;
+  text-transform: uppercase;
+  line-height: 0.92;
+  letter-spacing: -0.02em;
   padding-bottom: 0.12em;
   text-wrap: balance;
 }
 
 .type-section-title-compact {
   font-size: var(--text-section-title-compact);
-  line-height: 1.06;
-  letter-spacing: -0.035em;
+  font-weight: 800;
+  font-stretch: 75%;
+  text-transform: uppercase;
+  line-height: 0.94;
+  letter-spacing: -0.02em;
   padding-bottom: 0.12em;
   text-wrap: balance;
 }
 
 .type-subsection-title {
   font-size: var(--text-section-title-compact);
-  line-height: 1.06;
-  letter-spacing: -0.035em;
+  font-weight: 800;
+  font-stretch: 75%;
+  text-transform: uppercase;
+  line-height: 0.94;
+  letter-spacing: -0.02em;
   padding-bottom: 0.12em;
   text-wrap: balance;
 }
@@ -413,7 +435,7 @@ summary:focus-visible {
   font-weight: 800;
   color: var(--foreground);
   text-decoration-line: underline;
-  text-decoration-color: rgba(255, 93, 115, 0.58);
+  text-decoration-color: rgba(255, 107, 87, 0.58);
   text-decoration-thickness: 2px;
   text-underline-offset: 4px;
   transition: color 180ms ease, text-decoration-color 180ms ease;
@@ -553,7 +575,7 @@ summary:focus-visible {
   .lift:focus-within {
     translate: 0 -4px;
     box-shadow: var(--shadow-lift);
-    border-color: rgba(255, 93, 115, 0.45);
+    border-color: rgba(255, 107, 87, 0.45);
   }
 }
 
@@ -787,7 +809,7 @@ summary:focus-visible {
 
   @keyframes header-lift {
     to {
-      box-shadow: 0 12px 32px rgba(31, 16, 51, 0.09);
+      box-shadow: 0 12px 32px rgba(15, 44, 76, 0.09);
     }
   }
 
@@ -910,8 +932,8 @@ summary:focus-visible {
    so it never leaks into the consulting system.
    ------------------------------------------------------------------ */
 .pod {
-  --pod-display: var(--font-pod-display), "Arial Narrow", system-ui, sans-serif;
-  --pod-serif: var(--font-pod-serif), Georgia, serif;
+  --pod-display: var(--font-display), "Arial Narrow", system-ui, sans-serif;
+  --pod-serif: var(--font-serif-accent), Georgia, serif;
 }
 
 .pod-display {
@@ -1017,4 +1039,71 @@ summary:focus-visible {
 
 @media (prefers-reduced-motion: reduce) {
   .arrow-link-back::before { transition: none; }
+}
+
+
+/* ------------------------------------------------------------------
+   Moonlit Tide headline accent
+   One serif-italic word per headline, in any tier. Uppercase headlines
+   reset to sentence case for the accent so the contrast reads.
+   ------------------------------------------------------------------ */
+.serif-accent {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-stretch: 100%;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 1.06em;
+}
+
+/* Card and blog titles stay in mixed case at normal width. */
+.type-card-title,
+.type-card-title-sm,
+.type-case-title,
+.type-blog-title {
+  font-stretch: 100%;
+  font-weight: 700;
+}
+
+/* Static ticker band under the hero; wraps on small screens instead of scrolling. */
+.ticker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem 1.5rem;
+  padding: 1.1rem 1.5rem;
+  background: var(--color-mango);
+  color: var(--color-sea);
+}
+
+.ticker-item {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-stretch: 75%;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  font-size: clamp(1.15rem, 0.9rem + 1.1vw, 1.9rem);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+/* Long-form reading: sub-headings and pull quotes stay mixed case so articles
+   remain easy to read; the condensed caps are for page-level titles. */
+.type-article-heading {
+  font-size: clamp(1.7rem, calc(1.35rem + 1.3vw), 2.4rem);
+  font-weight: 800;
+  font-stretch: 90%;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.type-article-quote {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.45rem, calc(1.2rem + 0.9vw), 1.9rem);
+  line-height: 1.25;
+  color: var(--plum);
 }

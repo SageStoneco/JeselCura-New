@@ -35,7 +35,7 @@ export function MarkdownBody({ blocks }: { blocks: Block[] }) {
             return (
               <div key={index} className={index === 0 ? "" : "pt-6"}>
                 {block.level === 2 ? (
-                  <h2 className="type-subsection-title">{renderInline(block.children)}</h2>
+                  <h2 className="type-article-heading">{renderInline(block.children)}</h2>
                 ) : (
                   <h3 className="type-card-title">{renderInline(block.children)}</h3>
                 )}
@@ -45,7 +45,7 @@ export function MarkdownBody({ blocks }: { blocks: Block[] }) {
             return <p key={index} className="type-body-lg text-muted">{renderInline(block.children)}</p>;
           case "callout":
             return (
-              <blockquote key={index} className="surface type-subsection-title mt-1 border-gold/60 bg-gold/[0.12] p-5 font-semibold">
+              <blockquote key={index} className="surface type-article-quote mt-1 border-gold/60 bg-gold/[0.14] p-6">
                 {renderInline(block.children)}
               </blockquote>
             );

@@ -1,7 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
 import { BookCall } from "@/components/BookCall";
 import { Icon } from "@/components/Icon";
+import { Wordmark } from "@/components/Wordmark";
 import { brand, contactInfo, navLinks, podcast, ventures } from "@/content/site";
 import { primaryServices } from "@/content/services";
 
@@ -10,7 +10,7 @@ export function Footer() {
     <footer className="on-plum bg-plum text-cloud">
       <div className="container-shell grid gap-10 py-16 md:grid-cols-2 lg:grid-cols-[1.25fr_0.9fr_1fr_1fr]">
         <div>
-          <Image src={brand.wordmarkCloudCompact} alt="Jesel Cura logo" width={507} height={98} unoptimized className="h-10 w-auto object-contain" />
+          <Wordmark tone="light" />
           <p className="footer-text mt-5 max-w-sm text-lavender">
             Fractional customer success and operations consulting for SaaS, Shopify, and ecommerce teams that need clearer onboarding, support workflows, SOPs, and handoffs.
           </p>

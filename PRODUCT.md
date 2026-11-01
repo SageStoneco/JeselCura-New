@@ -29,7 +29,7 @@ Fractional Customer Success and Operations that bring calm order to scaling SaaS
 
 ## Brand Personality
 
-Bold, warm, and colorful — but never chaotic, never gushing. The feel of a well-run onboarding call: energetic, clear, and always moving toward an outcome. Confidence without corporate flatness. Warm enough to be trusted, sharp enough to be believed. Enthusiasm stays tied to outcomes, not adjectives — the Signal Ring motif and the coral/gold/teal palette carry the energy so the words can stay precise. (Defined by the JeselCura Brand Profile Kit; supersedes the earlier "calm/understated" read.)
+Bold, warm, and colorful — but never chaotic, never gushing. The feel of a well-run onboarding call: energetic, clear, and always moving toward an outcome. Confidence without corporate flatness. Warm enough to be trusted, sharp enough to be believed. Enthusiasm stays tied to outcomes, not adjectives — the Moonlit Tide palette (Deep Sea, Sunset Coral, Mango, Seafoam) and the condensed-caps type carry the energy so the words can stay precise. (Defined by the Moonlit Tide kit in DESIGN.md; supersedes the earlier Signal Ring/plum kit and the "calm/understated" read.)
 
 ## Anti-references
 
@@ -41,7 +41,7 @@ Bold, warm, and colorful — but never chaotic, never gushing. The feel of a wel
 - Practice what you preach: the site itself must feel well-run — clean information architecture, deliberate pacing, nothing out of place. The experience is the first proof of operational rigor.
 - Pair a number with a story: metrics (NPS, NRR, churn, days-to-onboard) earn their place next to the one-line story behind them. Data alone reads cold; a story alone reads unverified.
 - Plain, active, specific: "I cut onboarding from 45 to 12 days" beats "responsible for onboarding optimization." Say what happened and what changed; never corporate flatness that could sit on any CSM's LinkedIn.
-- Bold, not chaotic: commit to the color and the Signal Ring energy, but keep it ordered — let the palette and motif carry the enthusiasm so the copy stays measured, never gushing.
+- Bold, not chaotic: commit to the color and the Moonlit Tide energy, but keep it ordered — let the palette and motif carry the enthusiasm so the copy stays measured, never gushing.
 - One clear path: every page funnels toward booking a call, with services as the fallback for those who need to understand the offer first.
 
 ## Accessibility & Inclusion

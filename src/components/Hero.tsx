@@ -1,49 +1,56 @@
 import Image from "next/image";
 import Link from "next/link";
-import { BookCall } from "@/components/BookCall";
-import { Eyebrow } from "@/components/Eyebrow";
-import { Icon } from "@/components/Icon";
-import { SignalRing } from "@/components/SignalRing";
 import type { CSSProperties } from "react";
+import { BookCall } from "@/components/BookCall";
+import { Icon } from "@/components/Icon";
 import { bookingCta, brand, trustPoints } from "@/content/site";
 
 const delay = (ms: number) => ({ "--d": ms }) as CSSProperties;
 
+/** Short promises for the ticker band. Each one is already stated elsewhere on the site. */
+const tickerItems = ["Calmer onboarding", "Support that scales", "SOPs people use", "Clear ownership", "Fewer fires"];
+
+/**
+ * Homepage hero in the Moonlit Tide kit: Deep Sea ground, condensed-caps
+ * headline with one serif-italic word, the portrait in an arch with the
+ * Sunset Coral moon behind it, and a Mango ticker band underneath.
+ */
 export function Hero() {
   return (
-    <section className="relative overflow-hidden border-b border-[var(--border)] bg-cloud">
-      <div className="hero-shell grid items-center gap-8 py-9 sm:py-10 lg:min-h-[calc(100dvh-64px)] lg:grid-cols-[minmax(0,1.18fr)_minmax(340px,0.82fr)] lg:gap-10 lg:py-10 xl:grid-cols-[minmax(0,1.36fr)_minmax(360px,0.64fr)] xl:gap-12">
-        <div className="min-w-0">
-          <Eyebrow className="hero-reveal max-w-full sm:max-w-2xl">
-            Fractional Customer Success &amp; Operations
-          </Eyebrow>
-          <h1 className="hero-reveal type-hero mt-5 max-w-[12.5em] break-words pb-1 text-plum" style={delay(90)}>
-            Turning customer signal into <span className="signal-underline text-coral-deep">systems that scale</span>.
-          </h1>
-          <p className="hero-reveal type-hero-copy mt-5 max-w-full break-words text-muted" style={delay(200)}>
-            Fractional customer success &amp; operations for SaaS and Shopify teams: calmer onboarding, clearer ownership, and repeatable systems without hiring another full-time leader.
-          </p>
-          <div className="hero-reveal mt-7 flex flex-col gap-3 sm:flex-row sm:items-center" style={delay(300)}>
-            <BookCall location="hero" />
-            <Link href="/services" className="button button-secondary">
-              Explore services
-            </Link>
+    <>
+      <section className="on-plum relative overflow-hidden bg-sea text-pearl">
+        <div className="container-shell relative grid items-center gap-12 py-12 sm:py-16 lg:min-h-[calc(100dvh-64px-4.5rem)] lg:grid-cols-[minmax(0,1.2fr)_minmax(340px,0.8fr)] lg:gap-14 lg:py-16">
+          <div className="min-w-0">
+            <p className="hero-reveal flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-foam">
+              <span aria-hidden="true" className="size-2 rounded-full bg-coral" />
+              Fractional Customer Success &amp; Operations
+            </p>
+            <h1 className="hero-reveal type-hero mt-5 max-w-[11em] break-words text-pearl" style={delay(90)}>
+              Turning customer signal into <span className="serif-accent text-mango">systems</span> that scale.
+            </h1>
+            <p className="hero-reveal type-hero-copy mt-6 max-w-[34em] text-pearl/85" style={delay(200)}>
+              Fractional customer success &amp; operations for SaaS and Shopify teams: calmer onboarding, clearer ownership, and repeatable systems without hiring another full-time leader.
+            </p>
+            <div className="hero-reveal mt-8 flex flex-col gap-3 sm:flex-row sm:items-center" style={delay(300)}>
+              <BookCall location="hero" />
+              <Link href="/services" className="button border border-pearl/40 text-pearl hover:bg-white/10">
+                Explore services
+              </Link>
+            </div>
+            <p className="hero-reveal type-fine mt-4 max-w-[58ch] font-medium text-pearl/75" style={delay(360)}>{bookingCta.note}</p>
+            <ul className="mt-7 grid gap-2 sm:grid-cols-2">
+              {trustPoints.map((point, index) => (
+                <li key={point} style={delay(440 + index * 70)} className="hero-reveal type-fine flex items-start gap-2.5 rounded-[12px] border border-pearl/15 bg-white/[0.05] px-3.5 py-2.5 font-medium text-pearl">
+                  <Icon name="check" className="mt-px size-4 text-foam" />
+                  {point}
+                </li>
+              ))}
+            </ul>
           </div>
-          <p className="hero-reveal type-fine mt-4 max-w-[58ch] font-medium text-muted" style={delay(360)}>{bookingCta.note}</p>
-          <ul className="mt-6 grid gap-2 sm:grid-cols-2">
-            {trustPoints.map((point, index) => (
-              <li key={point} style={delay(440 + index * 70)} className="hero-reveal type-fine flex items-start gap-2.5 rounded-[12px] border border-[var(--border)] bg-lavender/50 px-3.5 py-2.5 font-medium text-plum">
-                <Icon name="check" className="mt-px size-4 text-teal-deep" />
-                {point}
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div style={delay(160)} className="hero-reveal relative mx-auto w-full max-w-[470px] lg:max-w-[430px] xl:max-w-[470px]">
-          <div className="relative rounded-[26px] bg-plum p-3 shadow-[0_34px_100px_rgba(31,16,51,0.22)] sm:p-4">
-            {/* Signal Ring accent echoing the JC monogram */}
-            <SignalRing className="ring-draw absolute -right-5 -top-5 h-20 w-20" />
-            <div className="hero-photo overflow-hidden rounded-[18px]">
+
+          <div style={delay(160)} className="hero-reveal relative mx-auto w-full max-w-[440px] lg:max-w-[420px] xl:max-w-[460px]">
+            <span aria-hidden="true" className="absolute -bottom-8 -right-10 size-[22rem] rounded-full bg-coral sm:size-[24rem]" />
+            <div className="hero-photo relative overflow-hidden rounded-t-[999px] rounded-b-[24px] border-[6px] border-pearl bg-tide">
               <Image
                 src={brand.portraits.window.src}
                 alt={brand.portraits.window.alt}
@@ -51,16 +58,23 @@ export function Hero() {
                 height={brand.portraits.window.height}
                 priority
                 quality={75}
-                sizes="(min-width: 1024px) 38vw, 92vw"
-                className="aspect-[4/5] w-full object-cover object-[50%_28%]"
+                sizes="(min-width: 1024px) 36vw, 92vw"
+                className="aspect-[4/5] w-full object-cover object-[50%_22%]"
               />
             </div>
-            <div style={delay(900)} className="hero-reveal type-fine absolute bottom-6 left-6 max-w-[260px] rounded-[16px] bg-cloud p-4 font-semibold text-plum shadow-[0_18px_50px_rgba(31,16,51,0.28)] sm:bottom-7 sm:left-7">
-              Practical customer success &amp; operations for lean SaaS and Shopify teams.
-            </div>
+            <span className="pod-sticker absolute -left-3 bottom-8 -rotate-6 bg-foam text-[1.9rem] text-sea shadow-lg sm:-left-8">Hi, I&rsquo;m Jess</span>
           </div>
         </div>
+      </section>
+
+      <div className="ticker" aria-hidden="true">
+        {tickerItems.map((item, index) => (
+          <span key={item} className="flex items-center gap-6">
+            <span className="ticker-item">{item}</span>
+            {index < tickerItems.length - 1 ? <span className="serif-accent text-2xl leading-none">&#10022;</span> : null}
+          </span>
+        ))}
       </div>
-    </section>
+    </>
   );
 }

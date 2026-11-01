@@ -13,7 +13,7 @@ const delay = (ms: number) => ({ "--d": ms }) as CSSProperties;
  * homepage hero. One per title.
  */
 export function Emph({ children }: { children: ReactNode }) {
-  return <span className="signal-underline text-coral-deep">{children}</span>;
+  return <span className="serif-accent text-coral-deep">{children}</span>;
 }
 
 type PageHeroProps = {
@@ -87,7 +87,7 @@ export function PageHero({ eyebrow, title, lede, actions, note, aside, back, chi
   );
 }
 
-/** Portrait in the Ink Plum frame used by the homepage hero, with the ring on its corner. */
+/** Portrait in the Deep Sea frame used by the homepage hero, with the ring on its corner. */
 export function PortraitPanel({
   image,
   caption,
@@ -101,7 +101,7 @@ export function PortraitPanel({
 }) {
   return (
     <div className="relative mx-auto w-full max-w-[420px]">
-      <div className="relative rounded-[26px] bg-plum p-3 shadow-[0_34px_100px_rgba(31,16,51,0.22)] sm:p-4">
+      <div className="relative rounded-[26px] bg-plum p-3 shadow-[0_34px_100px_rgba(15,44,76,0.22)] sm:p-4">
         <SignalRing className="ring-draw absolute -right-5 -top-5 h-20 w-20" />
         <div className="hero-photo overflow-hidden rounded-[18px]">
           <Image
@@ -117,7 +117,7 @@ export function PortraitPanel({
           />
         </div>
         {caption ? (
-          <div className="type-fine absolute bottom-6 left-6 max-w-[260px] rounded-[16px] bg-cloud p-4 font-semibold text-plum shadow-[0_18px_50px_rgba(31,16,51,0.28)] sm:bottom-7 sm:left-7">
+          <div className="type-fine absolute bottom-6 left-6 max-w-[260px] rounded-[16px] bg-cloud p-4 font-semibold text-plum shadow-[0_18px_50px_rgba(15,44,76,0.28)] sm:bottom-7 sm:left-7">
             {caption}
           </div>
         ) : null}
@@ -127,7 +127,7 @@ export function PortraitPanel({
 }
 
 /**
- * Ink Plum "at a glance" card for pages without a portrait: a mono label and a
+ * Deep Sea "at a glance" card for pages without a portrait: a mono label and a
  * short list of facts that already exist in the page's content. Never invent
  * numbers for it (see "pair a number with a story" in PRODUCT.md).
  */
@@ -141,7 +141,7 @@ export function GlancePanel({
   footer?: ReactNode;
 }) {
   return (
-    <div className="on-plum relative overflow-hidden rounded-[26px] bg-plum p-7 text-cloud shadow-[0_34px_100px_rgba(31,16,51,0.22)] sm:p-8">
+    <div className="on-plum relative overflow-hidden rounded-[26px] bg-plum p-7 text-cloud shadow-[0_34px_100px_rgba(15,44,76,0.22)] sm:p-8">
       <SignalRing className="ring-draw pointer-events-none absolute -right-8 -top-8 size-28 rotate-[-20deg]" />
       <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-gold">{label}</p>
       <ol className="relative mt-6 grid gap-4">

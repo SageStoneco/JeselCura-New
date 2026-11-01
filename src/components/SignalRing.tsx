@@ -18,7 +18,7 @@ export function SignalRing({ className }: { className?: string }) {
         d="M42.867 79.205A60.8 60.8 0 0 1 152.654 69.6"
         pathLength={1}
         fill="none"
-        stroke="#FF5D73"
+        stroke="#FF6B57"
         strokeWidth="17.8"
       />
       <path
@@ -32,7 +32,7 @@ export function SignalRing({ className }: { className?: string }) {
         d="M157.133 120.795A60.8 60.8 0 0 1 53.221 138.837"
         pathLength={1}
         fill="none"
-        stroke="#00B8A9"
+        stroke="#7FD6C2"
         strokeWidth="17.8"
       />
     </svg>
