@@ -40,7 +40,7 @@ export function PageHero({ eyebrow, title, lede, actions, note, aside, back, chi
   return (
     <section className="page-hero">
       {!aside ? (
-        <SignalRing className="ring-draw pointer-events-none absolute -right-16 top-1/2 hidden size-[22rem] -translate-y-1/2 rotate-[-20deg] opacity-[0.16] lg:block" />
+        <SignalRing className="ring-draw ring-spin pointer-events-none absolute -right-16 top-1/2 hidden size-[22rem] -translate-y-1/2 rotate-[-20deg] opacity-[0.16] lg:block" />
       ) : null}
       <div
         className={cn(
