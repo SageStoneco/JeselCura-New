@@ -26,10 +26,10 @@ export function Footer() {
               ))}
             </ul>
             <p className="footer-text mt-5 font-bold text-cloud">Host of</p>
-            <a href={podcast.url} target="_blank" rel="noopener" className="footer-text mt-2 inline-flex items-center gap-2 font-medium text-lavender underline decoration-coral/60 decoration-2 underline-offset-4 transition-colors hover:text-coral">
+            <Link href="/podcast" className="footer-text mt-2 inline-flex items-center gap-2 font-medium text-lavender underline decoration-coral/60 decoration-2 underline-offset-4 transition-colors hover:text-coral">
               <Icon name="mic" className="size-4 text-gold" />
-              {podcast.shortName}, on Spotify
-            </a>
+              {podcast.name}
+            </Link>
           </div>
         </div>
         <div>

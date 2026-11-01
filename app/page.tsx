@@ -6,14 +6,14 @@ import { Hero } from "@/components/Hero";
 import { Icon } from "@/components/Icon";
 import { JsonLd } from "@/components/JsonLd";
 import { KuhaCard } from "@/components/KuhaCard";
+import { PodcastBand } from "@/components/PodcastBand";
 import { SectionReveal } from "@/components/SectionReveal";
 import { ServiceCard } from "@/components/ServiceCard";
 import { Testimonials } from "@/components/Testimonials";
 import { TrackRecord } from "@/components/TrackRecord";
 import { TrustStrip } from "@/components/TrustStrip";
 import { caseStudies } from "@/content/case-studies";
-import { blogPosts } from "@/content/blog";
-import { audiences, faqItems, homepageAnswer, pageMetadata, proofPoints, workStarts } from "@/content/site";
+import { faqItems, homepageAnswer, pageMetadata, proofPoints, workStarts } from "@/content/site";
 import { primaryServices } from "@/content/services";
 import { createMetadata } from "@/lib/metadata";
 
@@ -26,6 +26,11 @@ export default function HomePage() {
       <Hero />
       <TrustStrip />
 
+      {/* Order follows the belief ladder in PRODUCT.md: the problem, the offer,
+          how the work runs, proof (stories, then clients' own words), the
+          operator behind it, the person behind the operator, then the ask.
+          "Who this is for" (repeated the trust strip) and the homepage
+          resources grid (one click away in the nav) were cut for pace. */}
       {/* One section covers what changes. The page previously ran this argument
           twice - six "why" cards and then seven "proof of fit" cards saying the
           same thing before any evidence appeared. */}
@@ -47,8 +52,6 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-
-      <TrackRecord />
 
       <section className="section section-soft">
         <div className="container-shell">
@@ -118,51 +121,9 @@ export default function HomePage() {
 
       <Testimonials />
 
-      <section className="section section-soft">
-        <div className="container-shell">
-          <Eyebrow>Who this is for</Eyebrow>
-          <h2 className="type-section-title mt-3 max-w-3xl">Built for lean teams that need calmer customer operations</h2>
-          <div className="stagger mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-            {audiences.map((item) => (
-              <article key={item.title} className="surface p-6">
-                <h3 className="type-card-title-sm flex items-start gap-2.5">
-                  <Icon name={item.icon} className="mt-px text-teal-deep" />
-                  {item.title}
-                </h3>
-                <p className="type-card-body mt-3 text-muted">{item.body}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
+      <TrackRecord />
 
-      {/* One resources block, not two. The topic-cluster grid that used to sit
-          above this repeated the same links into the same blog. */}
-      <section className="section">
-        <div className="container-shell">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <Eyebrow>Resources</Eyebrow>
-              <h2 className="type-section-title mt-3">Read by the system you need to improve</h2>
-            </div>
-            <Link href="/blog" className="button button-secondary">
-              All resources
-            </Link>
-          </div>
-          <div className="stagger mt-10 grid gap-5 md:grid-cols-3">
-            {blogPosts.slice(0, 3).map((post) => (
-              <article key={post.slug} className="surface lift group p-7">
-                <p className="eyebrow">{post.category}</p>
-                <h3 className="type-blog-title mt-3">{post.title}</h3>
-                <p className="type-card-body mt-3 text-muted">{post.excerpt}</p>
-                <Link href={`/blog/${post.slug}`} className="arrow-link mt-6 inline-flex font-extrabold text-plum underline decoration-coral/55 decoration-2 underline-offset-4 hover:text-coral-deep">
-                  Read post
-                </Link>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
+      <PodcastBand />
 
       <section className="section section-soft">
         <div className="container-shell grid gap-10 lg:grid-cols-[0.85fr_1.15fr]">

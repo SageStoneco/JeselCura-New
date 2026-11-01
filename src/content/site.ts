@@ -38,9 +38,10 @@ export const ventures = {
 } as const;
 
 /**
- * Jesel's podcast. The show page and the player both come from Spotify, so
- * episodes stay current without a redeploy. The description paraphrases the
- * show's own listing; there are no listener numbers here on purpose.
+ * Jesel's podcast, presented as its own sub-brand ("Moonlit Tide": Deep Sea,
+ * Sunset Coral, Mango, Seafoam). The show page and the players come from
+ * Spotify, so episodes stay current without a redeploy. No listener numbers
+ * here on purpose.
  */
 export const podcast = {
   name: "The Young and Adulting Podcast with Jess!",
@@ -48,9 +49,26 @@ export const podcast = {
   url: "https://open.spotify.com/show/69T2Tyr3yLJ1WPFuJtMLHK",
   embedUrl: "https://open.spotify.com/embed/show/69T2Tyr3yLJ1WPFuJtMLHK?utm_source=generator&theme=0",
   anchor: "The Young and Adulting Podcast with Jess on Spotify",
+  tagline: "Real talk on life & career.",
   description:
-    "My podcast about the stretch between your teens and grown-up life. Relatable stories, practical tips, and honest conversations about new responsibilities, career choices, money, relationships, and personal growth.",
-  topics: ["Career choices", "Money", "Relationships", "Personal growth"],
+    "My podcast about the two things every young adult is figuring out at the same time: your personal life and your career. Honest stories, lessons learned the hard way, and practical takes from someone building a career in customer success and operations while still figuring out the rest.",
+  cover: {
+    src: "/images/podcast/young-and-adulting-cover.webp",
+    alt: "The Young and Adulting Podcast with Jess cover art",
+    width: 1200,
+    height: 1200,
+  },
+  tiktok: { handle: "@tyoungandadulting", url: "https://www.tiktok.com/@tyoungandadulting" },
+  latestEpisode: {
+    title: "Behind the Scenes of Courtship: \u201cTalking Stage\u201d Unveiled",
+    embedUrl: "https://open.spotify.com/embed/episode/5853aJjkf2zImlhww5wWuI?utm_source=generator&theme=0",
+  },
+  topics: [
+    { pillar: "Personal", title: "Growing up for real", body: "Identity, confidence, and becoming the person you actually want to be." },
+    { pillar: "Personal", title: "Love and relationships", body: "The talking stage, family, friendships, and the boundaries that hold them together." },
+    { pillar: "Career", title: "Building a career", body: "First jobs, switching paths, remote work, and getting good at what you do." },
+    { pillar: "Career", title: "Money and ambition", body: "Salaries, side hustles, saving, and chasing big goals without burning out." },
+  ],
 } as const;
 
 /**
@@ -92,6 +110,7 @@ export const navLinks = [
   { label: "Case Studies", href: "/case-studies" },
   { label: "Resources", href: "/blog" },
   { label: "About", href: "/about" },
+  { label: "Podcast", href: "/podcast" },
 ] as const;
 
 export const pageMetadata = {
@@ -124,6 +143,12 @@ export const pageMetadata = {
     title: "Customer Success & Operations Experience | Jesel Cura",
     description:
       "Explore Jesel Cura's experience in customer success, ecommerce operations, onboarding workflows, SOP documentation, CRM, and remote support.",
+  },
+  podcast: {
+    path: "/podcast",
+    title: "The Young and Adulting Podcast with Jess | Jesel Cura",
+    description:
+      "Real talk on life and career. Jesel Cura's podcast about personal growth, relationships, building a career, and money for young adults. Listen on Spotify.",
   },
   about: {
     path: "/about",

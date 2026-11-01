@@ -23,6 +23,15 @@
   /* Teal Clarity is a marking colour: #00B8A9 as text on Cloud White is only
      2.38:1. This is the variant for teal *type* (4.95:1). */
   --color-teal-deep: #007b6f;
+
+  /* Podcast sub-brand: "Moonlit Tide" (The Young & Adulting Podcast).
+     Scoped by convention to `.pod` areas only - see DESIGN.md, Podcast. */
+  --color-pod-sea: #0f2c4c;    /* Deep Sea - podcast ground */
+  --color-pod-tide: #1b3f66;   /* Tide - raised surfaces on Deep Sea */
+  --color-pod-coral: #ff6b57;  /* Sunset Coral - podcast accent */
+  --color-pod-mango: #ffb627;  /* Mango - same hex as Golden Pulse */
+  --color-pod-foam: #7fd6c2;   /* Seafoam - stickers, labels */
+  --color-pod-pearl: #f7f2e8;  /* Moon Pearl - text on Deep Sea */
 }
 
 :root {
@@ -891,4 +900,87 @@ summary:focus-visible {
       width: 100%;
     }
   }
+}
+
+
+/* ------------------------------------------------------------------
+   Podcast sub-brand ("Moonlit Tide")
+   The show has its own voice: condensed caps, one serif-italic word,
+   the "adulting in progress" bar. Everything here is scoped to `.pod`
+   so it never leaks into the consulting system.
+   ------------------------------------------------------------------ */
+.pod {
+  --pod-display: var(--font-pod-display), "Arial Narrow", system-ui, sans-serif;
+  --pod-serif: var(--font-pod-serif), Georgia, serif;
+}
+
+.pod-display {
+  font-family: var(--pod-display);
+  font-weight: 800;
+  font-stretch: 75%;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  line-height: 0.9;
+}
+
+.pod-serif {
+  font-family: var(--pod-serif);
+  font-style: italic;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.pod-progress {
+  display: block;
+  height: 0.95rem;
+  border: 2px solid currentColor;
+  border-radius: 999px;
+  padding: 2px;
+}
+
+.pod-progress > span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: repeating-linear-gradient(-45deg, var(--color-pod-coral) 0 6px, #ff8d7d 6px 12px);
+}
+
+.pod-sticker {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 0.18em 0.85em 0.28em;
+  font-family: var(--pod-serif);
+  font-style: italic;
+  white-space: nowrap;
+}
+
+.pod-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  padding: 0.82rem 1.28rem;
+  font-family: var(--font-sans);
+  font-size: var(--text-button);
+  font-weight: 700;
+  transition: transform 180ms ease, background-color 180ms ease;
+}
+
+.pod-button:active { transform: scale(0.97); }
+
+@media (hover: hover) {
+  .pod-button:hover { transform: translateY(-2px); }
+}
+
+.pod-button:focus-visible,
+.pod a:focus-visible {
+  outline: 3px solid var(--color-pod-mango);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pod-button,
+  .pod-button:hover { transition: none; transform: none; }
 }
