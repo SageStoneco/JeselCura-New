@@ -5,6 +5,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { ReadProgress } from "@/components/ReadProgress";
 import { caseStudies, getCaseStudy } from "@/content/case-studies";
 import { createMetadata } from "@/lib/metadata";
+import { GlancePanel, PageHero } from "@/components/PageHero";
 
 type PageProps = { params: Promise<{ slug: string }> };
 
@@ -32,25 +33,16 @@ export default async function CaseStudyPage({ params }: PageProps) {
     <>
       <ReadProgress />
       <JsonLd variant="breadcrumb" breadcrumbs={[{ name: "Home", path: "/" }, { name: "Case Studies", path: "/case-studies" }, { name: study.title, path: `/case-studies/${study.slug}` }]} />
-      <section className="section section-soft">
-        <div className="container-shell max-w-4xl">
-          <Link href="/case-studies" className="type-fine font-bold text-muted hover:text-plum">All case studies</Link>
-          <p className="eyebrow mt-8">{study.category}</p>
-          <h1 className="type-page-title mt-4">{study.title}</h1>
-          <p className="type-body-lg mt-5 text-muted">{study.excerpt}</p>
-          <p className="type-fine mt-4 font-semibold text-muted">Client names and figures are anonymized by agreement.</p>
-        </div>
-      </section>
+      <PageHero
+        back={{ href: "/case-studies", label: "All case studies" }}
+        eyebrow={study.category}
+        title={study.title}
+        lede={<p>{study.excerpt}</p>}
+        note="Client names and figures are anonymized by agreement."
+        aside={<GlancePanel label="Results snapshot" items={study.resultSnapshot.map((item) => ({ title: item }))} />}
+      />
       <section className="section">
         <div className="container-shell grid gap-6 lg:grid-cols-2">
-          <article className="surface border-gold/45 bg-lavender/45 p-6 lg:col-span-2">
-            <p className="eyebrow">Results Snapshot</p>
-            <ul className="mt-5 grid gap-3 md:grid-cols-3">
-              {study.resultSnapshot.map((item) => (
-                <li key={item} className="surface type-card-body bg-cloud p-4 font-semibold text-plum">{item}</li>
-              ))}
-            </ul>
-          </article>
           <article className="surface p-6"><h2 className="type-card-title">Context</h2><p className="type-card-body mt-4 text-muted">{study.context}</p></article>
           <article className="surface p-6"><h2 className="type-card-title">Operational challenge</h2><p className="type-card-body mt-4 text-muted">{study.problem}</p></article>
           <article className="surface p-6"><h2 className="type-card-title">Lessons for similar teams</h2><ul className="marker-list type-card-body mt-4 grid gap-3 text-muted">{study.learnings.map((item) => <li key={item}>{item}</li>)}</ul></article>

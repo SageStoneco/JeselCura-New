@@ -169,6 +169,14 @@ The system is mostly flat, with depth from **tonal layering of committed color**
 ### Signature: The Signal Ring
 The three-arc open ring (coral → gold → teal, tilted -20°) appears as the JC monogram, the favicon, and a section/hero accent. It is the brand's load-bearing motif; use it to carry energy where a page would otherwise reach for decoration.
 
+### Inner-page hero (`PageHero.tsx`)
+Every page except the homepage and `/podcast` opens with the same hero so the site reads as one system:
+- **Frame:** `.page-hero` — Cloud White fading into a whisper of Soft Lavender, with a 3px Signal Ring rule (coral → gold → teal, in order) along the bottom edge.
+- **Content:** optional back link (detail pages), mono eyebrow, Fraunces page title with **one** emphasized phrase (`<Emph>`: coral-deep text + Golden Pulse underline), Inter lede, the standard button row, and an optional reassurance note. Entrance reuses the homepage `hero-reveal` sequence.
+- **Right column (optional):** `PortraitPanel` (portrait in the Ink Plum hero frame with the ring on its corner) for people pages — About, Experience, Contact; or `GlancePanel` (Ink Plum card, mono gold numbers, Fraunces items) for offer pages — Services (core services), Operations Audit (how it runs), service pages (what improves), case studies (results snapshot). Glance items must come from existing content; never invent numbers.
+- **No right column:** a large, faint Signal Ring sits off the right edge on desktop (Blog, Case Studies, FAQ).
+- The 404 uses the same frame with the open ring around "404" and links to the four most-visited destinations.
+
 ### Podcast (sub-brand: "Moonlit Tide")
 The Young & Adulting Podcast is a personal + career show with its own look, kept as a **scoped sub-brand** so it never dilutes the consulting system.
 - **Scope:** only inside a `.pod` wrapper — the homepage "Beyond the work" card (`PodcastBand.tsx`), the About/Resources card (`Podcast.tsx`), and the `/podcast` page body. The header, footer, and every consulting section stay in the Signal Ring kit.

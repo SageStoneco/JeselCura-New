@@ -5,6 +5,7 @@ import { FAQAccordion } from "@/components/FAQAccordion";
 import { JsonLd } from "@/components/JsonLd";
 import { pageMetadata } from "@/content/site";
 import { createMetadata } from "@/lib/metadata";
+import { Emph, GlancePanel, PageHero } from "@/components/PageHero";
 
 export const metadata = createMetadata(pageMetadata.operationsAudit);
 
@@ -18,6 +19,8 @@ const auditFaq = [
   { q: "What happens after the audit?", a: "You receive a prioritized roadmap, 30-, 60-, and 90-day action plan, ownership recommendations, and optional implementation support so the team can move from findings to practical improvements." },
 ];
 
+const auditSteps = ["Discovery", "Workflow and tool review", "Stakeholder or process input", "Findings analysis", "Prioritized recommendations", "Implementation handoff"];
+
 const sections = [
   { title: "Who the audit is for", items: ["Lean SaaS teams that need clearer onboarding and lifecycle ownership.", "Shopify and ecommerce teams handling support, order, fulfillment, and post-purchase workflows reactively.", "Founders who are still the default owner for daily support escalations.", "Customer success teams with unclear ownership across onboarding, support, renewals, and retention follow-up.", "Teams with undocumented workflows or SOPs that are outdated, scattered, or hard to find.", "Businesses using multiple tools without consistent processes or reporting visibility."] },
   { title: "Signs you may need an audit", items: ["Onboarding depends on manual reminders or personal memory.", "CRM records are incomplete, inconsistent, or hard to trust.", "Support escalations do not have a clear owner or response path.", "SOPs are outdated, missing, or disconnected from the real workflow.", "Customer handoffs vary by team member and lose context.", "Founders remain the default escalation point for routine issues.", "Recurring follow-ups are missed or tracked outside the main system.", "Retention risk is difficult to identify before customers become frustrated."] },
@@ -29,19 +32,25 @@ export default function OperationsAuditPage() {
   return (
     <>
       <JsonLd variant="service" path="/operations-audit" title="Customer Success Operations Audit for SaaS & Ecommerce" description={pageMetadata.operationsAudit.description} faqItems={auditFaq} breadcrumbs={[{ name: "Home", path: "/" }, { name: "Operations Audit", path: "/operations-audit" }]} />
-      <section className="section section-soft">
-        <div className="container-shell max-w-4xl">
-          <p className="eyebrow">Customer success operations audit</p>
-          <h1 className="type-page-title mt-4">Customer Success Operations Audit for SaaS, Shopify &amp; Ecommerce Teams</h1>
-          <p className="type-body-lg mt-5 text-muted">A focused diagnostic for growing teams whose customer operations evolved quickly but are now difficult to manage, delegate, or measure. The audit clarifies what is happening across onboarding, support, SOPs, CRM visibility, handoffs, retention routines, and founder-dependent follow-up.</p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+      <PageHero
+        eyebrow="Customer success operations audit"
+        title={<>Customer Success <Emph>Operations Audit</Emph> for SaaS, Shopify &amp; Ecommerce Teams</>}
+        lede={<p>A focused diagnostic for growing teams whose customer operations evolved quickly but are now difficult to manage, delegate, or measure. The audit clarifies what is happening across onboarding, support, SOPs, CRM visibility, handoffs, retention routines, and founder-dependent follow-up.</p>}
+        actions={
+          <>
             <BookCall location="operations-audit-hero" />
             <Link href="/contact" className="button button-secondary">Send a message instead</Link>
-          </div>
-        </div>
-      </section>
+          </>
+        }
+        aside={
+          <GlancePanel
+            label="How the audit runs"
+            items={auditSteps.map((step) => ({ title: step }))}
+          />
+        }
+      />
       <section className="section"><div className="container-shell grid gap-6 md:grid-cols-2">{sections.map((section) => (<article key={section.title} className="surface p-6"><h2 className="type-card-title">{section.title}</h2><ul className="marker-list type-card-body mt-5 grid gap-3 text-muted">{section.items.map((item) => <li key={item}>{item}</li>)}</ul></article>))}</div></section>
-      <section className="section section-soft"><div className="container-shell grid gap-8 lg:grid-cols-[0.8fr_1.2fr]"><div><p className="eyebrow">Process</p><h2 className="type-section-title mt-3">A clear diagnostic sequence</h2><p className="type-card-body mt-4 text-muted">The engagement is designed to produce practical decisions, not a generic report. Each step connects what the team says is happening with what the tools, documentation, and customer workflow actually show.</p></div><ol className="grid gap-3 font-semibold text-muted sm:grid-cols-2">{["Discovery", "Workflow and tool review", "Stakeholder or process input", "Findings analysis", "Prioritized recommendations", "Implementation handoff"].map((item, index) => <li key={item} className="surface type-card-body p-4">{index + 1}. {item}</li>)}</ol></div></section>
+      <section className="section section-soft"><div className="container-shell grid gap-8 lg:grid-cols-[0.8fr_1.2fr]"><div><p className="eyebrow">Process</p><h2 className="type-section-title mt-3">A clear diagnostic sequence</h2><p className="type-card-body mt-4 text-muted">The engagement is designed to produce practical decisions, not a generic report. Each step connects what the team says is happening with what the tools, documentation, and customer workflow actually show.</p></div><ol className="grid gap-3 font-semibold text-muted sm:grid-cols-2">{auditSteps.map((item, index) => <li key={item} className="surface type-card-body p-4">{index + 1}. {item}</li>)}</ol></div></section>
       <section className="section"><div className="container-shell max-w-4xl"><p className="eyebrow">Outcomes</p><h2 className="type-section-title mt-3">What improves after the audit</h2><p className="type-body-lg mt-4 text-muted">Teams leave with clearer ownership, fewer missed follow-ups, more consistent onboarding, better CRM visibility, more reliable customer handoffs, less founder dependency, improved support escalation, and clearer next-step priorities. The goal is a customer operations system your team can maintain without adding unnecessary complexity.</p><p className="type-card-body mt-4 text-muted">If implementation support is the right next step, the roadmap can become SOP documentation, CRM cleanup, support workflow design, onboarding templates, reporting routines, and team coordination rhythms.</p></div></section>
       <section className="section section-soft"><div className="container-shell max-w-4xl"><h2 className="type-section-title">Frequently Asked Questions</h2><div className="mt-6"><FAQAccordion items={auditFaq} /></div></div></section>
       <CTA title="Book a Customer Success Operations Audit" description="Discuss your current workflow and get a practical next step for improving onboarding, support operations, SOPs, CRM visibility, handoffs, and retention follow-through." />

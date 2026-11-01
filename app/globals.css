@@ -984,3 +984,37 @@ summary:focus-visible {
   .pod-button,
   .pod-button:hover { transition: none; transform: none; }
 }
+
+/* ------------------------------------------------------------------
+   Inner-page hero (PageHero.tsx)
+   One hero for every inner page: Cloud White ground with a whisper of
+   Soft Lavender, and a 3px Signal Ring rule (coral -> gold -> teal, in
+   order) along the bottom edge - the same signal as the nav underline.
+   ------------------------------------------------------------------ */
+.page-hero {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--color-cloud) 0%, color-mix(in srgb, var(--color-lavender) 55%, var(--color-cloud)) 100%);
+}
+
+.page-hero::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-coral) 0 33.33%, var(--color-gold) 33.33% 66.66%, var(--color-teal) 66.66% 100%);
+}
+
+/* Back links point the other way: arrow before the label, not after. */
+.arrow-link-back::after { content: none; }
+.arrow-link-back::before {
+  content: "\2190";
+  display: inline-block;
+  margin-right: 0.4em;
+  transition: transform 240ms var(--ease-out-quint);
+}
+.arrow-link-back:hover::before { transform: translateX(-4px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .arrow-link-back::before { transition: none; }
+}

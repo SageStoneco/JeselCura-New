@@ -7,6 +7,7 @@ import { ServiceCard } from "@/components/ServiceCard";
 import { faqItems, pageMetadata } from "@/content/site";
 import { primaryServices, services } from "@/content/services";
 import { createMetadata } from "@/lib/metadata";
+import { Emph, GlancePanel, PageHero } from "@/components/PageHero";
 
 export const metadata = createMetadata(pageMetadata.services);
 
@@ -14,18 +15,24 @@ export default function ServicesPage() {
   return (
     <>
       <JsonLd variant="services" path="/services" title={pageMetadata.services.title} />
-      <section className="section section-soft">
-        <div className="container-shell max-w-4xl text-center">
-          <p className="eyebrow justify-center">Services</p>
-          <h1 className="type-page-title mt-4">Customer Success &amp; Operations Services</h1>
-          <p className="type-body-lg mt-5 text-muted">
-            Practical support for lean SaaS, Shopify, ecommerce, and service teams that need calmer onboarding, support workflows, SOPs, ownership, and recurring operating rhythms.
-          </p>
-          <div className="mt-8 flex justify-center">
+      <PageHero
+        eyebrow="Services"
+        title={<>Customer Success &amp; <Emph>Operations Services</Emph></>}
+        lede={<p>Practical support for lean SaaS, Shopify, ecommerce, and service teams that need calmer onboarding, support workflows, SOPs, ownership, and recurring operating rhythms.</p>}
+        actions={
+          <>
             <BookCall location="services-hero" />
-          </div>
-        </div>
-      </section>
+            <Link href="/operations-audit" className="button button-secondary">Not sure? Start with an audit</Link>
+          </>
+        }
+        aside={
+          <GlancePanel
+            label="Core services"
+            items={primaryServices.map((service) => ({ title: service.shortTitle, href: `/${service.slug}` }))}
+            footer={<p className="type-fine text-lavender">Each one starts with a call that maps the workflow in front of you.</p>}
+          />
+        }
+      />
       <section className="section">
         <div className="container-shell">
           <p className="eyebrow">Primary services</p>

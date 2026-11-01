@@ -5,6 +5,7 @@ import { Podcast } from "@/components/Podcast";
 import { blogPosts } from "@/content/blog";
 import { pageMetadata, resourceClusters } from "@/content/site";
 import { createMetadata } from "@/lib/metadata";
+import { Emph, PageHero } from "@/components/PageHero";
 
 export const metadata = createMetadata(pageMetadata.blog);
 
@@ -12,18 +13,12 @@ export default function BlogPage() {
   return (
     <>
       <JsonLd variant="blog" path="/blog" title={pageMetadata.blog.title} />
-      <section className="section section-soft">
-        <div className="container-shell max-w-4xl text-center">
-          <p className="eyebrow justify-center">Resources</p>
-          <h1 className="type-page-title mt-4">Operations, Customer Success &amp; Workflow Insights</h1>
-          <p className="type-body-lg mt-5 text-muted">
-            Practical resources for onboarding, support operations, SOPs, Shopify workflows, CRM cleanup, and retention routines.
-          </p>
-          <p className="type-fine mt-4 text-muted">
-            Follow new posts with the <a href="/rss.xml" className="prose-link">RSS feed</a>.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        eyebrow="Resources"
+        title={<>Operations, Customer Success &amp; <Emph>Workflow Insights</Emph></>}
+        lede={<p>Practical resources for onboarding, support operations, SOPs, Shopify workflows, CRM cleanup, and retention routines.</p>}
+        note={<>Follow new posts with the <a href="/rss.xml" className="prose-link">RSS feed</a>.</>}
+      />
       <section className="section">
         <div className="container-shell">
           <p className="eyebrow">Content clusters</p>

@@ -1,6 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
+import { BookCall } from "@/components/BookCall";
 import { CTA } from "@/components/CTA";
+import { Emph, PageHero, PortraitPanel } from "@/components/PageHero";
 import { Eyebrow } from "@/components/Eyebrow";
 import { JsonLd } from "@/components/JsonLd";
 import { Podcast } from "@/components/Podcast";
@@ -15,38 +16,49 @@ export default function AboutPage() {
   return (
     <>
       <JsonLd variant="about" path="/about" title={pageMetadata.about.title} />
-      <section className="section section-soft">
-        <div className="container-shell grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
-          <div className="surface overflow-hidden p-3">
-            <Image src={brand.portraits.desk.src} alt={brand.portraits.desk.alt} width={brand.portraits.desk.width} height={brand.portraits.desk.height} priority sizes="(min-width: 1024px) 45vw, 92vw" className="hero-photo aspect-[4/5] rounded-lg object-cover object-[50%_25%]" />
-          </div>
+      <PageHero
+        eyebrow="About"
+        title={<>About <Emph>Jesel Cura</Emph></>}
+        lede={
+          <p>
+            My work sits at the intersection of operations and customer experience. I help lean teams bring order to
+            onboarding, support workflows, SOPs, CRM visibility, reporting, and recurring customer-facing processes.
+          </p>
+        }
+        actions={
+          <>
+            <BookCall location="about-hero" />
+            <Link href="/experience" className="button button-secondary">See the full experience</Link>
+          </>
+        }
+        aside={<PortraitPanel image={brand.portraits.desk} objectPosition="50% 25%" caption="Inside the work, not advising from outside it." />}
+      />
+
+      <section className="section">
+        <div className="container-shell grid gap-10 lg:grid-cols-[0.75fr_1.25fr] lg:items-start">
           <div>
-            <Eyebrow>About</Eyebrow>
-            <h1 className="type-page-title mt-4">About Jesel Cura</h1>
-            <div className="type-body-lg mt-6 grid gap-4 text-muted">
-              <p>
-                My work sits at the intersection of operations and customer experience. I help lean teams bring order to
-                onboarding, support workflows, SOPs, CRM visibility, reporting, and recurring customer-facing processes.
-              </p>
-              <p>
-                I have spent {years}+ years inside the work rather than advising from outside it: currently as founder and
-                Director of Operations at{" "}
-                <a href={ventures.sagestone.url} target="_blank" rel="noopener" className="prose-link">
-                  {ventures.sagestone.anchor}
-                </a>
-                , and before that leading business development and property operations at Seeto
-                Realty, running ecommerce and payment operations at MintAds, and leading a remote support team at Ethos Support.
-              </p>
-              <p>
-                That mix is the useful part. I have run the onboarding, sat in the support queue, and written the SOPs, so the
-                systems I build fit the tools and constraints a team already has rather than the ones a framework assumes.
-              </p>
-              <p>
-                I am most effective when growth is happening, complexity is increasing, and the business needs calmer operational
-                clarity without adding unnecessary process.
-              </p>
-            </div>
-            <p className="type-body-lg mt-6 text-muted">
+            <Eyebrow>How I work</Eyebrow>
+            <h2 className="type-section-title mt-3">I have run the onboarding, sat in the queue, and written the SOPs</h2>
+          </div>
+          <div className="type-body-lg grid gap-4 text-muted">
+            <p>
+              I have spent {years}+ years inside the work rather than advising from outside it: currently as founder and
+              Director of Operations at{" "}
+              <a href={ventures.sagestone.url} target="_blank" rel="noopener" className="prose-link">
+                {ventures.sagestone.anchor}
+              </a>
+              , and before that leading business development and property operations at Seeto
+              Realty, running ecommerce and payment operations at MintAds, and leading a remote support team at Ethos Support.
+            </p>
+            <p>
+              That mix is the useful part. The systems I build fit the tools and constraints a team already has rather than
+              the ones a framework assumes.
+            </p>
+            <p>
+              I am most effective when growth is happening, complexity is increasing, and the business needs calmer operational
+              clarity without adding unnecessary process.
+            </p>
+            <p>
               Explore my <Link href="/services" className="prose-link">services</Link>, review{" "}
               <Link href="/case-studies" className="prose-link">case studies</Link>, or read the{" "}
               <Link href="/experience" className="prose-link">full experience</Link>.
@@ -55,7 +67,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="section">
+      <section className="section section-soft">
         <div className="container-shell grid gap-10 lg:grid-cols-[0.75fr_1.25fr] lg:items-start">
           <div>
             <Eyebrow>Where this comes from</Eyebrow>
@@ -81,7 +93,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="section section-soft">
+      <section className="section">
         <div className="container-shell">
           <Eyebrow>Who I typically help</Eyebrow>
           <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
@@ -95,7 +107,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="section">
+      <section className="section section-soft">
         <div className="container-shell">
           <Eyebrow>Calm Systems for Recurring Work</Eyebrow>
           <h2 className="type-section-title mt-3 max-w-3xl">A practical framework for customer operations that keep repeating</h2>
