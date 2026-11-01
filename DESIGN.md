@@ -228,10 +228,17 @@ Motion is part of the voice, but it is spent in a few places rather than sprinkl
 
 ## 8. Logo assets
 
-The wordmark is the `Wordmark` component (`src/components/Wordmark.tsx`): a Mango disc with a Sunset Coral "moon" over a JC monogram, then "JESEL **CURA**" in Bricolage condensed caps (Deep Sea on light grounds, Moon Pearl on dark; "Cura" is always Sunset Coral). It is markup, not an image, so it stays crisp and picks up the page font.
+**The logo is the original JeselCura Signal Ring mark and is kept as-is through the Moonlit Tide rebrand.** The JC monogram sits inside the open Signal Ring (coral -> gold -> teal arcs, one ~60deg opening), beside the "Jesel**Cura**" wordmark. Its colors are part of the mark and are not re-tinted to the Moonlit Tide palette.
 
-Raster assets are generated from the same artwork:
-- `public/android-chrome-512x512.png`, `-192x192.png`, `apple-touch-icon.png`, `favicon.ico`, `favicon.svg`: the Mango disc, coral moon, and JC on Deep Sea.
-- `public/assets/og-image.png` (1200x630): the share card.
+All logo SVGs carry outlined paths, not `<text>`, so they render identically everywhere.
 
-The older `public/brand/*` and `public/jesel-cura-*.svg` files are the previous Signal Ring artwork. They are no longer referenced by the page chrome; keep them only until the JSON-LD `logo` is switched over, then delete.
+| File | Use |
+| --- | --- |
+| `public/brand/jeselcura-wordmark-plum-no-tagline.svg` | Header (light ground) |
+| `public/brand/jeselcura-wordmark-cloud-no-tagline.svg` | Footer and share image (Deep Sea ground) |
+| `public/brand/jeselcura-wordmark-plum.svg` / `-cloud.svg` | Horizontal lockup with the role line |
+| `public/brand/jeselcura-icon-mark.svg` / `-cloud.svg`, `jeselcura-icon-plum.svg` / `-cloud.svg` | Monogram and square app-icon lockups |
+| `public/favicon.svg`, `favicon.ico`, `apple-touch-icon.png`, `android-chrome-*.png` | Browser and platform icons (original mark) |
+| `public/assets/og-image.png` | Share card: Moonlit Tide layout with the original wordmark |
+
+Reference logo files through `brand` in `src/content/site.ts`; reach for `SignalRing` (`src/components/SignalRing.tsx`) for the decorative ring accent.

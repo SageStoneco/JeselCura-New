@@ -12,4 +12,4 @@ This project has impeccable design context. Read these before any UI work:
 - **Type:** Bricolage Grotesque condensed ALL-CAPS for hero/page/section titles with **one** Instrument Serif italic word (`.serif-accent`); Inter for body; IBM Plex Mono for metrics, tags, eyebrows.
 - **Guardrails:** pair a number with a story and never invent numbers; plain/active/specific copy; bold is not gushing; no glassmorphism or blurred blobs; Moon Pearl ground with Deep Sea anchor bands.
 
-Tokens live in `app/globals.css` (`@theme`; legacy names `plum`/`cloud`/`lavender`/`gold`/`teal` are aliases of the new palette). The wordmark is `src/components/Wordmark.tsx`. Avoid: generic SaaS/corporate, cheap freelancer, loud agency, cold enterprise.
+Tokens live in `app/globals.css` (`@theme`; legacy names `plum`/`cloud`/`lavender`/`gold`/`teal` are aliases of the new palette). The logo stays the original JeselCura Signal Ring wordmark (`public/brand/`, referenced via `brand` in `src/content/site.ts`); do not re-tint it. Avoid: generic SaaS/corporate, cheap freelancer, loud agency, cold enterprise.
