@@ -17,7 +17,7 @@ const podcastSchema = {
   image: `${site.url}${podcast.cover.src}`,
   webFeed: podcast.url,
   author: { "@id": `${site.url}/#person` },
-  sameAs: [podcast.url, podcast.tiktok.url],
+  sameAs: [podcast.url, podcast.appleUrl, podcast.tiktok.url],
 };
 
 const topicTones = [
@@ -67,9 +67,12 @@ export default function PodcastPage() {
                 <span className="pod-display text-xl">63%</span>
               </div>
             </div>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <a href={podcast.url} target="_blank" rel="noopener" className="pod-button bg-pod-mango text-pod-sea">
+            <div className="mt-8 flex flex-col flex-wrap gap-3 sm:flex-row">
+              <a href="/spotify" target="_blank" rel="noopener" className="pod-button bg-pod-mango text-pod-sea">
                 Listen on Spotify
+              </a>
+              <a href="/apple" target="_blank" rel="noopener" className="pod-button bg-pod-foam text-pod-sea">
+                Apple Podcasts
               </a>
               <a href={podcast.tiktok.url} target="_blank" rel="noopener" className="pod-button border border-pod-pearl/40 text-pod-pearl hover:bg-white/10">
                 Clips on TikTok

@@ -1,4 +1,5 @@
 import type { IconName } from "@/lib/icons";
+import { podcastDestinations } from "./podcast-links";
 
 export const site = {
   name: "Jesel Cura",
@@ -46,7 +47,8 @@ export const ventures = {
 export const podcast = {
   name: "The Young and Adulting Podcast with Jess!",
   shortName: "Young and Adulting",
-  url: "https://open.spotify.com/show/69T2Tyr3yLJ1WPFuJtMLHK",
+  url: podcastDestinations.spotify,
+  appleUrl: podcastDestinations.apple,
   embedUrl: "https://open.spotify.com/embed/show/69T2Tyr3yLJ1WPFuJtMLHK?utm_source=generator&theme=0",
   anchor: "The Young and Adulting Podcast with Jess on Spotify",
   tagline: "Real talk on life & career.",
