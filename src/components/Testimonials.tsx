@@ -15,7 +15,7 @@ function Caption({ item }: { item: Testimonial }) {
 }
 
 /**
- * Client feedback on an Ink Plum band: one featured review, three supporting
+ * Client feedback on an Deep Sea band: one featured review, three supporting
  * quotes, and a slow ribbon of short praise and client endorsements.
  */
 export function Testimonials() {

@@ -3,14 +3,13 @@
 This project has impeccable design context. Read these before any UI work:
 
 - **[PRODUCT.md](PRODUCT.md)** — strategy: register (`brand`), platform (`web`), users, positioning, conversion goal, brand personality, anti-references, design principles.
-- **[DESIGN.md](DESIGN.md)** — visual system: colors, typography, elevation, components, do's and don'ts. Source of truth is the **JeselCura Brand Profile Kit**.
+- **[DESIGN.md](DESIGN.md)** — visual system: colors, typography, elevation, components, do's and don'ts. Source of truth is the **Moonlit Tide** brand kit.
 
-**In one line:** Jesel Cura is a fractional Customer Success & Operations consultant. The site is a **bold, warm, colorful — but never chaotic** brand site (North Star *"The Signal Ring"*) whose single goal is to convert qualified visitors into booked discovery calls.
+**In one line:** Jesel Cura is a fractional Customer Success & Operations consultant and host of The Young & Adulting Podcast. The site is a **bold, warm, colorful, but never chaotic** brand site (North Star *"Moonlit Tide"*) whose single goal is to convert qualified visitors into booked discovery calls.
 
 **Brand kit essentials:**
-- **Palette (6 jobs):** Ink Plum `#1F1033` (dark bands, headlines, footer) · Signal Coral `#FF5D73` (the only action color — CTAs, links) · Golden Pulse `#FFB627` (highlights, tags, hover) · Teal Clarity `#00B8A9` (data, success) · Cloud White `#FBF9FF` (ground) · Soft Lavender `#E8E1F5` (tints, cards). Muted text = Muted Plum `#574F63`, never low-opacity gray.
-- **Type (3 roles, never mixed in a line):** Fraunces (display) · Inter (body) · IBM Plex Mono (metrics, tags, eyebrows — the "data voice").
-- **Signal Ring** motif: coral → gold → teal, in that order, open ring. Monogram, favicon, section accent.
-- **Guardrails:** pair a number with a story; plain/active/specific copy; bold ≠ gushing; no glassmorphism; Cloud White ground with Ink Plum anchor bands.
+- **Palette:** Deep Sea `#0F2C4C` (dark bands, headlines, footer) · Sunset Coral `#FF6B57` (the only action color: CTAs, links) · Mango `#FFB627` (highlights, tags, hover) · Seafoam `#7FD6C2` (stickers, data, success) · Moon Pearl `#F7F2E8` (ground) · Sand `#EEE6D6` (tints). Muted text = Muted Slate `#4A5E78`. For coral/seafoam *type* on light grounds use `coral-deep` `#B8361F` / `teal-deep` `#1E7565`.
+- **Type:** Bricolage Grotesque condensed ALL-CAPS for hero/page/section titles with **one** Instrument Serif italic word (`.serif-accent`); Inter for body; IBM Plex Mono for metrics, tags, eyebrows.
+- **Guardrails:** pair a number with a story and never invent numbers; plain/active/specific copy; bold is not gushing; no glassmorphism or blurred blobs; Moon Pearl ground with Deep Sea anchor bands.
 
-Tokens live in `app/globals.css` (`@theme`). Brand assets in `public/brand/`. Avoid: generic SaaS/corporate, cheap freelancer, loud agency, cold enterprise.
+Tokens live in `app/globals.css` (`@theme`; legacy names `plum`/`cloud`/`lavender`/`gold`/`teal` are aliases of the new palette). The wordmark is `src/components/Wordmark.tsx`. Avoid: generic SaaS/corporate, cheap freelancer, loud agency, cold enterprise.

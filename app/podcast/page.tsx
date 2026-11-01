@@ -116,7 +116,7 @@ export default function PodcastPage() {
         <div className="container-shell">
           <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-pod-sea/80">Personal &times; Career</p>
           <h2 id="topics-title" className="pod-display mt-3 max-w-3xl text-[clamp(2.25rem,1.75rem+2.4vw,3.75rem)]">
-            Your personal life and your career, <span className="pod-serif text-[#c23b27]">at the same time.</span>
+            Your personal life and your career, <span className="pod-serif text-coral-deep">at the same time.</span>
           </h2>
           <ul className="mt-10 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
             {podcast.topics.map((topic, index) => (
@@ -152,14 +152,14 @@ export default function PodcastPage() {
           <div>
             <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-pod-sea/80">Your host</p>
             <h2 id="host-title" className="mt-3 font-sans text-[clamp(2rem,1.6rem+1.6vw,3rem)] font-extrabold leading-[1.05] tracking-tight">
-              By day I build calmer systems for growing teams. <span className="pod-serif font-normal text-[#c23b27]">By mic,</span> I figure out life out loud.
+              By day I build calmer systems for growing teams. <span className="pod-serif font-normal text-coral-deep">By mic,</span> I figure out life out loud.
             </h2>
-            <p className="type-body-lg mt-6 text-[#3a4a60]">
+            <p className="type-body-lg mt-6 text-muted">
               I&rsquo;m Jesel, Jess to listeners. I&rsquo;m a Cancer, so I lead with heart; I&rsquo;m also the friend who plans the trip, cracks the joke, and still hits the goal. The show is where both halves of my life meet: the personal stuff we all go through, and the career lessons I&rsquo;m learning in real time.
             </p>
-            <p className="type-body-lg mt-4 text-[#3a4a60]">
+            <p className="type-body-lg mt-4 text-muted">
               Want the work side?{" "}
-              <Link href="/about" className="font-bold text-pod-sea underline decoration-pod-coral decoration-2 underline-offset-4 hover:text-[#c23b27]">
+              <Link href="/about" className="font-bold text-pod-sea underline decoration-pod-coral decoration-2 underline-offset-4 hover:text-coral-deep">
                 Read about my consulting
               </Link>
               .
@@ -172,7 +172,7 @@ export default function PodcastPage() {
       <section className="py-16 sm:py-20" aria-labelledby="join-title">
         <div className="container-shell">
           <h2 id="join-title" className="pod-display text-[clamp(2.25rem,1.75rem+2.4vw,3.75rem)]">
-            Pull up a <span className="pod-serif text-[#c23b27]">chair.</span>
+            Pull up a <span className="pod-serif text-coral-deep">chair.</span>
           </h2>
           <ul className="mt-10 grid gap-5 lg:grid-cols-3">
             {[
@@ -185,11 +185,11 @@ export default function PodcastPage() {
                   <Icon name={item.icon} className="size-6" />
                 </span>
                 <h3 className="font-sans text-xl font-bold tracking-tight">{item.title}</h3>
-                <p className="text-[#3a4a60]">{item.body}</p>
+                <p className="text-muted">{item.body}</p>
                 <a
                   href={item.href}
                   {...(item.href.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})}
-                  className="arrow-link mt-auto inline-flex font-bold text-pod-sea underline decoration-pod-coral decoration-2 underline-offset-4 hover:text-[#c23b27]"
+                  className="arrow-link mt-auto inline-flex font-bold text-pod-sea underline decoration-pod-coral decoration-2 underline-offset-4 hover:text-coral-deep"
                 >
                   {item.cta}
                 </a>

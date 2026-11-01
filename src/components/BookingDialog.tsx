@@ -54,7 +54,7 @@ export function BookingDialog() {
       if (cancelled) return;
       cal("ui", {
         // Signal Coral is the one action colour, so the embed uses it too.
-        cssVarsPerTheme: { light: { "cal-brand": "#FF5D73" }, dark: { "cal-brand": "#FF5D73" } },
+        cssVarsPerTheme: { light: { "cal-brand": "#FF6B57" }, dark: { "cal-brand": "#FF6B57" } },
         hideEventTypeDetails: false,
         layout: "month_view",
       });
@@ -71,7 +71,7 @@ export function BookingDialog() {
         <Dialog.Content
           aria-modal="true"
           aria-describedby={undefined}
-          className="fixed left-1/2 top-1/2 z-[60] flex max-h-[92vh] w-[min(64rem,calc(100vw-2rem))] -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-[20px] border border-[var(--border)] bg-cloud shadow-[0_40px_120px_rgba(31,16,51,0.45)]"
+          className="fixed left-1/2 top-1/2 z-[60] flex max-h-[92vh] w-[min(64rem,calc(100vw-2rem))] -translate-x-1/2 -translate-y-1/2 flex-col overflow-hidden rounded-[20px] border border-[var(--border)] bg-cloud shadow-[0_40px_120px_rgba(15,44,76,0.45)]"
         >
           <div className="flex items-start justify-between gap-4 border-b border-[var(--border)] px-5 py-4 sm:px-6">
             <div>
