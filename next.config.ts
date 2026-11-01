@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { podcastDestinations } from "./src/content/podcast-links";
 
 /* Fonts are self-hosted by next/font, so no fonts.googleapis.com /
    fonts.gstatic.com allowances are needed. The contact form now posts to a
@@ -50,6 +51,10 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // Keep shared podcast shortcuts editable without permanent browser caches.
+      { source: "/listen", destination: "/podcast", permanent: false },
+      { source: "/spotify", destination: podcastDestinations.spotify, permanent: false },
+      { source: "/apple", destination: podcastDestinations.apple, permanent: false },
       { source: "/services/:slug", destination: "/:slug", permanent: true },
       { source: "/expertise", destination: "/services", permanent: true },
       { source: "/work/ecommerce-back-office-operations", destination: "/case-studies/shopify-support-operations-case-study", permanent: true },

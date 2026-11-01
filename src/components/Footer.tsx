@@ -30,6 +30,10 @@ export function Footer() {
               <Icon name="mic" className="size-4 text-gold" />
               {podcast.name}
             </Link>
+            <nav aria-label="Listen to the podcast" className="footer-text mt-3 flex flex-wrap gap-x-4 gap-y-2 font-medium text-lavender">
+              <a href="/spotify" target="_blank" rel="noopener" className="underline decoration-coral/60 decoration-2 underline-offset-4 transition-colors hover:text-coral">Spotify</a>
+              <a href="/apple" target="_blank" rel="noopener" className="underline decoration-coral/60 decoration-2 underline-offset-4 transition-colors hover:text-coral">Apple Podcasts</a>
+            </nav>
           </div>
         </div>
         <div>

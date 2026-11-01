@@ -35,12 +35,20 @@ export function Podcast() {
                 Explore the show
               </Link>
               <a
-                href={podcast.url}
+                href="/spotify"
                 target="_blank"
                 rel="noopener"
                 className="arrow-link inline-flex font-bold text-pod-pearl underline decoration-pod-coral decoration-2 underline-offset-4 transition-colors hover:text-pod-mango"
               >
                 Listen on Spotify
+              </a>
+              <a
+                href="/apple"
+                target="_blank"
+                rel="noopener"
+                className="arrow-link inline-flex font-bold text-pod-pearl underline decoration-pod-coral decoration-2 underline-offset-4 transition-colors hover:text-pod-mango"
+              >
+                Apple Podcasts
               </a>
             </div>
           </div>
