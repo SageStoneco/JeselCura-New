@@ -7,6 +7,7 @@ import { FAQAccordion } from "@/components/FAQAccordion";
 import { faqItems, workStarts } from "@/content/site";
 import { getService, services } from "@/content/services";
 import { createMetadata } from "@/lib/metadata";
+import { GlancePanel, PageHero } from "@/components/PageHero";
 
 type PageProps = { params: Promise<{ slug: string }> };
 
@@ -35,18 +36,25 @@ export default async function ServiceLandingPage({ params }: PageProps) {
   return (
     <>
       <JsonLd variant="service" path={`/${service.slug}`} title={service.title} description={service.description} breadcrumbs={[{ name: "Home", path: "/" }, { name: "Services", path: "/services" }, { name: service.shortTitle, path: `/${service.slug}` }]} />
-      <section className="section section-soft">
-        <div className="container-shell max-w-4xl">
-          <p className="eyebrow">{service.eyebrow}</p>
-          <h1 className="type-page-title mt-4">{service.title}</h1>
-          <p className="type-body-lg mt-5 text-muted">{service.heroSubtitle ?? service.summary}</p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+      <PageHero
+        back={{ href: "/services", label: "All services" }}
+        eyebrow={service.eyebrow}
+        title={service.title}
+        lede={<p>{service.heroSubtitle ?? service.summary}</p>}
+        actions={
+          <>
             <BookCall location="service-hero" />
             <Link href="/services" className="button button-secondary">Compare Services</Link>
-          </div>
-          <p className="type-fine mt-4 max-w-2xl font-semibold text-muted">{service.microcopy ?? "We will spend 30 to 45 minutes mapping the current workflow and the clearest next step."}</p>
-        </div>
-      </section>
+          </>
+        }
+        note={service.microcopy ?? "We will spend 30 to 45 minutes mapping the current workflow and the clearest next step."}
+        aside={
+          <GlancePanel
+            label="What improves"
+            items={service.outcomes.map((item) => ({ title: item }))}
+          />
+        }
+      />
       <section className="section">
         <div className="container-shell grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
           <div className="surface p-6">
@@ -63,40 +71,31 @@ export default async function ServiceLandingPage({ params }: PageProps) {
         </div>
       </section>
       <section className="section section-soft">
-        <div className="container-shell grid gap-8 md:grid-cols-2">
+        <div className="container-shell">
           <div>
             <p className="eyebrow">What we work on</p>
             <h2 className="type-subsection-title mt-3">Workflow cleanup areas</h2>
-            <ul className="mt-5 grid gap-3">
+            <ul className="mt-5 grid gap-3 md:grid-cols-2">
               {workOn.map((item) => (
-                <li key={item} className="surface type-card-body p-4 font-semibold text-muted">{item}</li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <p className="eyebrow">Outcomes</p>
-            <h2 className="type-subsection-title mt-3">What improves</h2>
-            <ul className="mt-5 grid gap-3">
-              {service.outcomes.map((item) => (
                 <li key={item} className="surface type-card-body p-4 font-semibold text-muted">{item}</li>
               ))}
             </ul>
           </div>
         </div>
       </section>
-      <section className="section">
+      <section className="on-plum section bg-plum text-cloud">
         <div className="container-shell">
-          <p className="eyebrow">How engagements work</p>
-          <h2 className="type-section-title mt-3 max-w-3xl">A practical path from friction to operating rhythm</h2>
-          <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+          <p className="eyebrow text-gold">How engagements work</p>
+          <h2 className="type-section-title mt-3 max-w-3xl text-cloud">A practical path from friction to operating rhythm</h2>
+          <ol className="stagger mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
             {workStarts.map((step, index) => (
-              <article key={step.title} className="surface p-6">
-                <p className="type-fine font-bold text-gold">Step {index + 1}</p>
-                <h3 className="type-card-title-sm mt-3">{step.title}</h3>
-                <p className="type-card-body mt-3 text-muted">{step.body}</p>
-              </article>
+              <li key={step.title} className="rounded-[16px] border border-white/12 bg-white/[0.04] p-7">
+                <p className="font-mono text-sm font-semibold tracking-[0.14em] text-gold tabular-nums">{String(index + 1).padStart(2, "0")}</p>
+                <h3 className="type-card-title-sm mt-4 text-cloud">{step.title}</h3>
+                <p className="type-card-body mt-3 text-lavender">{step.body}</p>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
       <section className="section">

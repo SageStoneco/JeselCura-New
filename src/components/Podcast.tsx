@@ -1,42 +1,48 @@
+import Link from "next/link";
 import { Icon } from "@/components/Icon";
-import { SignalRing } from "@/components/SignalRing";
 import { podcast } from "@/content/site";
 
 /**
- * Jesel's podcast on an Ink Plum card: the pitch on the left, Spotify's own
- * show player on the right. The player is the only place Spotify's colors
- * appear, the same way Kuha's colors stay inside its screenshots.
+ * Jesel's podcast on About and Resources, in the podcast sub-brand
+ * ("Moonlit Tide"): the pitch on the left, Spotify's own show player on the
+ * right. Spotify's colours appear only inside that player.
  */
 export function Podcast() {
   return (
     <section className="section" aria-labelledby="podcast-title">
       <div className="container-shell">
-        <div className="on-plum relative grid gap-10 overflow-hidden rounded-[24px] bg-plum p-7 text-cloud md:p-10 lg:grid-cols-[1fr_1.05fr] lg:items-center lg:p-12">
-          <SignalRing className="ring-draw pointer-events-none absolute -right-10 -top-10 size-40 rotate-[-20deg] [--ring-delay:120]" />
+        <div className="pod relative grid gap-10 overflow-hidden rounded-[24px] bg-pod-sea p-7 text-pod-pearl md:p-10 lg:grid-cols-[1fr_1.05fr] lg:items-center lg:p-12">
+          <span aria-hidden="true" className="pointer-events-none absolute -right-16 -top-16 size-48 rounded-full bg-pod-coral/90" />
           <div className="relative min-w-0">
-            <p className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-gold">
+            <p className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-pod-foam">
               <Icon name="mic" className="size-4" />
               The podcast
             </p>
-            <h2 id="podcast-title" className="type-section-title-compact mt-4 text-cloud">
-              {podcast.name}
+            <h2 id="podcast-title" className="pod-display mt-4 text-[clamp(2.25rem,1.75rem+2vw,3.25rem)]">
+              Young <span className="pod-serif text-pod-coral">&amp;</span> <span className="text-pod-mango">Adulting</span>
             </h2>
-            <p className="type-body-lg mt-5 text-lavender">{podcast.description}</p>
+            <p className="pod-serif mt-3 text-2xl text-pod-foam">{podcast.tagline}</p>
+            <p className="type-body-lg mt-5 text-pod-pearl/90">{podcast.description}</p>
             <ul className="mt-6 flex flex-wrap gap-2" aria-label="Topics">
               {podcast.topics.map((topic) => (
-                <li key={topic} className="rounded-full border border-teal/50 px-3 py-1 font-mono text-xs font-semibold uppercase tracking-[0.1em] text-cloud">
-                  {topic}
+                <li key={topic.title} className="rounded-full border border-pod-foam/60 px-3 py-1 font-mono text-xs font-semibold uppercase tracking-[0.1em] text-pod-pearl">
+                  {topic.title}
                 </li>
               ))}
             </ul>
-            <a
-              href={podcast.url}
-              target="_blank"
-              rel="noopener"
-              className="arrow-link mt-8 inline-flex font-bold text-cloud underline decoration-coral decoration-2 underline-offset-4 transition-colors hover:text-gold"
-            >
-              Listen on Spotify
-            </a>
+            <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+              <Link href="/podcast" className="pod-button bg-pod-mango text-pod-sea">
+                Explore the show
+              </Link>
+              <a
+                href={podcast.url}
+                target="_blank"
+                rel="noopener"
+                className="arrow-link inline-flex font-bold text-pod-pearl underline decoration-pod-coral decoration-2 underline-offset-4 transition-colors hover:text-pod-mango"
+              >
+                Listen on Spotify
+              </a>
+            </div>
           </div>
           <div className="relative min-w-0">
             <iframe

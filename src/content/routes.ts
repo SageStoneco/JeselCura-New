@@ -8,6 +8,7 @@ export const canonicalRoutes = [
   "/faq",
   "/contact",
   "/blog",
+  "/podcast",
   "/fractional-customer-success-manager",
   "/customer-success-operations-consultant",
   "/shopify-operations-support",

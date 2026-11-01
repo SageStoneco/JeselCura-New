@@ -7,6 +7,7 @@ import { MarkdownBody } from "@/components/MarkdownBody";
 import { site, contactInfo } from "@/content/site";
 import { blogPosts, getPost } from "@/content/blog";
 import { createMetadata } from "@/lib/metadata";
+import { PageHero } from "@/components/PageHero";
 
 type PageProps = { params: Promise<{ slug: string }> };
 
@@ -56,24 +57,23 @@ export default async function BlogPostPage({ params }: PageProps) {
       <ReadProgress />
       <JsonLd variant="breadcrumb" breadcrumbs={[{ name: "Home", path: "/" }, { name: "Blog", path: "/blog" }, { name: post.title, path: `/blog/${post.slug}` }]} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
-      <section className="section section-soft">
-        <div className="container-shell max-w-3xl">
-          <Link href="/blog" className="type-fine font-bold text-muted hover:text-plum">All resources</Link>
-          <p className="eyebrow mt-8">{post.category}</p>
-          <h1 className="type-page-title mt-4">{post.title}</h1>
-          <p className="type-body-lg mt-5 text-muted">{post.excerpt}</p>
-          <p className="type-fine mt-5 text-muted">
-            <time dateTime={post.datePublished}>{post.date}</time> · {post.readTime}
-          </p>
-          {post.tags.length > 0 ? (
-            <ul className="mt-5 flex flex-wrap gap-2" aria-label="Tags">
-              {post.tags.map((tag) => (
-                <li key={tag} className="rounded-full border border-[var(--border)] bg-cloud px-3 py-1 font-mono text-xs font-semibold uppercase tracking-[0.1em] text-muted">{tag}</li>
-              ))}
-            </ul>
-          ) : null}
-        </div>
-      </section>
+      <PageHero
+        back={{ href: "/blog", label: "All resources" }}
+        eyebrow={post.category}
+        title={post.title}
+        lede={<p>{post.excerpt}</p>}
+      >
+        <p className="font-mono text-xs font-semibold uppercase tracking-[0.12em] text-muted">
+          <time dateTime={post.datePublished}>{post.date}</time> · {post.readTime}
+        </p>
+        {post.tags.length > 0 ? (
+          <ul className="mt-4 flex flex-wrap gap-2" aria-label="Tags">
+            {post.tags.map((tag) => (
+              <li key={tag} className="rounded-full border border-[var(--border)] bg-cloud px-3 py-1 font-mono text-xs font-semibold uppercase tracking-[0.1em] text-muted">{tag}</li>
+            ))}
+          </ul>
+        ) : null}
+      </PageHero>
       <article className="section">
         <div className="container-shell max-w-3xl">
           <MarkdownBody blocks={post.body} />

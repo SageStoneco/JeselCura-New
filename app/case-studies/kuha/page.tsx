@@ -71,9 +71,10 @@ export default function KuhaCaseStudyPage() {
         breadcrumbs={[{ name: "Home", path: "/" }, { name: "Case Studies", path: "/case-studies" }, { name: kuha.name, path: kuha.path }]}
       />
 
-      <section className="section section-soft">
-        <div className="container-shell max-w-4xl">
-          <Link href="/case-studies" className="type-fine font-bold text-muted hover:text-plum">All case studies</Link>
+      {/* Same hero frame as every other inner page (.page-hero), keeping Kuha's logo and facts. */}
+      <section className="page-hero">
+        <div className="container-shell relative max-w-4xl py-12 sm:py-16 lg:py-20">
+          <div><Link href="/case-studies" className="arrow-link arrow-link-back type-fine inline-flex font-bold text-muted hover:text-plum">All case studies</Link></div>
           <div className="mb-5 mt-8 flex items-center gap-4">
             <Image
               src={kuha.logo.src}
@@ -86,7 +87,7 @@ export default function KuhaCaseStudyPage() {
             />
             <p className="eyebrow">{kuha.category}</p>
           </div>
-          <h1 className="type-page-title mt-4">{kuha.title}</h1>
+          <h1 className="type-page-title mt-4 text-plum">{kuha.title}</h1>
           <p className="type-body-lg mt-5 text-muted">{kuha.summary}</p>
           <p className="type-body-lg mt-4 text-muted">
             I founded and built{" "}

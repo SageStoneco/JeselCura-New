@@ -169,11 +169,24 @@ The system is mostly flat, with depth from **tonal layering of committed color**
 ### Signature: The Signal Ring
 The three-arc open ring (coral → gold → teal, tilted -20°) appears as the JC monogram, the favicon, and a section/hero accent. It is the brand's load-bearing motif; use it to carry energy where a page would otherwise reach for decoration.
 
-### Podcast
-- An Ink Plum card (`Podcast.tsx`) on About and Resources: mono "The podcast" label with the mic icon, the show name in Fraunces, a plain description, teal-outlined topic tags, and a coral-underlined "Listen on Spotify" link. Spotify's own show player sits beside it, and Spotify's colors appear only inside that player, the same rule as Kuha's screenshots. The footer links the show under "Host of". No listener numbers until real ones are supplied.
+### Inner-page hero (`PageHero.tsx`)
+Every page except the homepage and `/podcast` opens with the same hero so the site reads as one system:
+- **Frame:** `.page-hero` — Cloud White fading into a whisper of Soft Lavender, with a 3px Signal Ring rule (coral → gold → teal, in order) along the bottom edge.
+- **Content:** optional back link (detail pages), mono eyebrow, Fraunces page title with **one** emphasized phrase (`<Emph>`: coral-deep text + Golden Pulse underline), Inter lede, the standard button row, and an optional reassurance note. Entrance reuses the homepage `hero-reveal` sequence.
+- **Right column (optional):** `PortraitPanel` (portrait in the Ink Plum hero frame with the ring on its corner) for people pages — About, Experience, Contact; or `GlancePanel` (Ink Plum card, mono gold numbers, Fraunces items) for offer pages — Services (core services), Operations Audit (how it runs), service pages (what improves), case studies (results snapshot). Glance items must come from existing content; never invent numbers.
+- **No right column:** a large, faint Signal Ring sits off the right edge on desktop (Blog, Case Studies, FAQ).
+- The 404 uses the same frame with the open ring around "404" and links to the four most-visited destinations.
+
+### Podcast (sub-brand: "Moonlit Tide")
+The Young & Adulting Podcast is a personal + career show with its own look, kept as a **scoped sub-brand** so it never dilutes the consulting system.
+- **Scope:** only inside a `.pod` wrapper — the homepage "Beyond the work" card (`PodcastBand.tsx`), the About/Resources card (`Podcast.tsx`), and the `/podcast` page body. The header, footer, and every consulting section stay in the Signal Ring kit.
+- **Palette** (Tailwind `pod-*` tokens in `app/globals.css`): Deep Sea `#0F2C4C` ground, Sunset Coral `#FF6B57`, Mango `#FFB627` (same hex as Golden Pulse — the bridge between the two brands), Seafoam `#7FD6C2`, Moon Pearl `#F7F2E8`. Coral as small text on Pearl uses `#C23B27` for contrast.
+- **Type:** Bricolage Grotesque condensed caps (`.pod-display`) with one Instrument Serif italic word (`.pod-serif`); Inter for body. Both podcast faces load with `preload: false`.
+- **Signature:** the "Adulting in progress… 63%" bar (`.pod-progress`), the "with Jess" sticker, solid circle shapes (no blur), mango primary buttons (`.pod-button`).
+- Spotify's colours appear only inside its player. The homepage section heading above the card stays in Fraunces so the page still reads as Jesel's site. No listener numbers until real ones are supplied.
 
 ### Navigation & Sticky CTA
-- **Header:** JeselCura wordmark on Cloud White; Inter nav links (Services, Operations Audit, Case Studies, Resources, About; the logo is the way home); coral "Book a call". A soft shadow arrives once the page scrolls.
+- **Header:** JeselCura wordmark on Cloud White; Inter nav links (Services, Operations Audit, Case Studies, Resources, About, Podcast; the logo is the way home); coral "Book a call". A soft shadow arrives once the page scrolls.
 - **Current page:** links carry a 3px Signal Ring underline (coral, gold, teal, in order) that draws in from the left on hover and stays drawn on the current page. Services counts as current on every service page.
 - **Services mega-menu:** the four core services with teal line icons and a one-line description (`navBlurb` in `services.ts`), the remaining services as text links, and an Ink Plum "Not sure where to start?" panel that points at the Operations Audit. Items stagger in when it opens; Escape and clicking away close it.
 - **Mobile:** the hamburger folds into an X and opens a full-height sheet with large Fraunces links (current page in coral), a two-by-two grid of core services, and Book a call with the email address at the bottom. Navigating closes it.
