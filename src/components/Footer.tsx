@@ -56,6 +56,16 @@ export function Footer() {
                 FAQ
               </Link>
             </li>
+            <li>
+              <Link href="/health-check" className="transition-colors hover:text-coral">
+                Ops Health Check
+              </Link>
+            </li>
+            <li>
+              <Link href="/podcast" className="transition-colors hover:text-coral">
+                Podcast
+              </Link>
+            </li>
           </ul>
         </div>
         <div>

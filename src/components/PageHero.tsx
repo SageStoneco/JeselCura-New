@@ -135,10 +135,13 @@ export function GlancePanel({
   label,
   items,
   footer,
+  numbered = true,
 }: {
   label: ReactNode;
   items: { title: ReactNode; body?: ReactNode; href?: string }[];
   footer?: ReactNode;
+  /** Numbers only mean something for a sequence; facts get a plain marker. */
+  numbered?: boolean;
 }) {
   return (
     <div className="on-plum relative overflow-hidden rounded-[26px] bg-plum p-7 text-cloud shadow-[0_34px_100px_rgba(15,44,76,0.22)] sm:p-8">
@@ -148,7 +151,11 @@ export function GlancePanel({
         {items.map((item, index) => {
           const inner = (
             <>
-              <span className="font-mono text-sm font-semibold tabular-nums text-gold">{String(index + 1).padStart(2, "0")}</span>
+              {numbered ? (
+                <span className="font-mono text-sm font-semibold tabular-nums text-gold">{String(index + 1).padStart(2, "0")}</span>
+              ) : (
+                <span aria-hidden className="mt-2 block size-2 rounded-full bg-gold" />
+              )}
               <span className="min-w-0">
                 <span className="block font-heading text-lg font-semibold leading-snug text-cloud">{item.title}</span>
                 {item.body ? <span className="type-fine mt-1 block text-lavender">{item.body}</span> : null}

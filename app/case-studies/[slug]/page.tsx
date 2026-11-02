@@ -32,7 +32,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
   return (
     <>
       <ReadProgress />
-      <JsonLd variant="breadcrumb" breadcrumbs={[{ name: "Home", path: "/" }, { name: "Case Studies", path: "/case-studies" }, { name: study.title, path: `/case-studies/${study.slug}` }]} />
+      <JsonLd variant="article" title={study.title} description={study.metadataDescription ?? study.excerpt} breadcrumbs={[{ name: "Home", path: "/" }, { name: "Case Studies", path: "/case-studies" }, { name: study.title, path: `/case-studies/${study.slug}` }]} />
       <PageHero
         back={{ href: "/case-studies", label: "All case studies" }}
         eyebrow={study.category}
@@ -43,6 +43,25 @@ export default async function CaseStudyPage({ params }: PageProps) {
       />
       <section className="section">
         <div className="container-shell grid gap-6 lg:grid-cols-2">
+          {study.metrics?.length ? (
+            <article className="surface p-6 lg:col-span-2" aria-labelledby="metrics-title">
+              <h2 id="metrics-title" className="type-card-title">Before and after</h2>
+              <dl className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {study.metrics.map((m) => (
+                  <div key={m.label} className="rounded-[12px] bg-lavender/55 p-5">
+                    <dt className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-muted">{m.label}</dt>
+                    <dd className="mt-2 flex flex-wrap items-baseline gap-x-2 font-heading text-2xl text-plum tabular-nums">
+                      <span className="text-muted line-through decoration-coral/60">{m.before}</span>
+                      <span aria-hidden className="text-coral-deep">&rarr;</span>
+                      <span className="sr-only">to</span>
+                      <span>{m.after}</span>
+                    </dd>
+                    {m.note ? <p className="type-fine mt-2 text-muted">{m.note}</p> : null}
+                  </div>
+                ))}
+              </dl>
+            </article>
+          ) : null}
           <article className="surface p-6"><h2 className="type-card-title">Context</h2><p className="type-card-body mt-4 text-muted">{study.context}</p></article>
           <article className="surface p-6"><h2 className="type-card-title">Operational challenge</h2><p className="type-card-body mt-4 text-muted">{study.problem}</p></article>
           <article className="surface p-6"><h2 className="type-card-title">Lessons for similar teams</h2><ul className="marker-list type-card-body mt-4 grid gap-3 text-muted">{study.learnings.map((item) => <li key={item}>{item}</li>)}</ul></article>

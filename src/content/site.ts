@@ -14,7 +14,7 @@ export const contactInfo = {
   role: "Fractional Customer Success & Operations Consultant",
   email: "hello@jeselcura.me",
   location: "Remote, working across global time zones",
-  calendar: "https://cal.com/jeselcura",
+  calendar: "https://cal.com/jeselcura/30min",
   linkedin: "https://www.linkedin.com/in/jeselcura",
   upwork: "https://www.upwork.com/freelancers/jeselcura",
 };
@@ -105,6 +105,21 @@ export const brand = {
   },
 };
 
+/**
+ * The Operations Audit as a product. `duration` and `fee` render on the audit
+ * page, in its FAQ and in the Service schema as soon as they are set. Fill them
+ * with the real terms (e.g. duration: "10 business days", fee: "US$2,500",
+ * feeFrom: true, priceUsd: 2500). Left unset, nothing about time or price shows.
+ */
+export const auditOffer: {
+  duration?: string;
+  fee?: string;
+  /** true renders the fee as "From …". */
+  feeFrom?: boolean;
+  /** Numeric price for schema.org offers. */
+  priceUsd?: number;
+} = {};
+
 /** Primary navigation. The logo is the way home, so Home is not listed here. */
 export const navLinks = [
   { label: "Services", href: "/services" },
@@ -112,7 +127,6 @@ export const navLinks = [
   { label: "Case Studies", href: "/case-studies" },
   { label: "Resources", href: "/blog" },
   { label: "About", href: "/about" },
-  { label: "Podcast", href: "/podcast" },
 ] as const;
 
 export const pageMetadata = {
@@ -157,6 +171,18 @@ export const pageMetadata = {
     title: "About Jesel Cura | Customer Success & Operations Consultant",
     description:
       "Learn about Jesel Cura, a fractional customer success and operations consultant helping SaaS, Shopify, ecommerce, service, and real estate teams.",
+  },
+  podcastEpisodes: {
+    path: "/podcast/episodes",
+    title: "Young & Adulting Podcast Episodes | Jesel Cura",
+    description:
+      "Every episode of Young & Adulting with Jess, with show notes and an on-site player: real talk on life, love, money, and building a career in your 20s.",
+  },
+  healthCheck: {
+    path: "/health-check",
+    title: "Customer Ops Health Check | Jesel Cura",
+    description:
+      "A free 3-minute self-assessment for SaaS and Shopify teams: score your onboarding, support, SOPs, CRM, and handoffs, and see which area to fix first.",
   },
   faq: {
     path: "/faq",

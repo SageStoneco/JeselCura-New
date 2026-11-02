@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { track } from "@vercel/analytics";
+import { trackConversion } from "@/lib/analytics";
 
 type Status = "idle" | "submitting" | "success" | "error";
 
@@ -16,8 +16,11 @@ const TOPICS = [
 
 const ENGAGEMENTS = ["Not sure yet", "Project-based", "Monthly retainer", "Fractional partnership"];
 
+/* Ranges, not a price list: it lets the reply be specific about scope. */
+const BUDGETS = ["Not sure yet", "Under US$2,000", "US$2,000 to 5,000", "US$5,000 to 10,000", "US$10,000+", "Monthly retainer budget"];
+
 const inputClass =
-  "w-full min-w-0 rounded-lg border border-[var(--border)] bg-white px-4 py-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-plum";
+  "w-full min-w-0 rounded-lg border border-[var(--border)] bg-white px-4 py-3 [&:not(textarea)]:h-12 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-plum";
 
 export function ContactForm({ email }: { email: string }) {
   const formRef = useRef<HTMLFormElement>(null);
@@ -43,7 +46,7 @@ export function ContactForm({ email }: { email: string }) {
       if (data.ok) {
         setStatus("success");
         setMessage(data.message ?? "Thanks, your message is on its way.");
-        track("contact_form_submit");
+        trackConversion("contact_form_submit", { topic: String(new FormData(form).get("topic") ?? "") });
         form.reset();
         return;
       }
@@ -133,7 +136,7 @@ export function ContactForm({ email }: { email: string }) {
           <input id="website" name="website" autoComplete="url" className={inputClass} {...a11y("website")} />
           {fieldError("website")}
         </label>
-        <label htmlFor="topic" className="type-card-body grid min-w-0 gap-2 font-semibold">
+        <label htmlFor="topic" className="type-card-body grid min-w-0 content-start gap-2 font-semibold">
           What do you need help with?
           <select id="topic" name="topic" required className={inputClass} defaultValue="" {...a11y("topic")}>
             <option value="">Select a focus area</option>
@@ -143,11 +146,20 @@ export function ContactForm({ email }: { email: string }) {
           </select>
           {fieldError("topic")}
         </label>
-        <label htmlFor="budget" className="type-card-body grid min-w-0 gap-2 font-semibold">
+        <label htmlFor="budget" className="type-card-body grid min-w-0 content-start gap-2 font-semibold">
           Engagement type
           <select id="budget" name="budget" className={inputClass} defaultValue="">
             <option value="">Select engagement type</option>
             {ENGAGEMENTS.map((option) => (
+              <option key={option}>{option}</option>
+            ))}
+          </select>
+        </label>
+        <label htmlFor="budget_range" className="type-card-body grid min-w-0 content-start gap-2 font-semibold sm:col-span-2">
+          Budget range <span className="type-fine font-medium text-muted">(optional)</span>
+          <select id="budget_range" name="budget_range" className={inputClass} defaultValue="">
+            <option value="">Select a range</option>
+            {BUDGETS.map((option) => (
               <option key={option}>{option}</option>
             ))}
           </select>

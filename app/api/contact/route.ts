@@ -4,16 +4,17 @@ import { contactInfo } from "@/content/site";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-type Field = { key: string; label: string; required: boolean; max: number };
+type Field = { key: string; label: string; required: boolean; max: number; missing?: string };
 
 const FIELDS: Field[] = [
-  { key: "name", label: "Full name", required: true, max: 120 },
-  { key: "email", label: "Email address", required: true, max: 200 },
+  { key: "name", label: "Full name", required: true, max: 120, missing: "Enter your name." },
+  { key: "email", label: "Email address", required: true, max: 200, missing: "Enter your email address." },
   { key: "company", label: "Company / business", required: false, max: 160 },
   { key: "website", label: "Website", required: false, max: 200 },
-  { key: "topic", label: "What do you need help with?", required: true, max: 80 },
+  { key: "topic", label: "What do you need help with?", required: true, max: 80, missing: "Choose a focus area." },
   { key: "budget", label: "Engagement type", required: false, max: 80 },
-  { key: "message", label: "Message", required: true, max: 5000 },
+  { key: "budget_range", label: "Budget range", required: false, max: 80 },
+  { key: "message", label: "Message", required: true, max: 5000, missing: "Add a short message about what you want to fix." },
 ];
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -86,7 +87,7 @@ function readBody(form: FormData) {
     const raw = form.get(field.key);
     const value = typeof raw === "string" ? raw.trim() : "";
     if (field.required && !value) {
-      errors[field.key] = `${field.label} is required.`;
+      errors[field.key] = field.missing ?? `${field.label} is required.`;
     } else if (value.length > field.max) {
       errors[field.key] = `${field.label} must be ${field.max} characters or fewer.`;
     }

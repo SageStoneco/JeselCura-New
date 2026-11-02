@@ -14,14 +14,28 @@ const CAL_BOOKING_HOST = "https://cal.com";
 /* The podcast section frames Spotify's show player. Its audio and artwork load
    inside that frame under Spotify's own policy. */
 const SPOTIFY_EMBED_HOST = "https://open.spotify.com";
+/* Podcast audio for the on-site player. Enclosure URLs point at anchor.fm, which
+   302s to the host's CloudFront bucket; the bucket name is not part of the feed
+   contract, so any CloudFront host is allowed for media only. */
+const PODCAST_AUDIO_HOSTS = "https://anchor.fm https://*.cloudfront.net";
+/* Metricool's tracking pixel (see app/layout.tsx) is a plain image request. */
+const METRICOOL_HOST = "https://tracker.metricool.com";
+
+/* Ad pixels are opt-in. The LinkedIn Insight Tag loads from snap.licdn.com and
+   reports to px.ads.linkedin.com; both are allowed only when the partner ID is
+   configured, so an unused ad platform never widens the policy. */
+const LINKEDIN = process.env.NEXT_PUBLIC_LINKEDIN_PARTNER_ID
+  ? { script: " https://snap.licdn.com", img: " https://px.ads.linkedin.com", connect: " https://px.ads.linkedin.com" }
+  : { script: "", img: "", connect: "" };
 
 const contentSecurityPolicy = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline' ${CAL_EMBED_HOST} https://www.googletagmanager.com`,
+  `script-src 'self' 'unsafe-inline' ${CAL_EMBED_HOST} https://www.googletagmanager.com${LINKEDIN.script}`,
   "style-src 'self' 'unsafe-inline'",
   "font-src 'self'",
-  "img-src 'self' data: blob: https://www.jeselcura.me https://*.google-analytics.com https://www.googletagmanager.com",
-  `connect-src 'self' ${CAL_EMBED_HOST} ${CAL_BOOKING_HOST} https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com`,
+  `media-src 'self' ${PODCAST_AUDIO_HOSTS}`,
+  `img-src 'self' data: blob: https://www.jeselcura.me https://*.google-analytics.com https://www.googletagmanager.com ${METRICOOL_HOST}${LINKEDIN.img}`,
+  `connect-src 'self' ${CAL_EMBED_HOST} ${CAL_BOOKING_HOST} https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com${LINKEDIN.connect}`,
   `frame-src ${CAL_EMBED_HOST} ${CAL_BOOKING_HOST} ${SPOTIFY_EMBED_HOST}`,
   "frame-ancestors 'self'",
   "base-uri 'self'",
@@ -30,6 +44,9 @@ const contentSecurityPolicy = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  images: {
+    remotePatterns: [{ protocol: "https", hostname: "d3t3ozftmdmh3i.cloudfront.net", pathname: "/staging/**" }],
+  },
   async headers() {
     return [
       {

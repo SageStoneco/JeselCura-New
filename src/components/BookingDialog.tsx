@@ -4,6 +4,7 @@ import * as Dialog from "@radix-ui/react-dialog";
 import Cal, { getCalApi } from "@calcom/embed-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { onBookingRequested } from "@/lib/booking-dialog";
+import { trackConversion, trackEvent } from "@/lib/analytics";
 import { bookingCta, contactInfo } from "@/content/site";
 
 const CAL_NAMESPACE = "discovery";
@@ -24,11 +25,14 @@ export function BookingDialog() {
   // Kept mounted after the first open so reopening does not refetch the embed.
   const [hasOpened, setHasOpened] = useState(false);
   const triggerRef = useRef<HTMLElement | null>(null);
+  const locationRef = useRef("unknown");
 
   useEffect(
     () =>
       onBookingRequested((request) => {
         triggerRef.current = request.trigger;
+        locationRef.current = request.location;
+        trackEvent("booking_dialog_open", { location: request.location });
         setHasOpened(true);
         setOpen(true);
       }),
@@ -57,6 +61,12 @@ export function BookingDialog() {
         cssVarsPerTheme: { light: { "cal-brand": "#FF6B57" }, dark: { "cal-brand": "#FF6B57" } },
         hideEventTypeDetails: false,
         layout: "month_view",
+      });
+      /* A booked call happens inside the Cal.com frame, so this callback is the
+         only first-party signal that it happened. It is the site's key event. */
+      cal("on", {
+        action: "bookingSuccessful",
+        callback: () => trackConversion("book_call_complete", { location: locationRef.current }),
       });
     })();
     return () => {

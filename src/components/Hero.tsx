@@ -29,12 +29,17 @@ export function Hero() {
       <section className="on-plum relative overflow-hidden bg-sea text-pearl">
         <div className="container-shell relative grid items-center gap-12 py-12 sm:py-16 lg:min-h-[calc(100dvh-64px-4.5rem)] lg:grid-cols-[minmax(0,1.2fr)_minmax(340px,0.8fr)] lg:gap-14 lg:py-16">
           <div className="min-w-0">
-            <p className="hero-reveal flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-foam">
-              <span aria-hidden="true" className="size-2 rounded-full bg-coral" />
-              Fractional Customer Success &amp; Operations
-            </p>
-            <h1 className="hero-reveal type-hero mt-5 max-w-[11em] break-words text-pearl" style={delay(90)}>
-              Turning customer signal into <span className="serif-accent accent-swing text-mango">systems</span> that scale.
+            {/* The eyebrow sits inside the H1 so the heading carries the search phrase
+                ("fractional customer success & operations") as well as the line. */}
+            <h1 className="min-w-0">
+              <span className="hero-reveal flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-foam">
+                <span aria-hidden="true" className="size-2 rounded-full bg-coral" />
+                Fractional Customer Success &amp; Operations
+                <span className="sr-only">:</span>
+              </span>
+              <span className="hero-reveal type-hero mt-5 block max-w-[11em] break-words text-pearl" style={delay(90)}>
+                Turning customer signal into <span className="serif-accent accent-swing text-mango">systems</span> that scale.
+              </span>
             </h1>
             <p className="hero-reveal type-hero-copy mt-6 max-w-[34em] text-pearl/85" style={delay(200)}>
               Fractional customer success &amp; operations for SaaS and Shopify teams: calmer onboarding, clearer ownership, and repeatable systems without hiring another full-time leader.
