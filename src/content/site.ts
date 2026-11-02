@@ -172,6 +172,12 @@ export const pageMetadata = {
     description:
       "Learn about Jesel Cura, a fractional customer success and operations consultant helping SaaS, Shopify, ecommerce, service, and real estate teams.",
   },
+  podcastEpisodes: {
+    path: "/podcast/episodes",
+    title: "Young & Adulting Podcast Episodes | Jesel Cura",
+    description:
+      "Every episode of Young & Adulting with Jess, with show notes and an on-site player: real talk on life, love, money, and building a career in your 20s.",
+  },
   healthCheck: {
     path: "/health-check",
     title: "Customer Ops Health Check | Jesel Cura",

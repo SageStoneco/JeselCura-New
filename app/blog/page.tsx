@@ -1,15 +1,19 @@
+import { EpisodeCard } from "@/components/EpisodeCard";
+import { getEpisodes } from "@/lib/podcast-feed";
 import Link from "next/link";
 import { CTA } from "@/components/CTA";
 import { JsonLd } from "@/components/JsonLd";
-import { Podcast } from "@/components/Podcast";
 import { blogPosts } from "@/content/blog";
 import { pageMetadata, resourceClusters } from "@/content/site";
 import { createMetadata } from "@/lib/metadata";
 import { Emph, PageHero } from "@/components/PageHero";
 
 export const metadata = createMetadata(pageMetadata.blog);
+/* The podcast strip reads the episode feed; refresh hourly for new episodes. */
+export const revalidate = 3600;
 
-export default function BlogPage() {
+export default async function BlogPage() {
+  const episodes = (await getEpisodes()).slice(0, 3);
   return (
     <>
       <JsonLd variant="blog" path="/blog" title={pageMetadata.blog.title} />
@@ -55,7 +59,26 @@ export default function BlogPage() {
           ))}
         </div>
       </section>
-      <Podcast />
+      {episodes.length ? (
+        <section className="pod section bg-pod-pearl text-pod-sea" aria-labelledby="podcast-roll-title">
+          <div className="container-shell">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <p className="eyebrow">From the podcast</p>
+                <h2 id="podcast-roll-title" className="type-section-title mt-3">New on Young &amp; Adulting</h2>
+              </div>
+              <Link href="/podcast/episodes" className="button button-secondary">All episodes</Link>
+            </div>
+            <ul className="mt-10 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+              {episodes.map((ep) => (
+                <li key={ep.slug}>
+                  <EpisodeCard episode={ep} />
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      ) : null}
       <CTA />
     </>
   );

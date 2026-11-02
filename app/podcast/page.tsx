@@ -4,8 +4,13 @@ import { Icon } from "@/components/Icon";
 import { JsonLd } from "@/components/JsonLd";
 import { brand, contactInfo, pageMetadata, podcast, site } from "@/content/site";
 import { createMetadata } from "@/lib/metadata";
+import { EpisodeCard } from "@/components/EpisodeCard";
+import { EpisodePlayer } from "@/components/EpisodePlayer";
+import { getEpisodes } from "@/lib/podcast-feed";
 
 export const metadata = createMetadata(pageMetadata.podcast);
+/* New episodes come from the RSS feed; refresh the page hourly to pick them up. */
+export const revalidate = 3600;
 
 const podcastSchema = {
   "@context": "https://schema.org",
@@ -32,7 +37,9 @@ const topicTones = [
  * the podcast sub-brand ("Moonlit Tide"); the header and footer stay in the
  * consulting system so it still reads as part of jeselcura.me.
  */
-export default function PodcastPage() {
+export default async function PodcastPage() {
+  const episodes = await getEpisodes();
+  const [latest] = episodes;
   return (
     <div className="pod bg-pod-pearl text-pod-sea">
       <JsonLd
@@ -93,24 +100,55 @@ export default function PodcastPage() {
         </div>
       </section>
 
-      {/* Player */}
+      {/* Latest episode, playable here, then the episode roll. Both come from the
+          RSS feed, so a newly published episode appears without a deploy. */}
       <section className="py-14 sm:py-16" aria-labelledby="listen-title">
         <div className="container-shell">
-          <div className="rounded-[24px] bg-pod-sea p-4 text-pod-pearl sm:p-6">
-            <div className="flex flex-wrap items-center justify-between gap-3 px-2 pb-4 pt-1">
-              <h2 id="listen-title" className="pod-display text-[clamp(2rem,1.6rem+1.5vw,2.75rem)]">
-                Press <span className="pod-serif text-pod-mango">play</span>
-              </h2>
-              <span className="rounded-full bg-pod-foam px-3 py-1 font-mono text-xs font-semibold uppercase tracking-[0.12em] text-pod-sea">All episodes</span>
-            </div>
-            <iframe
-              src={podcast.embedUrl}
-              title={`${podcast.name} on Spotify`}
-              loading="lazy"
-              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-              className="block h-[352px] w-full rounded-[14px] border-0 bg-white/5"
-            />
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <h2 id="listen-title" className="pod-display text-[clamp(2rem,1.6rem+1.5vw,2.75rem)]">
+              Press <span className="pod-serif text-coral-deep">play</span>
+            </h2>
+            <Link href="/podcast/episodes" className="arrow-link inline-flex font-bold text-pod-sea underline decoration-pod-coral decoration-2 underline-offset-4 hover:text-coral-deep">
+              All episodes
+            </Link>
           </div>
+
+          {latest?.audioUrl ? (
+            <div className="mt-8 grid gap-4 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
+              <div>
+                <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-pod-sea/70">
+                  Latest · <time dateTime={latest.date}>{latest.dateLabel}</time>
+                  {latest.durationLabel ? ` · ${latest.durationLabel}` : null}
+                </p>
+                <h3 className="mt-2 font-sans text-2xl font-bold leading-snug tracking-tight">
+                  <Link href={`/podcast/episodes/${latest.slug}`} className="underline decoration-pod-coral decoration-2 underline-offset-4 hover:text-coral-deep">
+                    {latest.title}
+                  </Link>
+                </h3>
+              </div>
+              <EpisodePlayer src={latest.audioUrl} type={latest.audioType} title={latest.title} artwork={latest.image} durationSeconds={latest.durationSeconds} slug={latest.slug} />
+            </div>
+          ) : (
+            <div className="mt-8 rounded-[24px] bg-pod-sea p-4 sm:p-6">
+              <iframe
+                src={podcast.embedUrl}
+                title={`${podcast.name} on Spotify`}
+                loading="lazy"
+                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                className="block h-[352px] w-full rounded-[14px] border-0 bg-white/5"
+              />
+            </div>
+          )}
+
+          {episodes.length > 1 ? (
+            <ul className="mt-10 grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+              {episodes.slice(0, 6).map((ep) => (
+                <li key={ep.slug}>
+                  <EpisodeCard episode={ep} />
+                </li>
+              ))}
+            </ul>
+          ) : null}
         </div>
       </section>
 
