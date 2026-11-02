@@ -8,6 +8,7 @@ import { Footer } from "@/components/Footer";
 import { MobileCTABar } from "@/components/MobileCTABar";
 import { BookingDialog } from "@/components/BookingDialog";
 import { MotionObserver } from "@/components/MotionObserver";
+import { MetricoolPixel } from "@/components/MetricoolPixel";
 import { pageMetadata } from "@/content/site";
 import { createMetadata } from "@/lib/metadata";
 
@@ -101,6 +102,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <BookingDialog />
         <MotionObserver />
         <Analytics />
+        <MetricoolPixel />
       </body>
     </html>
   );
