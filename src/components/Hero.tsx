@@ -60,9 +60,6 @@ export async function Hero() {
                 </li>
               ))}
             </ul>
-            <div className="hero-reveal mt-7 max-w-[34em]" style={delay(760)}>
-              <HeroPodcast />
-            </div>
           </div>
 
           <div style={delay(160)} className="hero-reveal relative mx-auto w-full max-w-[440px] lg:max-w-[420px] xl:max-w-[460px]">
@@ -85,6 +82,9 @@ export async function Hero() {
               />
             </div>
             <span className="hero-sticker pod-sticker absolute z-10 -left-3 bottom-8 -rotate-6 bg-foam text-[1.9rem] text-sea shadow-lg sm:-left-8">Hi, I&rsquo;m Jess</span>
+            <div className="hero-reveal relative z-10 mt-14 sm:mt-16" style={delay(820)}>
+              <HeroPodcast />
+            </div>
           </div>
         </div>
       </section>
