@@ -15,9 +15,14 @@ export async function HeroPodcast() {
   const title = latest?.title ?? podcast.name;
 
   return (
-    <div className="pod rounded-[18px] border border-pearl/20 bg-white/[0.07] p-3 sm:p-4">
+    <div className="pod pod-float rounded-[18px] border border-pearl/20 bg-tide p-3 sm:p-4">
       <p className="flex items-center gap-2 px-1 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-foam">
         <Icon name="mic" className="size-4" />
+        <span aria-hidden="true" className="pod-eq">
+          <i />
+          <i />
+          <i />
+        </span>
         {latest ? "Latest on the podcast" : "The podcast"}
       </p>
       <div className="mt-3 flex items-center gap-4">
