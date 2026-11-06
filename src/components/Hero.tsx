@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { BookCall } from "@/components/BookCall";
+import { HeroPodcast } from "@/components/HeroPodcast";
 import { Icon } from "@/components/Icon";
 import { bookingCta, brand, trustPoints } from "@/content/site";
 
@@ -23,7 +24,7 @@ const tickerItems = ["Calmer onboarding", "Support that scales", "SOPs people us
  * headline with one serif-italic word, the portrait in an arch with the
  * Sunset Coral moon behind it, and a Mango ticker band underneath.
  */
-export function Hero() {
+export async function Hero() {
   return (
     <>
       <section className="on-plum relative overflow-hidden bg-sea text-pearl">
@@ -59,6 +60,9 @@ export function Hero() {
                 </li>
               ))}
             </ul>
+            <div className="hero-reveal mt-7 max-w-[34em]" style={delay(760)}>
+              <HeroPodcast />
+            </div>
           </div>
 
           <div style={delay(160)} className="hero-reveal relative mx-auto w-full max-w-[440px] lg:max-w-[420px] xl:max-w-[460px]">
