@@ -22,7 +22,7 @@ const podcastSchema = {
   image: `${site.url}${podcast.cover.src}`,
   webFeed: podcast.url,
   author: { "@id": `${site.url}/#person` },
-  sameAs: [podcast.url, podcast.appleUrl, podcast.tiktok.url],
+  sameAs: [podcast.url, podcast.appleUrl, podcast.youtubeUrl, podcast.tiktok.url],
 };
 
 const topicTones = [
@@ -74,9 +74,13 @@ export default async function PodcastPage() {
                 <span className="pod-display text-xl">63%</span>
               </div>
             </div>
-            <div className="mt-8 flex flex-col flex-wrap gap-3 sm:flex-row">
+            <p className="mt-8 font-bold text-pod-pearl">Full episodes on Spotify, YouTube, and Apple Podcasts.</p>
+            <div className="mt-4 flex flex-col flex-wrap gap-3 sm:flex-row">
               <a href="/spotify" target="_blank" rel="noopener" className="pod-button bg-pod-mango text-pod-sea">
                 Listen on Spotify
+              </a>
+              <a href="/youtube" target="_blank" rel="noopener" className="pod-button bg-pod-foam text-pod-sea">
+                YouTube
               </a>
               <a href="/apple" target="_blank" rel="noopener" className="pod-button bg-pod-foam text-pod-sea">
                 Apple Podcasts

@@ -49,6 +49,7 @@ export const podcast = {
   shortName: "Young and Adulting",
   url: podcastDestinations.spotify,
   appleUrl: podcastDestinations.apple,
+  youtubeUrl: podcastDestinations.youtube,
   embedUrl: "https://open.spotify.com/embed/show/69T2Tyr3yLJ1WPFuJtMLHK?utm_source=generator&theme=0",
   anchor: "The Young and Adulting Podcast with Jess on Spotify",
   tagline: "Real talk on life & career.",

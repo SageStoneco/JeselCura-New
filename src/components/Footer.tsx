@@ -32,6 +32,7 @@ export function Footer() {
             </Link>
             <nav aria-label="Listen to the podcast" className="footer-text mt-3 flex flex-wrap gap-x-4 gap-y-2 font-medium text-lavender">
               <a href="/spotify" target="_blank" rel="noopener" className="underline decoration-coral/60 decoration-2 underline-offset-4 transition-colors hover:text-coral">Spotify</a>
+              <a href="/youtube" target="_blank" rel="noopener" className="underline decoration-coral/60 decoration-2 underline-offset-4 transition-colors hover:text-coral">YouTube</a>
               <a href="/apple" target="_blank" rel="noopener" className="underline decoration-coral/60 decoration-2 underline-offset-4 transition-colors hover:text-coral">Apple Podcasts</a>
             </nav>
           </div>

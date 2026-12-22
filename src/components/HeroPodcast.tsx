@@ -48,6 +48,9 @@ export async function HeroPodcast() {
         <a href="/spotify" target="_blank" rel="noopener" className="pod-button border border-pearl/40 text-pearl hover:bg-white/10">
           Spotify
         </a>
+        <a href="/youtube" target="_blank" rel="noopener" className="pod-button border border-pearl/40 text-pearl hover:bg-white/10">
+          YouTube
+        </a>
         <a href="/apple" target="_blank" rel="noopener" className="pod-button border border-pearl/40 text-pearl hover:bg-white/10">
           Apple Podcasts
         </a>

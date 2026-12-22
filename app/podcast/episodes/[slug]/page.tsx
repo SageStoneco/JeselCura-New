@@ -124,6 +124,7 @@ export default async function EpisodePage({ params }: PageProps) {
 
           <div className="flex flex-wrap gap-3">
             <a href="/spotify" target="_blank" rel="noopener" className="pod-button bg-pod-mango text-pod-sea">Follow on Spotify</a>
+            <a href="/youtube" target="_blank" rel="noopener" className="pod-button bg-pod-foam text-pod-sea">YouTube</a>
             <a href="/apple" target="_blank" rel="noopener" className="pod-button bg-pod-foam text-pod-sea">Apple Podcasts</a>
           </div>
 

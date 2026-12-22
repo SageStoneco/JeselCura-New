@@ -47,6 +47,9 @@ export function PodcastBand() {
               <a href="/spotify" target="_blank" rel="noopener" className="pod-button border border-pod-pearl/40 text-pod-pearl hover:bg-white/10">
                 Listen on Spotify
               </a>
+              <a href="/youtube" target="_blank" rel="noopener" className="pod-button border border-pod-pearl/40 text-pod-pearl hover:bg-white/10">
+                YouTube
+              </a>
               <a href="/apple" target="_blank" rel="noopener" className="pod-button border border-pod-pearl/40 text-pod-pearl hover:bg-white/10">
                 Apple Podcasts
               </a>

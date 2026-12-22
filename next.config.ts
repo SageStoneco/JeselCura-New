@@ -72,6 +72,7 @@ const nextConfig: NextConfig = {
       { source: "/listen", destination: "/podcast", permanent: false },
       { source: "/spotify", destination: podcastDestinations.spotify, permanent: false },
       { source: "/apple", destination: podcastDestinations.apple, permanent: false },
+      { source: "/youtube", destination: podcastDestinations.youtube, permanent: false },
       { source: "/services/:slug", destination: "/:slug", permanent: true },
       { source: "/expertise", destination: "/services", permanent: true },
       { source: "/work/ecommerce-back-office-operations", destination: "/case-studies/shopify-support-operations-case-study", permanent: true },
